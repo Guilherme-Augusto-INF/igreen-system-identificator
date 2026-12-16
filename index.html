@@ -773,7 +773,8 @@
           <li>Fatura cortada, borrada, incompleta, desatualizada ou sem histórico — pedir o <b>PDF do app/site da distribuidora</b>.</li>
           <li>Documento só pela frente — pedir <b>frente e verso</b>.</li>
           <li>Falta documento complementar de PJ, procuração, igreja ou condomínio.</li>
-          <li><b>Débito aberto</b> sem comprovante de pagamento.</li>
+          <li><b>Débito aberto</b> sem comprovante de pagamento — incluindo <b>“Conta Mês Anterior”</b> e <b>parcelamento ativo (Parcela Art. 321/323)</b> nos itens da fatura: pedir quitação/comprovante ou confirmar a regra local.</li>
+          <li><b>Juros de mora, multa por atraso e atualização monetária</b> sozinhos são atraso já faturado nesta conta: sinal de atenção no item a item, não pendência automática. <b>“Débitos de outros serviços”</b> (terceiro) fica fora da trava.</li>
           <li>Cliente não concluiu o link de <b>assinatura/token</b>.</li>
           <li>Cada devolutiva pode reiniciar o prazo — corrija tudo de uma vez antes de reenviar.</li>
         </ul>
@@ -803,13 +804,13 @@
       <div class="card refcard">
         <h3>Pelas fotos: foto difícil e PDF</h3>
         <ul class="reflist">
-          <li><b>Melhor entrada:</b> o PDF da fatura baixado do app/site da distribuidora — o texto já vem embutido e a leitura é exata.</li>
+          <li><b>Melhor entrada:</b> o PDF da fatura baixado do app/site da distribuidora — o texto já vem embutido e a leitura é exata. Se os valores do gráfico de histórico não estiverem na camada de texto, o sistema renderiza a página e lê o gráfico com OCR por região mesmo assim; sequência solta de números é pareada kWh×dias (28–33) e o mês atual é conferido contra TUSD = TE = medidor. A página institucional (verso genérico da CPFL) é ignorada na leitura.</li>
           <li>PDF escaneado e foto passam por OCR em português aqui no aparelho, com ampliação, contraste e mais de uma tentativa quando a confiança fica baixa.</li>
           <li>Foto tremida, escura, inclinada, com sombra/reflexo, de tela, cortada ou comprimida pelo WhatsApp: o sistema amplia até ~3.000 px, endireita a inclinação e a perspectiva da folha, e roda um <b>ensemble de tentativas</b> (contraste local, nitidez, limiar adaptativo, divisão de fundo, canal de cor, inversão, suavização anti-moiré, rotações, regiões do topo/histórico/itens e passes só de dígitos/meses/palavras-chave), fundindo por <b>votação por campo</b>. Campo dividido mostra as alternativas (“li 180 ou 130?”) para você tocar na certa. Com qualquer sinal de conta, ela entra como <b>conta provável</b> para confirmação de 1 toque — nunca é ignorada. Se mesmo assim não reconhecer, o botão <b>“É uma conta de luz”</b> no arquivo força a leitura.</li>
           <li>Quando um bloco some na foto, o sistema cruza os outros: ligação pelo custo de disponibilidade (30/50/100) ou pela tensão, consumo do mês pelos itens TUSD/TE ou pelo medidor, distribuidora pela cidade/UF. Toda inferência vem marcada <b>“inferido — confirme”</b>, nunca silenciosa.</li>
           <li>Se faltar um bloco (histórico, ligação, ICMS…), o sistema mantém o que leu e pede foto complementar só daquele bloco. Aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
           <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
-          <li>RG/CNH enviado junto só marca “documento enviado” — nome e número não são lidos, exibidos nem copiados.</li>
+          <li>RG/CNH enviado junto — inclusive <b>CNH digital em PDF</b> (SENATRAN) e RG/CIN digital — só marca presença e legibilidade: nome, número e datas não são extraídos, exibidos nem copiados.</li>
           <li>Da conta, nome do titular, endereço/cidade, código de instalação e número da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
         </ul>
       </div>
@@ -944,8 +945,9 @@ function parseConsumos(texto){
    ============================================================ */
 function evaluate(s){
   var items = [];
-  function add(nome,status,motivo,cliente){
-    items.push({nome:nome,status:status,motivo:motivo,cliente:cliente||""});
+  function add(nome,status,motivo,cliente,detalhe){
+    items.push({nome:nome,status:status,motivo:motivo,cliente:cliente||"",
+                detalhe:detalhe||""});
   }
   var dist = distPorId(s.distributor);
   var cfg = (dist && config[dist.id]) ? config[dist.id] : configPadrao();
@@ -1119,17 +1121,35 @@ function evaluate(s){
     add("Troca de titularidade","ok","Obrigatória nesta distribuidora (configuração local) — inclua a troca no fluxo do cadastro e avise o cliente.");
   }
 
-  /* --- débito --- */
+  /* --- débito ---
+     Casos C02/C03: "Conta Mês Anterior" e "Parcela Art. 321/323"
+     nos itens = débito/parcelamento aberto (pendência). Juros de
+     mora, multa por atraso e atualização monetária sozinhos são
+     atraso já faturado nesta conta: sinal de atenção no item a
+     item, nunca pendência automática. */
   if(s.debito==="nao"){
     add("Débito aberto","ok","Sem débito aberto informado.");
   } else if(s.debito==="sim-com"){
     add("Débito aberto","ok","Débito com comprovante de pagamento — anexe o comprovante no cadastro. Não prometa aprovação até o sistema confirmar.");
   } else if(s.debito==="sim-sem"){
-    add("Débito aberto","pend","Débito aberto sem comprovante — peça o comprovante de pagamento; pode travar troca de titularidade/boleto consolidado.",
-        "o comprovante de pagamento do débito em aberto com a distribuidora");
+    if(s.debitoDetalhe){
+      add("Débito aberto","pend",
+        "Débito/parcelamento na fatura: "+s.debitoDetalhe+
+        " — pendência: peça a quitação/comprovante de pagamento ou confirme a regra local com o Luan antes de enviar; pode travar troca de titularidade/boleto consolidado.",
+        "o comprovante de quitação do débito/parcelamento que consta na sua conta ("+s.debitoDetalhe+")",
+        s.debitoDetalhe);
+    } else {
+      add("Débito aberto","pend","Débito aberto sem comprovante — peça o comprovante de pagamento; pode travar troca de titularidade/boleto consolidado.",
+          "o comprovante de pagamento do débito em aberto com a distribuidora");
+    }
   } else {
     add("Débito aberto","inc","Débito não conferido / não sei — verifique se há débito aberto na distribuidora.",
         "preciso confirmar se há algum débito em aberto na sua conta");
+  }
+  if(s.atrasoFaturado){
+    add("Atraso faturado (atenção)","ok",
+      "A fatura traz "+s.atrasoFaturado+" — atraso já cobrado nesta conta. "+
+      "É sinal de atenção (confirme se não há outra conta vencida), mas não trava a pré-validação sozinho.");
   }
 
   /* --- fatura --- */
@@ -1252,7 +1272,7 @@ var state = {
   operator:"", code:"", distributor:"", connection:"", consumos:"",
   group:"", tarifaSocial:"", tarifaBranca:"", energiaReativa:"", geracaoPropria:"",
   icms:"", icmsUnknown:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
-  debito:"", fatura:"", documento:"", assinatura:""
+  debito:"", debitoDetalhe:"", atrasoFaturado:"", fatura:"", documento:"", assinatura:""
 };
 var jaIdentificou = false;
 var ultimoResultado = null;
@@ -1405,6 +1425,7 @@ function ligarSegs(){
       if(!btn) return;
       var v = btn.getAttribute("data-value");
       state[field] = (state[field]===v) ? "" : v;
+      if(field==="debito") state.debitoDetalhe = "";
       sincronizarSegs();
       aoMudar();
     });
@@ -1599,6 +1620,9 @@ function porqueDoItem(i, r){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar.*$/,"").replace(/\.$/,""));
     if(i.status==="inc") return "o titular (e a situação do CNPJ, se empresa) ainda precisa ser confirmado";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.status==="pend" && i.nome==="Débito aberto" && i.detalhe){
+    return "há "+i.detalhe+" na fatura — falta a quitação/comprovante de pagamento ou confirmar a regra local antes de enviar";
   }
   if(i.status==="pend"){
     var falta = {
@@ -1813,7 +1837,8 @@ function baseOk(){
     connection:"bi", consumos:"175, 185, 180, 180, 175, 185", group:"B1",
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
     icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
-    titularProblema:"nao", debito:"nao", fatura:"sim", documento:"sim", assinatura:"sim"
+    titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
+    fatura:"sim", documento:"sim", assinatura:"sim"
   };
 }
 var EXEMPLOS = {
@@ -1870,7 +1895,8 @@ $("btn-padrao-ok").addEventListener("click", function(){
   state.titularTipo = state.titularTipo || "PF";
   if(state.titularTipo==="PJ" && !state.cnpjSituacao) state.cnpjSituacao = "ativo";
   state.titularProblema = "nao";
-  state.debito = "nao"; state.fatura = "sim";
+  state.debito = "nao"; state.debitoDetalhe = ""; state.atrasoFaturado = "";
+  state.fatura = "sim";
   state.documento = "sim"; state.assinatura = "sim";
   escreverFormulario();
   aoMudar();
@@ -2018,7 +2044,8 @@ function casoBase(extra){
     consumos:"200, 200, 200, 200, 200, 200", group:"B1",
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
     icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
-    titularProblema:"nao", debito:"nao", fatura:"sim", documento:"sim", assinatura:"sim"
+    titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
+    fatura:"sim", documento:"sim", assinatura:"sim"
   };
   Object.keys(extra||{}).forEach(function(k){ s[k] = extra[k]; });
   return s;
@@ -2418,9 +2445,175 @@ function camposCriticosExtraidos(campos){
   });
   return n;
 }
+
+/* Documento pessoal digital (caso C02/C03: CNH digital em PDF).
+   Marcas do documento valem como classificação: só presença e
+   legibilidade são registradas — nome, número e datas nunca são
+   extraídos nem exibidos. */
+function detectarDocumentoPessoalDigital(norm){
+  norm = norm || "";
+  if(/senatran|secretaria nacional de transito|ministerio dos transportes/.test(norm) ||
+     /assinador serpro/.test(norm) ||
+     /carteira nacional de habilitacao/.test(norm)){
+    return "CNH digital";
+  }
+  if(/carteira de identidade nacional|documento nacional de identidade/.test(norm) ||
+     (/registro geral|carteira de identidade/.test(norm) &&
+      /republica federativa|assinatura digital|certificado digital/.test(norm))){
+    return "RG/CIN digital";
+  }
+  return "";
+}
+/* Página institucional genérica (página 2 do DANF3E CPFL: app,
+   indicadores DIC/FIC, tabela de limite de tensão, telefones).
+   Ignorada na extração para a tabela de limites não virar
+   "ligação" nem telefone virar código. */
+function ehPaginaInstitucional(textoPagina){
+  var norm = normalizarTexto(textoPagina);
+  if(/danf3e|total a pagar|classificacao|tipo de fornecimento/.test(norm)) return false;
+  var sinais = 0;
+  if(/indicadores de continuidade|\bdic\b|\bfic\b|\bdmic\b/.test(norm)) sinais++;
+  if(/limite de tensao|tensao nominal.*limite|faixa de tensao/.test(norm)) sinais++;
+  if(/baixe o app|aplicativo cpfl|agencia virtual|canais de atendimento/.test(norm)) sinais++;
+  if(/0800[\s-]?\d{3}/.test(norm)) sinais++;
+  if(/ouvidoria|teleatendimento|fale conosco/.test(norm)) sinais++;
+  return sinais>=2;
+}
+function removerPaginasInstitucionais(texto){
+  var partes = String(texto||"").split(/\n--- P[aá]gina (\d+) ---\n/);
+  if(partes.length<3) return {texto:String(texto||""), ignoradas:0};
+  var mantidas = [], ignoradas = 0;
+  if(partes[0].trim()) mantidas.push(partes[0]);
+  for(var i=1;i<partes.length;i+=2){
+    var corpo = partes[i+1]||"";
+    if(ehPaginaInstitucional(corpo)){ ignoradas++; continue; }
+    mantidas.push("--- Página "+partes[i]+" ---\n"+corpo);
+  }
+  return {texto:mantidas.join("\n\n"), ignoradas:ignoradas};
+}
+/* Consumo do mês atual por três fontes independentes da fatura
+   DANF3E: quantidade TUSD, quantidade TE e tabela do medidor
+   (leitura atual − anterior × constante). Serve para conferir o
+   primeiro valor do histórico pareado. */
+function consumoMesAtualFontes(linhas, linhasNorm){
+  var fontes = {tusd:null, te:null, medidor:null};
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    var qtd = null;
+    var mQtd = ln.match(/\bkwh\s+(\d+(?:[.,]\d+)?)\b/) ||
+      ln.match(/(\d+(?:[.,]\d+)?)\s*kwh\b/);
+    if(mQtd) qtd = parseNumeroBR(mQtd[1]);
+    if(qtd!==null && qtd>=5 && qtd<=20000 &&
+       !/historico|media|disponibilidade|0 a 120|maior a 120/.test(ln)){
+      if(/\btusd\b/.test(ln) && fontes.tusd===null) fontes.tusd = qtd;
+      else if(/\bte\b/.test(ln) && fontes.te===null) fontes.te = qtd;
+    }
+    if(/energia ativa/.test(ln)){
+      var nums = numerosDaLinha(ln).map(function(x){ return x.valor; })
+        .filter(function(v){ return v>=0 && v<=9999999; });
+      /* ... leitura anterior, leitura atual, constante, consumo */
+      if(nums.length>=4){
+        var consumo = nums[nums.length-1];
+        var constante = nums[nums.length-2];
+        var atual = nums[nums.length-3];
+        var anterior = nums[nums.length-4];
+        var calculado = (atual-anterior)*constante;
+        if(calculado>0 && Math.abs(calculado-consumo)<=1){
+          fontes.medidor = Math.round(calculado*10)/10;
+        } else if(consumo>=5 && consumo<=20000){
+          fontes.medidor = consumo;
+        }
+      }
+    }
+  }
+  var valores = [fontes.tusd, fontes.te, fontes.medidor]
+    .filter(function(v){ return v!==null; });
+  fontes.concordantes = valores.length;
+  fontes.valor = valores.length ? valores[0] : null;
+  fontes.divergente = valores.some(function(v){
+    return Math.abs(v-valores[0])>1;
+  });
+  return fontes;
+}
+/* Histórico como sequência solta e desordenada de números
+   (camada de texto do DANF3E: "206 32 180 31 185 32 ...", com as
+   barras virando sequências de letras repetidas). Pareia por
+   plausibilidade: kWh seguido de dias do período (28–33),
+   12–13 pares, meses abreviados em sequência decrescente a
+   partir do mês de referência quando os rótulos existem. */
+function parearHistoricoSolto(linhas, linhasNorm){
+  var melhor = null;
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(/r\$|icms|tarifa|vencimento|total a pagar|tusd/.test(ln)) continue;
+    var tokens = numerosDaLinha(ln).map(function(x){ return x.valor; });
+    if(tokens.length<12) continue;
+    for(var inicio=0;inicio+1<tokens.length;inicio++){
+      var pares = [];
+      for(var j=inicio;j+1<tokens.length;j+=2){
+        var kwh = tokens[j], dias = tokens[j+1];
+        if(!(kwh>=10 && kwh<=20000) || !(dias>=28 && dias<=33)) break;
+        if(kwh>=2015 && kwh<=2035) break;
+        pares.push({kwh:Math.round(kwh*10)/10, dias:dias});
+        if(pares.length>=13) break;
+      }
+      if(pares.length>=6 && (!melhor || pares.length>melhor.pares.length)){
+        melhor = {pares:pares, fonte:linhas[i].trim()};
+      }
+    }
+  }
+  /* fluxo de tokens das linhas órfãs em ordem do documento:
+     só números, meses e barras (valores do gráfico separados dos
+     rótulos pela camada de texto) */
+  var tokensOrfaos = [];
+  linhasNorm.forEach(function(ln){
+    if(/r\$|icms|tarifa|vencimento|total a pagar|tusd|juros|multa|parcela|conta mes/.test(ln)) return;
+    var resto = ln.replace(new RegExp(RE_MES.source,"g")," ")
+      .replace(/[\d\s.,\/lI|()-]/g,"").trim();
+    if(resto.length>3) return;
+    numerosDaLinha(ln).forEach(function(x){
+      /* ano colado no mês (NOV/26, DEZ 25) não entra no fluxo */
+      if(x.valor>=20 && x.valor<=35 && /\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/.test(ln) &&
+         ln.indexOf(String(x.valor))<12) return;
+      tokensOrfaos.push(x.valor);
+    });
+  });
+  for(var oi=0;oi+1<tokensOrfaos.length;oi++){
+    var paresOrfaos = [];
+    for(var oj=oi;oj+1<tokensOrfaos.length;oj+=2){
+      var kwhO = tokensOrfaos[oj], diasO = tokensOrfaos[oj+1];
+      if(!(kwhO>=10 && kwhO<=20000) || !(diasO>=28 && diasO<=33)) break;
+      if(kwhO>=2015 && kwhO<=2035) break;
+      paresOrfaos.push({kwh:Math.round(kwhO*10)/10, dias:diasO});
+      if(paresOrfaos.length>=13) break;
+    }
+    if(paresOrfaos.length>=6 && (!melhor || paresOrfaos.length>melhor.pares.length)){
+      melhor = {pares:paresOrfaos, fonte:"sequência kWh×dias do gráfico"};
+    }
+  }
+  if(!melhor) return null;
+  /* meses decrescentes a partir da referência, quando rotulados */
+  var meses = [];
+  linhasNorm.forEach(function(ln){
+    var m;
+    var re = new RegExp(RE_MES.source+"\\s*[\\/\\s](\\d{2})\\b","g");
+    while((m = re.exec(ln)) !== null){
+      meses.push(MESES_DOC[m[1]] + Number(m[2])*12);
+    }
+  });
+  var decrescente = null;
+  if(meses.length>=6){
+    var sequencia = meses.slice(0,13);
+    decrescente = sequencia.every(function(v,idx){
+      return idx===0 || v===sequencia[idx-1]-1;
+    });
+  }
+  return {pares:melhor.pares, fonte:melhor.fonte, mesesDecrescentes:decrescente};
+}
 function parseDocumento(textoBruto, opcoes){
   opcoes = opcoes || {};
-  var texto = String(textoBruto||"");
+  var semInstitucional = removerPaginasInstitucionais(String(textoBruto||""));
+  var texto = semInstitucional.texto;
   var norm = normalizarTexto(texto);
   var linhas = texto.split(/\r?\n/);
   var linhasNorm = linhas.map(normalizarTexto);
@@ -2448,7 +2641,9 @@ function parseDocumento(textoBruto, opcoes){
     sinais.pontos += 2;
     sinais.rotulos.push("confirmado pela equipe: é uma conta de luz");
   }
+  var documentoDigital = detectarDocumentoPessoalDigital(norm);
   var pessoalScore = 0;
+  if(documentoDigital) pessoalScore += 6;
   if(/carteira nacional de habilitacao|permissao para dirigir/.test(norm)) pessoalScore += 4;
   if(/registro geral|carteira de identidade|documento de identidade/.test(norm)) pessoalScore += 4;
   if(/filiacao/.test(norm)) pessoalScore += 2;
@@ -2474,10 +2669,12 @@ function parseDocumento(textoBruto, opcoes){
     campos.consumos = campoDoc([], "nao-encontrado", "", "Documento pessoal: dados não extraídos.");
     campos.icms = campoDoc(null, "nao-encontrado", "", "Documento pessoal: dados não extraídos.");
     campos.documento = campoDoc("sim", "alto", "",
-      "Documento pessoal detectado ("+palavras+" palavras legíveis). Nome e número não foram lidos nem guardados.");
+      (documentoDigital ? documentoDigital+" detectada. " : "Documento pessoal detectado. ")+
+      "Presença e legibilidade registradas ("+palavras+" palavras legíveis) — nome, número e datas não foram extraídos nem guardados.");
     return {tipo:tipo, classificacao:"documento-pessoal", campos:campos, textoMascarado:"",
             cliente:clienteVazio("Documento pessoal: dados não extraídos."),
             legibilidade:legibilidade, score:1,
+            documentoPessoalTipo:documentoDigital||"documento pessoal",
             sinaisConta:sinais.rotulos, sinaisPontos:sinais.pontos};
   }
 
@@ -2795,8 +2992,23 @@ function parseDocumento(textoBruto, opcoes){
          !/historico|media|disponibilidade|0 a 120|maior a 120/.test(lnItem)){
         var numsItem = numerosDaLinha(lnItem).filter(function(x){
           var depoisItem = lnItem.slice(x.fim, x.fim+8);
+          var antesItem = lnItem.slice(Math.max(0,x.indice-12), x.indice);
+          /* "DEZ/26 kWh 206,0000": o 26 é ano, a quantidade vem depois do kWh */
+          if(/[/-]\s*$/.test(antesItem)) return false;
+          if(x.valor>=20 && x.valor<=35 &&
+             /(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[\s\/]*$/.test(antesItem)) return false;
           return x.valor>=10 && x.valor<=20000 && /^\s*kwh/.test(depoisItem);
         });
+        if(!numsItem.length){
+          /* quantidade depois do rótulo: "kWh 206,0000" */
+          var mQtdItem = lnItem.match(/\bkwh\s+(\d+(?:[.,]\d+)?)\b/);
+          if(mQtdItem){
+            var vQtdItem = parseNumeroBR(mQtdItem[1]);
+            if(vQtdItem>=10 && vQtdItem<=20000){
+              numsItem = [{valor:vQtdItem}];
+            }
+          }
+        }
         if(numsItem.length && qtdItens.indexOf(numsItem[0].valor)<0){
           qtdItens.push(numsItem[0].valor);
           fonteItem = fonteItem || linhas[qi].trim();
@@ -2981,11 +3193,15 @@ function extrairConsumos(linhas, linhasNorm, norm){
     for(i=0;i<nums.length;i++){
       n = nums[i];
       if(n.indice < posMes) continue;
+      var antesKwh = ln.slice(Math.max(0,n.indice-4), n.indice);
+      if(/[/-]\s*$/.test(antesKwh)) continue; /* ano de NOV/26, não kWh */
       var depois = ln.slice(n.fim, n.fim+8);
       if(/^\s*kwh/.test(depois) && n.valor>=5 && n.valor<=20000) return n.valor;
     }
     var plausiveis = nums.filter(function(x){
       if(x.indice < posMes) return false;
+      /* ano colado no mês ("NOV 26", "DEZ/25") não é consumo */
+      if(x.indice-posMes<=3 && x.valor>=20 && x.valor<=35) return false;
       if(!(x.valor>=10 && x.valor<=20000)) return false;
       if(x.valor>=2015 && x.valor<=2035 && /^\d{4}$/.test(x.token)) return false; /* ano */
       var antes = ln.slice(Math.max(0,x.indice-4), x.indice);
@@ -3008,7 +3224,7 @@ function extrairConsumos(linhas, linhasNorm, norm){
   for(var i=0;i<linhasNorm.length;i++){
     var ln = linhasNorm[i];
     if(!ln.trim()) continue;
-    if(/vencimento|emissao|leitura anterior|leitura atual|leitura proximo|apresentacao|total a pagar|valor total|data de leitura/.test(ln) &&
+    if(/vencimento|emissao|leitura anterior|leitura atual|leitura proximo|apresentacao|total a pagar|valor total|data de leitura|protocolo de autorizacao|chave de acesso/.test(ln) &&
        !/historico/.test(ln)) continue;
 
     /* vários pares mês-valor na mesma linha (tabela CPFL lida de
@@ -3055,6 +3271,14 @@ function extrairConsumos(linhas, linhasNorm, norm){
       }
     }
 
+    if(/conta mes anterior|juros de mora|multa por atraso|atualizacao monetaria|parcela\s+art/.test(ln) &&
+       !/historico|consumo \/ kwh/.test(ln)){
+      /* item da fatura com mês/ano próprio — mas a linha pode trazer
+         o rótulo do gráfico mesclado à direita ("... NOV 26 llll"):
+         nesse caso o mês entra sem valor e o pareamento kWh×dias
+         das linhas órfãs completa a sequência */
+      continue;
+    }
     var mMes = ln.match(RE_MES);
     var mData = ln.match(/\b(0?[1-9]|1[0-2])\/(20\d{2}|\d{2})\b/);
     if(mMes || mData){
@@ -3071,12 +3295,85 @@ function extrairConsumos(linhas, linhasNorm, norm){
         chave = (anoMes?anoMes[1]:"")+"-mes-"+MESES_DOC[mMes[1]];
       }
       var valor = candidatoDaLinha(ln, pos);
-      if(valor===null && i+1<linhasNorm.length && !RE_MES.test(linhasNorm[i+1])){
-        /* mês numa linha, valor na seguinte (colunas separadas pelo OCR) */
-        valor = candidatoDaLinha(linhasNorm[i+1], 0);
+      if(valor===null){
+        /* mês numa linha, valor na seguinte (colunas separadas pelo
+           OCR/camada de texto, às vezes com brancos/barras no meio) */
+        for(var prox=i+1; prox<Math.min(linhasNorm.length,i+8); prox++){
+          if(RE_MES.test(linhasNorm[prox])) break;
+          if(!linhasNorm[prox].trim() || /^[\slI|]+$/.test(linhasNorm[prox])) continue;
+          /* só linha numérica (valor/dias) completa o mês; texto
+             de outro bloco interrompe a busca */
+          if(/[a-z]{3,}/.test(linhasNorm[prox].replace(/l{3,}/g,""))) break;
+          valor = candidatoDaLinha(linhasNorm[prox], 0);
+          break;
+        }
       }
       if(valor!==null) adicionar(chave, valor, linhas[i].trim());
     }
+  }
+
+  /* sequência solta kWh×dias da camada de texto do PDF (C02/C03):
+     se parear mais meses do que os rótulos entregaram, ela vence.
+     O mês atual é conferido contra TUSD = TE = medidor; se
+     divergir, vira confirmação de 1 toque com as alternativas. */
+  /* datas de lei/protocolo viram "meses" espúrios no layout
+     mesclado: ano fora da janela plausível sai das entradas */
+  entradas = entradas.filter(function(e){
+    var mAno = e.chave.match(/^(\d{4})-/);
+    if(mAno && (Number(mAno[1])<2020 || Number(mAno[1])>2035)) return false;
+    return e.valor<=5000;
+  });
+  var solto = parearHistoricoSolto(linhas, linhasNorm);
+  var valsEntradas = entradas.map(function(e){ return e.valor; });
+  var entradasImplausiveis = entradas.length>13 ||
+    (valsEntradas.length>=3 &&
+     Math.max.apply(null,valsEntradas)/Math.max(1,Math.min.apply(null,valsEntradas))>5);
+  if(solto && solto.pares.length>=6 &&
+     (solto.pares.length>entradas.length || entradasImplausiveis)){
+    var paresSolto = solto.pares.slice(0,13);
+    var notaSolto = "";
+    if(paresSolto.length===13){
+      paresSolto = paresSolto.slice(0,12);
+      notaSolto = " (13º par é o mesmo mês do ano anterior — média dos últimos 12)";
+    }
+    var valsSolto = paresSolto.map(function(par){ return par.kwh; });
+    var somaSolto = valsSolto.reduce(function(a,b){return a+b;},0);
+    var fontesMes = consumoMesAtualFontes(linhas, linhasNorm);
+    var confSolto = valsSolto.length>=12 ? "alto" : "medio";
+    var notaFontes = "";
+    var campoSolto = null;
+    if(fontesMes.valor!==null && !fontesMes.divergente){
+      if(Math.abs(fontesMes.valor-valsSolto[0])<=1){
+        notaFontes = " Mês atual conferido: quantidade TUSD = TE = consumo do medidor ("+
+          fmtInt(fontesMes.valor)+" kWh) bate com o 1º valor do histórico.";
+      } else {
+        confSolto = "medio";
+        notaFontes = " Divergência no mês atual: histórico pareado começa com "+
+          fmtInt(valsSolto[0])+" kWh, mas TUSD/TE/medidor indicam "+
+          fmtInt(fontesMes.valor)+" kWh — toque na sequência certa.";
+      }
+    } else if(fontesMes.divergente){
+      confSolto = "medio";
+      notaFontes = " As fontes do mês atual divergem entre si (TUSD "+
+        (fontesMes.tusd===null?"—":fmtInt(fontesMes.tusd))+", TE "+
+        (fontesMes.te===null?"—":fmtInt(fontesMes.te))+", medidor "+
+        (fontesMes.medidor===null?"—":fmtInt(fontesMes.medidor))+
+        " kWh) — confirme o 1º valor nos chips.";
+    }
+    if(solto.mesesDecrescentes===false){
+      confSolto = "medio";
+      notaFontes += " Rótulos de meses fora da sequência decrescente esperada — confira os chips.";
+    }
+    campoSolto = campoDoc(valsSolto, confSolto, solto.fonte,
+      valsSolto.length+" meses pareados da sequência solta kWh×dias (28–33 dias) · soma "+
+      fmtInt(somaSolto)+" kWh · média bruta "+fmt1(somaSolto/valsSolto.length)+
+      " kWh/mês."+notaSolto+notaFontes);
+    if(fontesMes.valor!==null && Math.abs(fontesMes.valor-valsSolto[0])>1){
+      var alternativaSolto = valsSolto.slice();
+      alternativaSolto[0] = fontesMes.valor;
+      campoSolto.alternativas = [{valor:alternativaSolto, tentativas:1}];
+    }
+    return campoSolto;
   }
 
   if(entradas.length>=3){
@@ -3340,7 +3637,7 @@ function extrairIcms(linhas, linhasNorm){
   if(!candidatos.length){
     /* tabela de itens CPFL: cabeçalho "ICMS %" numa linha e a
        alíquota (18,00) repetida nas linhas de consumo TUSD/TE */
-    var temCabecalho = linhasNorm.some(function(l){ return /icms\s*%/.test(l); });
+    var temCabecalho = linhasNorm.some(function(l){ return /icms/.test(l); });
     if(temCabecalho){
       var contagem = {}, fonteTabela = "";
       linhasNorm.forEach(function(l, idx){
@@ -3378,15 +3675,66 @@ function extrairDebito(linhas, linhasNorm, norm){
     for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
     return "";
   }
+  /* itens que travam (caso C02): conta do mês anterior cobrada de
+     novo e parcelamento ativo do Art. 321/323 = débito aberto/
+     parcelado -> PENDÊNCIA, citando o item encontrado */
+  var travados = [];
+  var mParcela = norm.match(/parcela\s+art\.?\s*32[13]\s*\/\s*32[13]\s*(\d{1,4})\s*\/\s*(\d{1,4})/);
+  if(mParcela){
+    travados.push("parcelamento ativo (Parcela Art. 321/323 "+
+      mParcela[1]+"/"+mParcela[2]+")");
+  } else if(/parcelamento|parcela\s+art/.test(norm)){
+    travados.push("parcelamento ativo nos itens da fatura");
+  }
+  if(/conta mes anterior/.test(norm)){
+    travados.push("“Conta Mês Anterior” cobrada nos itens");
+  }
+  /* atraso já faturado (caso C03): juros/multa/atualização
+     sozinhos são sinal de atenção, não pendência automática */
+  var atrasoItens = [];
+  if(/juros de mora/.test(norm)) atrasoItens.push("juros de mora");
+  if(/multa por atraso/.test(norm)) atrasoItens.push("multa por atraso");
+  if(/atualizacao monetaria/.test(norm)) atrasoItens.push("atualização monetária");
+  var atrasoFaturado = atrasoItens.length
+    ? atrasoItens.join(" + ")+" faturados" : "";
+
+  if(travados.length){
+    var campoTravado = campoDoc("sim-sem", "alto",
+      trechoD(/parcela\s+art|conta mes anterior|parcelamento/),
+      "Débito/parcelamento nos itens: "+travados.join(" e ")+
+      " — pendência: pedir quitação/comprovante ou confirmar a regra local com o Luan."+
+      (atrasoFaturado ? " Também há "+atrasoFaturado+"." : ""));
+    campoTravado.debitoDetalhe = travados.join(" e ");
+    campoTravado.atrasoFaturado = atrasoFaturado;
+    return campoTravado;
+  }
   if(/nada consta|sem debitos?|sem pendencias|nao possui debitos|nao ha debitos|nao constam debitos|nao consta debito|debitos vencidos nao|sem faturas vencidas/.test(norm)){
-    return campoDoc("nao", "medio",
+    var campoSem = campoDoc("nao", "medio",
       trechoD(/nada consta|sem debitos?|sem pendencias|nao possui debitos|nao constam debitos|nao consta debito/),
-      "Fatura indica ausência de débitos.");
+      "Fatura indica ausência de débitos."+
+      (atrasoFaturado ? " Atenção: há "+atrasoFaturado+" (atraso já cobrado)." : ""));
+    campoSem.atrasoFaturado = atrasoFaturado;
+    return campoSem;
   }
   var forte = /debito em aberto|debitos em aberto|possui debito|faturas? em atraso|conta vencida|pendencia financeira|valor em atraso|debitos anteriores|aviso de corte|suspensao do fornecimento por falta de pagamento/;
   if(forte.test(norm)){
-    return campoDoc("sim-sem", "medio", trechoD(forte),
+    var campoForte = campoDoc("sim-sem", "medio", trechoD(forte),
       "Sinal de débito/atraso na fatura — trate como débito sem comprovante até confirmar o pagamento.");
+    campoForte.debitoDetalhe = "sinal de débito em aberto na fatura";
+    campoForte.atrasoFaturado = atrasoFaturado;
+    return campoForte;
+  }
+  if(atrasoFaturado){
+    /* só juros/multa/atualização (e, se houver, serviço de
+       terceiro): não é débito aberto — segue, com atenção */
+    var campoAtraso = campoDoc("nao", "medio",
+      trechoD(/juros de mora|multa por atraso|atualizacao monetaria/),
+      "Só "+atrasoFaturado+" nos itens: atraso já cobrado nesta conta, sem "+
+      "“Conta Mês Anterior” nem parcelamento — não trava sozinho; confirme se não há outra conta vencida."+
+      (/debitos? de outros servicos/.test(norm)
+        ? " “Débitos de outros serviços” é serviço de terceiro, fora da trava." : ""));
+    campoAtraso.atrasoFaturado = atrasoFaturado;
+    return campoAtraso;
   }
   if(/debitos? de outros servicos/.test(norm) &&
      !/\bdebito\b|\batraso\b|pendencia/.test(
@@ -3509,8 +3857,11 @@ function mesclarParse(resultados){
   });
   if(pessoais.length){
     campos.documento = campoDoc("sim", "alto", "",
-      "Documento pessoal enviado junto ("+pessoais[0].legibilidade.palavras+
-      " palavras legíveis). Nome e número não foram lidos nem guardados.");
+      (pessoais[0].documentoPessoalTipo
+        ? pessoais[0].documentoPessoalTipo+" enviada junto. "
+        : "Documento pessoal enviado junto ")+
+      "("+pessoais[0].legibilidade.palavras+
+      " palavras legíveis). Presença registrada — nome, número e datas não foram extraídos nem guardados.");
     if(pessoais[0].origem) campos.documento.origem = pessoais[0].origem;
   }
   /* cliente: melhor confiança entre as fotos da mesma conta */
@@ -4780,6 +5131,88 @@ function textoPdfSuficiente(texto){
   var palavras = (norm.match(/[a-z]{2,}/g)||[]).length;
   return palavras>=40 && (/kwh/.test(norm) || /fatura|vencimento|consumo/.test(norm) || palavras>=120);
 }
+/* PDF com texto embutido, mas valores do gráfico fora da camada
+   de texto (caso C02/C03): meses e barras existem, os números
+   não. Aí renderiza a página e roda OCR por região no gráfico
+   mesmo sendo PDF "com texto". */
+function pdfPrecisaOcrHistorico(texto){
+  var norm = normalizarTexto(texto);
+  if(detectarDocumentoPessoalDigital(norm)) return false;
+  var parse = parseDocumento(texto, {});
+  if(parse.classificacao!=="conta" && parse.classificacao!=="conta-provavel"){
+    return false;
+  }
+  var consumos = parse.campos.consumos && parse.campos.consumos.valor
+    ? parse.campos.consumos.valor : [];
+  if(consumos.length>=6) return false;
+  var mesesRotulo = {};
+  (norm.match(/\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/g)||[])
+    .forEach(function(m){ mesesRotulo[m] = true; });
+  return Object.keys(mesesRotulo).length>=3 ||
+    /historico de consumo|consumo\s*\/\s*kwh|grafico/.test(norm) ||
+    /l{12,}/.test(norm);
+}
+function canvasRecorteXY(origem, x0frac, y0frac, x1frac, y1frac){
+  var x0 = Math.round(origem.width*x0frac);
+  var y0 = Math.round(origem.height*y0frac);
+  var largura = Math.max(50, Math.round(origem.width*(x1frac-x0frac)));
+  var altura = Math.max(50, Math.round(origem.height*(y1frac-y0frac)));
+  var escala = largura<1400 ? Math.min(2, 1400/largura) : 1;
+  var c = document.createElement("canvas");
+  c.width = Math.round(largura*escala); c.height = Math.round(altura*escala);
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(origem, x0, y0, largura, altura, 0, 0, c.width, c.height);
+  return canvasNitidez(canvasCinzaContraste(c));
+}
+/* OCR focado no gráfico de histórico da página renderizada:
+   coluna da direita (layout DANF3E CPFL) + faixa mais densa,
+   com passe de meses/dígitos. */
+function ocrRegiaoGraficoPdf(canvas, callbacks){
+  callbacks = callbacks || {};
+  var cancelado = callbacks.cancelado || function(){ return false; };
+  var onStatus = callbacks.onStatus || function(){};
+  return garantirTesseract(onStatus).then(function(worker){
+    var faixa = faixaMaisDensa(canvas);
+    var regioes = [
+      {nome:"gráfico de histórico (coluna da direita)",
+       canvas:function(){ return canvasRecorteXY(canvas, 0.55, 0.28, 1, 0.9); }},
+      {nome:"faixa do histórico",
+       canvas:function(){ return canvasRegiao(canvas, faixa.y0, faixa.y1); }}
+    ];
+    var textos = [], confiancas = [];
+    var executar = function(i){
+      if(cancelado()){
+        var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
+      }
+      if(i>=regioes.length){
+        return {texto:textos.join("\n"),
+          confianca:confiancas.length
+            ? confiancas.reduce(function(a,b){return a+b;},0)/confiancas.length
+            : 0};
+      }
+      onStatus("Histórico fora do texto do PDF: lendo o "+regioes[i].nome+" com OCR…");
+      return worker.setParameters({
+        tessedit_pageseg_mode:"6",
+        tessedit_char_whitelist:
+          "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/., ",
+        preserve_interword_spaces:"1"
+      }).then(function(){
+        return worker.recognize(regioes[i].canvas());
+      }).then(function(res){
+        var texto = (res && res.data && res.data.text) || "";
+        if(texto.trim()) textos.push(texto);
+        if(res && res.data && typeof res.data.confidence==="number"){
+          confiancas.push(res.data.confidence);
+        }
+        return executar(i+1);
+      });
+    };
+    return executar(0);
+  });
+}
 function lerArquivoPdf(file, callbacks){
   callbacks = callbacks || {};
   var cancelado = callbacks.cancelado || function(){ return false; };
@@ -4792,6 +5225,21 @@ function lerArquivoPdf(file, callbacks){
       var totalPaginas = Math.min(pdf.numPages, 12);
       var textos = [], confiancas = [], usouOcr = false, usouTexto = false;
       var ensemblePagina = null, tentativaPagina = "", tentativasPagina = 0;
+      var primeiraContaCpfl = false, paginasIgnoradas = 0;
+      function renderizarPagina(pagina){
+        var base = pagina.getViewport({scale:1});
+        var escala = Math.min(3, Math.max(2.5, 2200/Math.max(base.width,1)));
+        if(base.width*escala > 3400) escala = 3400/base.width;
+        var viewport = pagina.getViewport({scale:escala});
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        return pagina.render({canvasContext:ctx, viewport:viewport}).promise
+          .then(function(){ return canvas; });
+      }
       var processarPagina = function(n){
         if(cancelado()){
           var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
@@ -4804,6 +5252,7 @@ function lerArquivoPdf(file, callbacks){
             confianca:media,
             fonte:usouOcr ? (usouTexto ? "pdf-misto" : "pdf-ocr") : "pdf-texto",
             paginas:totalPaginas,
+            paginasIgnoradas:paginasIgnoradas,
             tentativa:tentativaPagina, tentativas:tentativasPagina,
             parseEnsemble:(totalPaginas===1 && usouOcr && !usouTexto)
               ? ensemblePagina : null
@@ -4814,41 +5263,85 @@ function lerArquivoPdf(file, callbacks){
         onStatus("PDF: página "+n+" de "+totalPaginas+"…");
         return pdf.getPage(n).then(function(pagina){
           return textoDaPaginaPdf(pagina).then(function(textoEmbutido){
-            if(textoPdfSuficiente(textoEmbutido) || textoEmbutido.trim().length>=400){
+            var temTexto = textoPdfSuficiente(textoEmbutido) ||
+              textoEmbutido.trim().length>=400;
+            /* página institucional genérica (pág. 2 CPFL): fora da
+               extração, com ou sem camada de texto */
+            if(temTexto && ehPaginaInstitucional(textoEmbutido)){
+              paginasIgnoradas++;
+              onStatus("PDF: página "+n+" é material institucional — ignorada na leitura.");
+              onProgresso(n/totalPaginas);
+              return processarPagina(n+1);
+            }
+            if(temTexto){
               usouTexto = true;
+              var normPagina = normalizarTexto(textoEmbutido);
+              if(/cpfl|companhia paulista de forca e luz/.test(normPagina) &&
+                 /danf3e|conta de energia|total a pagar/.test(normPagina)){
+                primeiraContaCpfl = true;
+              }
+              if(pdfPrecisaOcrHistorico(textoEmbutido)){
+                /* histórico só na imagem renderizada: OCR do gráfico
+                   complementa o texto embutido, sem descartá-lo */
+                usouOcr = true;
+                onStatus("PDF com texto, mas histórico fora da camada de texto: "+
+                  "renderizando a página "+n+" para ler o gráfico…");
+                return renderizarPagina(pagina).then(function(canvas){
+                  return ocrRegiaoGraficoPdf(canvas, {
+                    cancelado:cancelado, onStatus:onStatus
+                  }).then(function(r){
+                    confiancas.push(r.confianca);
+                    textos.push("--- Página "+n+" ---\n"+textoEmbutido+
+                      "\nHistorico de consumo (kWh) — OCR do grafico da pagina renderizada\n"+
+                      r.texto);
+                    canvas.width = canvas.height = 0;
+                    onProgresso(n/totalPaginas);
+                    return processarPagina(n+1);
+                  }).catch(function(err){
+                    canvas.width = canvas.height = 0;
+                    if(err && err.codigo==="cancelado") throw err;
+                    /* sem OCR, o texto embutido continua aproveitável */
+                    textos.push("--- Página "+n+" ---\n"+textoEmbutido);
+                    onStatus("Não consegui ler o gráfico com OCR — seguindo com o texto do PDF; confira o histórico na revisão.");
+                    onProgresso(n/totalPaginas);
+                    return processarPagina(n+1);
+                  });
+                });
+              }
               textos.push("--- Página "+n+" ---\n"+textoEmbutido);
+              onProgresso(n/totalPaginas);
+              return processarPagina(n+1);
+            }
+            /* página 2 sem texto depois da conta CPFL = verso
+               institucional em imagem: não gasta OCR nem confunde */
+            if(n>=2 && primeiraContaCpfl){
+              paginasIgnoradas++;
+              onStatus("PDF: página "+n+" é o verso institucional da CPFL — ignorada na leitura.");
               onProgresso(n/totalPaginas);
               return processarPagina(n+1);
             }
             /* PDF escaneado: renderiza em alta resolução e roda OCR */
             usouOcr = true;
-            var base = pagina.getViewport({scale:1});
-            var escala = Math.min(3, Math.max(2.5, 2200/Math.max(base.width,1)));
-            if(base.width*escala > 3400) escala = 3400/base.width;
-            var viewport = pagina.getViewport({scale:escala});
-            var canvas = document.createElement("canvas");
-            canvas.width = Math.round(viewport.width);
-            canvas.height = Math.round(viewport.height);
-            var ctx = canvas.getContext("2d");
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0,0,canvas.width,canvas.height);
             onStatus("PDF escaneado: lendo a página "+n+" de "+totalPaginas+" com OCR…");
-            return pagina.render({canvasContext:ctx, viewport:viewport}).promise
-              .then(function(){
-                return ocrCanvas(canvas, {
-                  cancelado:cancelado, onStatus:onStatus,
-                  onProgresso:function(p){ onProgresso(((n-1)+p)/totalPaginas); }
-                });
+            return renderizarPagina(pagina).then(function(canvas){
+              return ocrCanvas(canvas, {
+                cancelado:cancelado, onStatus:onStatus,
+                onProgresso:function(p){ onProgresso(((n-1)+p)/totalPaginas); }
               }).then(function(r){
                 confiancas.push(r.confianca);
                 ensemblePagina = r.parseEnsemble || null;
                 tentativaPagina = r.tentativa || "";
                 tentativasPagina = r.tentativas || 0;
-                textos.push("--- Página "+n+" ---\n"+r.texto);
+                if(ehPaginaInstitucional(r.texto)){
+                  paginasIgnoradas++;
+                } else {
+                  textos.push("--- Página "+n+" ---\n"+r.texto);
+                }
                 canvas.width = canvas.height = 0;
                 onProgresso(n/totalPaginas);
                 return processarPagina(n+1);
               });
+            });
           });
         });
       };
@@ -5153,9 +5646,11 @@ function qualidadeFoto(a){
 function descreverLeitura(a){
   var l = a.leitura;
   if(!l) return a.status;
-  if(l.fonte==="pdf-texto") return "texto embutido do PDF lido ("+(l.paginas||1)+" pág.)";
+  var ignoradas = l.paginasIgnoradas
+    ? " · "+l.paginasIgnoradas+" pág. institucional ignorada" : "";
+  if(l.fonte==="pdf-texto") return "texto embutido do PDF lido ("+(l.paginas||1)+" pág.)"+ignoradas;
   if(l.fonte==="pdf-ocr") return "PDF escaneado lido com OCR · confiança "+Math.round(l.confianca||0)+"%";
-  if(l.fonte==="pdf-misto") return "PDF lido (texto embutido + OCR) · confiança "+Math.round(l.confianca||0)+"%";
+  if(l.fonte==="pdf-misto") return "PDF lido (texto embutido + OCR do gráfico) · confiança "+Math.round(l.confianca||0)+"%"+ignoradas;
   return "foto lida com OCR · confiança "+Math.round(l.confianca||0)+
     "% · "+(l.tentativas||1)+" tentativa(s) com votação por campo"+
     " · melhor: "+(l.tentativa||"—")+
@@ -5658,6 +6153,12 @@ function estadoDaRevisao(){
   novo.icmsUnknown = $("rev-icms-unknown").checked;
   novo.icms = novo.icmsUnknown ? "" : $("rev-icms").value;
   novo.debito = $("rev-debito").value;
+  var campoDebitoLido = docResultado && docResultado.campos
+    ? docResultado.campos.debito : null;
+  novo.debitoDetalhe = (novo.debito==="sim-sem" && campoDebitoLido &&
+    campoDebitoLido.debitoDetalhe) ? campoDebitoLido.debitoDetalhe : "";
+  novo.atrasoFaturado = (campoDebitoLido && campoDebitoLido.atrasoFaturado)
+    ? campoDebitoLido.atrasoFaturado : "";
   novo.titularTipo = $("rev-titularTipo").value;
   novo.cnpjSituacao = novo.titularTipo==="PJ" ? $("rev-cnpjSituacao").value : "";
   var problema = $("rev-titularProblema").value;
@@ -5870,6 +6371,209 @@ function rodarTesteExtrator(){
       parseDocumento("texto borrado sem palavras claras", {forcarConta:true})
         .classificacao==="conta-provavel"]
   );
+
+  /* ----- casos reais C02/C03 anonimizados (titulares fictícios) -----
+     C02: monofásica, média bruta 175,7/líquida 145,7, com
+     "Conta Mês Anterior" + parcelamento Art. 321/323 1/6
+     -> PENDÊNCIA citando o parcelamento.
+     C03: bifásica, média bruta 172,9/líquida 122,9, só com
+     juros/multa/atualização faturados -> PASSA com atenção. */
+  function textoCpflSintetico(op){
+    var linhasBase = [
+      "CPFL ENERGIA",
+      "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+      "Companhia Paulista de Forca e Luz",
+      "Titular: "+op.titular+"   CPF: ***.***.***-00",
+      "Rua Exemplo de Teste, 200 - Centro",
+      "Cidade Exemplo - SP - CEP 14000-000",
+      "Classificacao: Convencional B1 Residencial",
+      "Tipo de Fornecimento: "+op.ligacaoTexto,
+      "TENSAO NOMINAL EM VOLTS: 127",
+      "Tarifa Social de Energia Eletrica criada pela Lei n 10.438",
+      "Numero da UC",
+      "2.000.000.000-00",
+      "Ref: mes/ano   Vencimento   Total a pagar",
+      "Descricao da operacao Quantidade Tarifa Base Calc ICMS ICMS % ICMS PIS COFINS",
+      op.ref+"   16/12/2026   R$ 256,36",
+      "Consumo Uso Sistema [KWh]-TUSD "+op.refCurta+" kWh "+op.atual+",0000 0,44925000 0,59723301 123,03 123,03 18,00 22,15 1,48 6,85",
+      "Consumo - TE "+op.refCurta+" kWh "+op.atual+",0000 0,29020000 0,38572816 79,46 79,46 18,00 14,30 0,96 4,42"
+    ].concat(op.itensExtra||[]).concat([
+      "Total Distribuidora 212,46",
+      "Consumo / kWh"
+    ]);
+    if(op.historicoRotulado){
+      linhasBase = linhasBase.concat(op.meses.map(function(m,i){
+        return m+" "+op.valores[i]+" "+op.dias[i];
+      }));
+    }
+    if(op.historicoSolto){
+      linhasBase.push(op.valores.map(function(v,i){
+        return v+" "+op.dias[i];
+      }).join(" "));
+    }
+    linhasBase.push("Energia Ativa-kWh unico "+op.medidorAnterior+" "+
+      op.medidorAtual+" 1,00 "+op.atual);
+    return linhasBase.join("\n");
+  }
+  var mesesC02 = ["NOV/26","OUT 26","SET 26","AGO 26","JUL 26","JUN 26","MAI 26",
+    "ABR 26","MAR 26","FEV 26","JAN 26","DEZ 25","NOV 25"];
+  var valoresC02 = [215,184,165,136,148,144,171,155,182,176,215,217,203];
+  var diasC02 = [31,32,29,30,33,29,33,28,30,28,29,33,29];
+  var textoC02 = textoCpflSintetico({
+    titular:"MARIA TESTE FICTICIA", ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", atual:215,
+    meses:mesesC02, valores:valoresC02, dias:diasC02,
+    historicoRotulado:true, medidorAnterior:48304, medidorAtual:48519,
+    itensExtra:[
+      "Conta Mes Anterior OUT/26 28,18",
+      "Parcela Art. 321/323 0001 / 0006 17,81",
+      "Juros de Mora SET/26 0,54",
+      "Multa por Atraso Pgto SET/26 3,03",
+      "Atualizacao Monetaria SET/26 0,15"
+    ]
+  });
+  var parseC02 = parseDocumento(textoC02, {});
+  var estadoC02 = casoBase({
+    distributor:parseC02.campos.distribuidora.valor,
+    connection:parseC02.campos.ligacao.valor,
+    consumos:(parseC02.campos.consumos.valor||[]).join(", "),
+    group:parseC02.campos.grupo.valor,
+    tarifaSocial:"nao",
+    icms:String(parseC02.campos.icms.valor),
+    debito:parseC02.campos.debito.valor,
+    debitoDetalhe:parseC02.campos.debito.debitoDetalhe||"",
+    atrasoFaturado:parseC02.campos.debito.atrasoFaturado||""
+  });
+  var resultadoC02 = evaluate(estadoC02);
+  var fraseC02 = fraseVeredito(resultadoC02);
+
+  var mesesC03 = ["DEZ/26","NOV 26","OUT 26","SET 26","AGO 26","JUL 26","JUN 26",
+    "MAI 26","ABR 26","MAR 26","FEV 26","JAN 26","DEZ 25"];
+  var valoresC03 = [206,180,185,185,154,185,154,165,141,179,162,179,202];
+  var diasC03 = [32,31,32,29,30,33,29,33,28,30,28,29,33];
+  var textoC03 = textoCpflSintetico({
+    titular:"JOSE TESTE FICTICIO", ligacaoTexto:"Bifasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", atual:206,
+    meses:mesesC03, valores:valoresC03, dias:diasC03,
+    historicoSolto:true, medidorAnterior:11024, medidorAtual:11230,
+    itensExtra:[
+      "Juros de Mora OUT/26 1,41",
+      "Juros de Mora NOV/26 1,23",
+      "Multa por Atraso Pgto OUT/26 3,30",
+      "Multa por Atraso Pgto NOV/26 3,24",
+      "Atualizacao Monetaria OUT/26 0,32",
+      "DEBITOS DE OUTROS SERVICOS",
+      "Cartao Beneficiar 43,90"
+    ]
+  });
+  var parseC03 = parseDocumento(textoC03, {});
+  var estadoC03 = casoBase({
+    distributor:parseC03.campos.distribuidora.valor,
+    connection:parseC03.campos.ligacao.valor,
+    consumos:(parseC03.campos.consumos.valor||[]).join(", "),
+    group:parseC03.campos.grupo.valor,
+    tarifaSocial:"nao",
+    icms:String(parseC03.campos.icms.valor),
+    debito:parseC03.campos.debito.valor,
+    debitoDetalhe:parseC03.campos.debito.debitoDetalhe||"",
+    atrasoFaturado:parseC03.campos.debito.atrasoFaturado||""
+  });
+  var resultadoC03 = evaluate(estadoC03);
+
+  /* (a) PDF com texto, histórico só na imagem: a decisão de rodar
+     OCR do gráfico dispara; com o texto do OCR da região (simulado
+     aqui), o histórico fecha e o veredito sai */
+  var textoSemHistorico = textoCpflSintetico({
+    titular:"JOSE TESTE FICTICIO", ligacaoTexto:"Bifasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", atual:206,
+    meses:mesesC03, valores:valoresC03, dias:diasC03,
+    medidorAnterior:11024, medidorAtual:11230,
+    itensExtra:["Juros de Mora OUT/26 1,41"]
+  }) + "\n" + mesesC03.join("\n") +
+    "\nlllllllllllllllllllllllllllllll\nllllllllllllllllllll";
+  var ocrGraficoSimulado = mesesC03.map(function(m,i){
+    return m+" "+valoresC03[i]+" "+diasC03[i];
+  }).join("\n");
+  var parseGrafico = parseDocumento(
+    textoSemHistorico+"\nHistorico de consumo (kWh) — OCR do grafico\n"+
+    ocrGraficoSimulado, {});
+
+  /* página 2 institucional não confunde ligação nem histórico */
+  var textoComPagina2 = "--- Página 1 ---\n"+textoC03+
+    "\n\n--- Página 2 ---\n"+
+    "Baixe o app CPFL e acompanhe seu consumo\n"+
+    "Indicadores de continuidade DIC FIC DMIC\n"+
+    "Limite de Tensao: Monofasico 117 a 133 Trifasico 201 a 231\n"+
+    "Canais de atendimento 0800 010 1010 Ouvidoria";
+  var parsePagina2 = parseDocumento(textoComPagina2, {});
+
+  /* divergência mês atual: sequência começa diferente de
+     TUSD/TE/medidor -> alternativas p/ confirmação de 1 toque */
+  var valoresDivergentes = valoresC03.slice();
+  valoresDivergentes[0] = 260;
+  var parseDivergente = parseDocumento(textoCpflSintetico({
+    titular:"JOSE TESTE FICTICIO", ligacaoTexto:"Bifasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", atual:206,
+    meses:mesesC03, valores:valoresDivergentes, dias:diasC03,
+    historicoSolto:true, medidorAnterior:11024, medidorAtual:11230,
+    itensExtra:[]
+  }), {});
+
+  /* (d) CNH digital sintética: só presença, nenhum dado exibido */
+  var parseCnh = parseDocumento([
+    "REPUBLICA FEDERATIVA DO BRASIL",
+    "MINISTERIO DOS TRANSPORTES",
+    "SECRETARIA NACIONAL DE TRANSITO - SENATRAN",
+    "Documento assinado com certificado digital.",
+    "Validade pelo programa Assinador Serpro."
+  ].join("\n"), {});
+
+  checagens.push(
+    ["C02 sintético: monofásica, média bruta 175,7 / líquida 145,7",
+      parseC02.campos.ligacao.valor==="mono" &&
+      Math.abs(resultadoC02.calc.mediaBruta-175.7)<0.1 &&
+      Math.abs(resultadoC02.calc.mediaLiquida-145.7)<0.1],
+    ["C02 sintético: Conta Mês Anterior + Parcela Art. 321/323 = débito travado",
+      parseC02.campos.debito.valor==="sim-sem" &&
+      /parcelamento ativo \(Parcela Art\. 321\/323 0001\/0006\)/
+        .test(parseC02.campos.debito.debitoDetalhe||"")],
+    ["C02 sintético: PENDÊNCIA citando o parcelamento",
+      resultadoC02.verdict==="pend" &&
+      fraseC02.indexOf("Pendência, porque há parcelamento ativo")===0],
+    ["C03 sintético: bifásica, média bruta 172,9 / líquida 122,9 (sequência solta pareada)",
+      parseC03.campos.ligacao.valor==="bi" &&
+      (parseC03.campos.consumos.valor||[]).length===12 &&
+      Math.abs(resultadoC03.calc.mediaBruta-172.9)<0.1 &&
+      Math.abs(resultadoC03.calc.mediaLiquida-122.9)<0.1],
+    ["C03 sintético: mês atual conferido TUSD = TE = medidor (206)",
+      /TUSD = TE = consumo do medidor \(206 kWh\)/
+        .test(parseC03.campos.consumos.nota||"")],
+    ["C03 sintético: juros/multa sozinhos não travam (débito = não)",
+      parseC03.campos.debito.valor==="nao" &&
+      /juros de mora/.test(parseC03.campos.debito.atrasoFaturado||"")],
+    ["C03 sintético: PASSA na pré-validação com atraso sinalizado no item a item",
+      resultadoC03.verdict==="pass" &&
+      resultadoC03.items.some(function(i){
+        return i.nome==="Atraso faturado (atenção)" && i.status==="ok";
+      })],
+    ["PDF com texto sem valores do histórico dispara OCR do gráfico",
+      pdfPrecisaOcrHistorico(textoSemHistorico)===true &&
+      pdfPrecisaOcrHistorico(textoC03)===false],
+    ["OCR do gráfico (simulado) fecha o histórico de 12 meses",
+      (parseGrafico.campos.consumos.valor||[]).length===12],
+    ["Página 2 institucional ignorada (ligação/histórico intactos)",
+      parsePagina2.campos.ligacao.valor==="bi" &&
+      (parsePagina2.campos.consumos.valor||[]).length===12],
+    ["Divergência no mês atual vira alternativas de 1 toque",
+      parseDivergente.campos.consumos.confianca==="medio" &&
+      !!(parseDivergente.campos.consumos.alternativas||[]).length],
+    ["CNH digital (SENATRAN) = documento pessoal, nenhum dado exibido",
+      parseCnh.classificacao==="documento-pessoal" &&
+      parseCnh.documentoPessoalTipo==="CNH digital" &&
+      parseCnh.textoMascarado==="" &&
+      !parseCnh.cliente.nomeTitular.valor &&
+      parseCnh.campos.documento.valor==="sim"]
+  );
   var acertos = checagens.filter(function(c){return c[1];}).length;
   var box = $("parsertestout");
   box.classList.add("show");
@@ -5995,6 +6699,11 @@ if(typeof window!=="undefined" && window.__igreen){
     return {arquivos:docArquivos, resultado:docResultado, lendo:docLendo};
   };
   window.__igreen.casoBase = casoBase;
+  window.__igreen.pdfPrecisaOcrHistorico = pdfPrecisaOcrHistorico;
+  window.__igreen.parearHistoricoSolto = parearHistoricoSolto;
+  window.__igreen.consumoMesAtualFontes = consumoMesAtualFontes;
+  window.__igreen.ehPaginaInstitucional = ehPaginaInstitucional;
+  window.__igreen.detectarDocumentoPessoalDigital = detectarDocumentoPessoalDigital;
 }
 </script>
 </body>
