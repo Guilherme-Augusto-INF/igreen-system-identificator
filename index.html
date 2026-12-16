@@ -419,6 +419,18 @@
   .concluido h3{margin:0 0 6px;font-size:19px;font-weight:900;color:var(--green-ink)}
   .concluido p{color:#cdeed4;margin:0 0 14px;font-size:15px}
   .concluido .copygrid{margin-bottom:12px}
+  .cliente-field .alt-box{margin-top:10px}
+  .cliente-field .confirm-btn{
+    min-height:44px;border-radius:10px;border:0;background:var(--amber);color:#241a05;
+    font-weight:900;padding:9px 16px;margin-top:10px;
+  }
+  .cliente-field .foto-bloco{color:#ffd27a;font-weight:700}
+  .desc-regra{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:16px;margin-bottom:12px}
+  .desc-regra h4{margin:0 0 10px;font-size:16px;font-weight:900;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .desc-regra textarea{min-height:76px}
+  .desc-onde{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 10px}
+  .desc-onde label{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+  .desc-onde input{width:22px;height:22px;accent-color:var(--green);margin:0}
   @media(max-width:560px){
     .file-card{align-items:flex-start}
     .file-card img,.file-card .pdf-thumb{width:46px;height:46px}
@@ -711,8 +723,15 @@
       </div>
       <div class="cfg-list" id="cfg-list"></div>
 
+      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Descontos e benefícios</h3>
+      <p class="hint">Cada desconto abaixo é procurado no texto da conta (tolerante a acento, caixa e ruído de OCR, ex.: “DESCONTO SOC1AL”). <b>Identificou, reprova imediatamente</b> — a não ser que a regra tenha um <b>critério</b> preenchido: aí só reprova se o critério for atendido. Sem critério = reprova na hora ao identificar. Escreva os padrões do jeito que aparecem na conta, um por linha; use <b>+</b> quando duas frases precisam aparecer juntas (ex.: as duas faixas de consumo). Padrões novos valem para as próximas leituras de foto/PDF.</p>
+      <div id="desc-list"></div>
+      <div class="btnrow" style="margin-bottom:8px">
+        <button type="button" id="btn-desc-add">Adicionar desconto</button>
+      </div>
+
       <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Exportar / importar para a equipe</h3>
-      <p class="hint">Exporte, copie e mande no WhatsApp da equipe. Quem receber cola no campo de importação e toca em aplicar — a configuração fica igual no aparelho dela.</p>
+      <p class="hint">Exporte, copie e mande no WhatsApp da equipe. Quem receber cola no campo de importação e toca em aplicar — a configuração fica igual no aparelho dela. A exportação leva <b>as distribuidoras e a tabela de descontos</b> juntas.</p>
       <div class="field">
         <label for="cfg-export">Configuração atual (texto para copiar)</label>
         <textarea id="cfg-export" readonly></textarea>
@@ -760,6 +779,7 @@
           <li>Média líquida abaixo do mínimo da distribuidora.</li>
           <li><b>Grupo A</b> (alta tensão) ou <b>B optante</b> / transformador próprio.</li>
           <li><b>Tarifa Social</b> ou outro desconto social ativo.</li>
+          <li>Qualquer <b>desconto da tabela</b> (aba Configuração → Descontos e benefícios) identificado na conta: <b>reprova imediatamente</b>, salvo regra com critério preenchido — aí só reprova se o critério for atendido. O veredito cita o desconto e onde foi achado (classificação, itens, aviso ou cabeçalho), e o item a item lista cada desconto procurado, achado ou não achado.</li>
           <li><b>Tarifa Branca</b> ou <b>energia reativa</b> cobrada.</li>
           <li><b>Geração própria</b> com compensação na conta.</li>
           <li><b>CNPJ</b> baixado, inativo ou inapto.</li>
@@ -811,7 +831,8 @@
           <li>Se faltar um bloco (histórico, ligação, ICMS…), o sistema mantém o que leu e pede foto complementar só daquele bloco. Aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
           <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
           <li>RG/CNH enviado junto — inclusive <b>CNH digital em PDF</b> (SENATRAN) e RG/CIN digital — só marca presença e legibilidade: nome, número e datas não são extraídos, exibidos nem copiados.</li>
-          <li>Da conta, nome do titular, endereço/cidade, código de instalação e número da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
+          <li>Da conta, nome do titular, endereço/cidade, código da UC, número/série/data de emissão da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
+          <li><b>Titular, UC e fatura</b> são lidos por votação entre os blocos da conta (na CPFL, o nome aparece no topo e junto à classificação/CPF mascarado; a UC nova tem formato <b>d.ddd.ddd.ddd-dd</b> e também aparece no aviso de troca de código; o número da fatura confere com a <b>chave de acesso de 44 dígitos</b>). Número do medidor nunca vira UC. Campo abaixo de confiança alta pede confirmação de 1 toque mostrando o recorte lido, divergência vira alternativas para tocar, e campo não encontrado pede foto só daquele bloco — sem travar o veredito.</li>
         </ul>
       </div>
 
@@ -897,6 +918,97 @@ var BENEFICIOS = [
    motivoFail:"Geração própria com compensação na conta reprova o perfil — não cadastrar.",
    cliente:"sua conta já tem geração própria com compensação, e nesse caso o desconto da Conexão Green não entra"}
 ];
+
+/* ============================================================
+   MOTOR DE DESCONTOS (v6)
+   Cada regra: nome, padrões como aparecem na conta (um por
+   linha; "+" = frases que precisam aparecer juntas), onde
+   procurar e critério opcional. SEM critério preenchido =
+   REPROVA IMEDIATO ao identificar. Com critério, só reprova
+   se o critério for atendido; critério não atendido não
+   reprova por este desconto; critério impossível de conferir
+   vira INCERTO (confirmar), nunca reprovação chutada.
+   A lista completa de descontos vem do Guilherme; Tarifa
+   Social e Desconto Social já nascem ativos com as
+   assinaturas conhecidas da DANF3E CPFL. O cabeçalho
+   "Tarifa Social criada pela Lei 10.438" sozinho é menção
+   genérica (vem em toda DANF3E, inclusive C02/C03) e não
+   reprova sozinho — reprova a assinatura na classificação,
+   nos itens (faixas 0-120/maior que 120) ou no aviso de
+   redução (Lei 15.235). ============================================================ */
+function descontosPadrao(){
+  return [
+    {id:"tarifa-social", nome:"Tarifa Social", ativo:true,
+     padroes:"Tarifa Social\nbaixa renda\nTSEE",
+     onde:["classificacao","itens","avisos","cabecalho"],
+     criterioTipo:"", criterioValor:""},
+    {id:"desconto-social", nome:"Desconto Social", ativo:true,
+     padroes:"Desconto Social\nConsumo 0 a 120 kWh + Consumo Maior a 120 kWh\nredução Desconto Social Lei 15.235",
+     onde:["classificacao","itens","avisos","cabecalho"],
+     criterioTipo:"", criterioValor:""}
+  ];
+}
+var regrasDesconto = descontosPadrao();
+var ONDE_ROTULO = {classificacao:"classificação", itens:"itens da fatura",
+  avisos:"aviso", cabecalho:"cabeçalho", texto:"texto da fatura",
+  manual:"conferência manual"};
+function normalizarDescontoTexto(t){
+  return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[‐-―]/g,"-");
+}
+function sanitizarRegraDesconto(r, indice){
+  if(!r || typeof r!=="object") return null;
+  var nome = String(r.nome||"").trim().slice(0,80);
+  var padroes = String(r.padroes||"").slice(0,2000);
+  if(!nome && !padroes.trim()) return null;
+  var ondeValidos = ["classificacao","itens","avisos","cabecalho"];
+  var onde = Array.isArray(r.onde)
+    ? r.onde.filter(function(o){ return ondeValidos.indexOf(o)>=0; }) : ondeValidos.slice();
+  var tipos = ["","valor","classe","texto"];
+  return {
+    id:String(r.id||("desconto-"+(indice+1))).replace(/[^a-z0-9-]/gi,"-").slice(0,60) || ("desconto-"+(indice+1)),
+    nome:nome || "Desconto sem nome",
+    ativo:r.ativo!==false,
+    padroes:padroes,
+    onde:onde.length?onde:ondeValidos.slice(),
+    criterioTipo:tipos.indexOf(r.criterioTipo)>=0 ? r.criterioTipo : "",
+    criterioValor:String(r.criterioValor||"").trim().slice(0,120)
+  };
+}
+function criterioDescontoStatus(regra, deteccao, s){
+  /* -> "sem-criterio" | "atendido" | "nao-atendido" | "desconhecido" */
+  if(!regra.criterioTipo) return "sem-criterio";
+  if(regra.criterioTipo==="valor"){
+    var limite = Number(String(regra.criterioValor).replace(",","."));
+    if(isNaN(limite)) limite = 0;
+    if(!deteccao || deteccao.valorDesconto===null ||
+       deteccao.valorDesconto===undefined) return "desconhecido";
+    return deteccao.valorDesconto>limite ? "atendido" : "nao-atendido";
+  }
+  if(regra.criterioTipo==="classe"){
+    if(!s.group || s.group==="nao-sei") return "desconhecido";
+    return normalizarDescontoTexto(s.group)===
+      normalizarDescontoTexto(regra.criterioValor) ? "atendido" : "nao-atendido";
+  }
+  if(regra.criterioTipo==="texto"){
+    if(!deteccao || deteccao.criterioTextoPresente===undefined) return "desconhecido";
+    return deteccao.criterioTextoPresente ? "atendido" : "nao-atendido";
+  }
+  return "sem-criterio";
+}
+function criterioDescontoTexto(regra){
+  if(regra.criterioTipo==="valor"){
+    return "só reprova se o valor do desconto for maior que R$ "+
+      (regra.criterioValor||"0");
+  }
+  if(regra.criterioTipo==="classe"){
+    return "só reprova se a classe for "+(regra.criterioValor||"?");
+  }
+  if(regra.criterioTipo==="texto"){
+    return "só reprova se também aparecer “"+(regra.criterioValor||"?")+"” na conta";
+  }
+  return "sem critério — reprova imediatamente ao identificar";
+}
 
 function configPadrao(){
   return {minimoLiquido:100, mesesHistorico:0, cota:"a-confirmar",
@@ -1056,8 +1168,13 @@ function evaluate(s){
         "preciso confirmar a classe/grupo da sua conta na fatura");
   }
 
-  /* --- benefícios impeditivos --- */
+  /* --- benefícios impeditivos ---
+     Com a conta lida pelas fotos (descontosVerificados), a
+     Tarifa/Desconto Social é decidida pelo motor de descontos
+     abaixo, citando onde foi achada; no manual, vale a
+     resposta do operador neste item. */
   BENEFICIOS.forEach(function(b){
+    if(b.field==="tarifaSocial" && s.descontosVerificados) return;
     var v = s[b.field];
     if(v==="sim"){
       add(b.nome,"fail",b.motivoFail,b.cliente);
@@ -1066,6 +1183,52 @@ function evaluate(s){
     } else {
       add(b.nome,"inc","Não conferido / não sei — verifique na fatura antes de enviar.",
           "preciso confirmar um item da sua conta ("+b.nome.toLowerCase()+") para fechar a conferência");
+    }
+  });
+
+  /* --- motor de descontos: achado/não achado, reprova imediato --- */
+  var deteccoesDesconto = Array.isArray(s.descontosDetectados)
+    ? s.descontosDetectados : [];
+  regrasDesconto.filter(function(r){ return r.ativo; }).forEach(function(regra){
+    var det = null;
+    deteccoesDesconto.forEach(function(d){ if(d.id===regra.id) det = d; });
+    var nomeItem = "Desconto — "+regra.nome;
+    if(det){
+      var ondeLista = (det.ondeTodos && det.ondeTodos.length)
+        ? det.ondeTodos : [det.onde||"texto"];
+      var ondeTexto = ondeLista.map(function(o){
+        return ONDE_ROTULO[o]||o;
+      }).join(", ");
+      var statusCriterio = criterioDescontoStatus(regra, det, s);
+      if(statusCriterio==="sem-criterio" || statusCriterio==="atendido"){
+        add(nomeItem,"fail",
+          "Não passa, porque a conta tem "+regra.nome+
+          " (onde foi achado: "+ondeTexto+"). "+
+          (statusCriterio==="sem-criterio"
+            ? "Regra sem critério: reprova imediatamente ao identificar — não cadastrar."
+            : "Critério atendido ("+criterioDescontoTexto(regra)+") — não cadastrar."),
+          "sua conta tem "+regra.nome+" ativo, e nesse perfil o desconto da Conexão Green não entra",
+          ondeTexto);
+      } else if(statusCriterio==="nao-atendido"){
+        add(nomeItem,"ok",
+          regra.nome+" identificado (onde foi achado: "+ondeTexto+
+          "), mas o critério não foi atendido ("+
+          criterioDescontoTexto(regra)+") — não reprova por este desconto; a triagem segue pelos demais itens.",
+          "", ondeTexto);
+      } else {
+        add(nomeItem,"inc",
+          regra.nome+" identificado (onde foi achado: "+ondeTexto+
+          "), mas não deu para conferir o critério ("+
+          criterioDescontoTexto(regra)+") nesta leitura — confirme na fatura antes de enviar.",
+          "preciso confirmar um desconto que consta na sua conta ("+
+          regra.nome.toLowerCase()+") para fechar a conferência",
+          ondeTexto);
+      }
+    } else if(s.descontosVerificados){
+      add(nomeItem,"ok",
+        "Não encontrado na conta — procurado em "+
+        regra.onde.map(function(o){ return ONDE_ROTULO[o]||o; }).join(", ")+
+        " ("+criterioDescontoTexto(regra)+").");
     }
   });
 
@@ -1272,7 +1435,8 @@ var state = {
   operator:"", code:"", distributor:"", connection:"", consumos:"",
   group:"", tarifaSocial:"", tarifaBranca:"", energiaReativa:"", geracaoPropria:"",
   icms:"", icmsUnknown:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
-  debito:"", debitoDetalhe:"", atrasoFaturado:"", fatura:"", documento:"", assinatura:""
+  debito:"", debitoDetalhe:"", atrasoFaturado:"", fatura:"", documento:"", assinatura:"",
+  descontosDetectados:[], descontosVerificados:false
 };
 var jaIdentificou = false;
 var ultimoResultado = null;
@@ -1283,16 +1447,25 @@ var ultimoResultado = null;
    validação, limpar ou iniciar nova triagem. Nunca entram nos
    textos copiáveis (ver sanitizarTextoCopiavel). */
 var CAMPOS_CLIENTE = [
-  {key:"nomeTitular", label:"Nome do titular", wide:true, placeholder:"não identificado na conta"},
+  {key:"nomeTitular", label:"Nome do titular", wide:true, critico:true,
+   placeholder:"não identificado na conta",
+   fotoBloco:"fotografe o bloco do topo/classificação, onde ficam o nome do titular e o CPF/CNPJ mascarado"},
   {key:"endereco", label:"Endereço", wide:true, placeholder:"não identificado na conta"},
   {key:"cidadeUf", label:"Cidade / UF", placeholder:"Ex.: Campinas - SP"},
-  {key:"codigoInstalacao", label:"Código de instalação / UC", placeholder:"não identificado"},
-  {key:"numeroFatura", label:"Número da fatura", placeholder:"não identificado"},
+  {key:"codigoInstalacao", label:"Código da UC / instalação", critico:true,
+   placeholder:"não identificado",
+   fotoBloco:"fotografe a caixa “Número da UC” (ou o bloco de classificação/instalação) da fatura"},
+  {key:"numeroFatura", label:"Número da fatura", critico:true,
+   placeholder:"não identificado",
+   fotoBloco:"fotografe o bloco “Nota Fiscal nº … Série …” ou a chave de acesso da fatura"},
+  {key:"serieFatura", label:"Série da fatura", placeholder:"não identificada"},
+  {key:"emissaoFatura", label:"Data de emissão", placeholder:"não identificada"},
   {key:"codigoBarras", label:"Código de barras (só últimos 4)", placeholder:"não identificado", readonly:true},
   {key:"documentoMascarado", label:"CPF / CNPJ (sempre mascarado)", placeholder:"não identificado", readonly:true}
 ];
 var clienteAtual = {};       /* key -> {valor, confianca, nota} */
 var clienteEditados = {};    /* key -> true (edição do operador) */
+var clienteConfirmados = {}; /* key -> true (confirmação de 1 toque no painel) */
 var textosConcluidos = null; /* textos anonimizados pós-conclusão */
 var CONFIANCA_ROTULO_CLIENTE = {"alto":"confiança alta","medio":"confiança média",
   "baixo":"confiança baixa","nao-encontrado":"não encontrado"};
@@ -1305,6 +1478,7 @@ function clienteTemDados(){
 function limparClienteAtual(){
   clienteAtual = {};
   clienteEditados = {};
+  clienteConfirmados = {};
   ["doc-cliente","result-cliente"].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.innerHTML = "";
@@ -1339,24 +1513,74 @@ function painelClienteHTML(){
   if(!clienteTemDados()) return "";
   var campos = CAMPOS_CLIENTE.map(function(def){
     var c = clienteAtual[def.key] || {valor:"", confianca:"nao-encontrado", nota:""};
+    var confirmado = !!clienteConfirmados[def.key];
+    var selo = confirmado
+      ? '<span class="conf alto">confirmado por você</span>'
+      : '<span class="conf '+esc(c.confianca||"nao-encontrado")+'">'+
+        esc(CONFIANCA_ROTULO_CLIENTE[c.confianca]||"não encontrado")+'</span>';
+    var extra = "";
+    if(def.critico && !confirmado && c.valor && c.confianca!=="alto"){
+      extra += '<p class="rsource"><b>Confira o recorte lido:</b> “'+esc(c.valor)+'”'+
+        (c.nota ? " — "+esc(c.nota) : "")+'</p>'+
+        '<button type="button" class="confirm-btn" data-cliente-confirm="'+def.key+
+        '">Confirmar '+esc(def.label.toLowerCase())+'</button>';
+    } else if(c.nota){
+      extra += '<p class="rsource">'+esc(c.nota)+'</p>';
+    }
+    if(def.critico && !c.valor){
+      extra += '<p class="rsource foto-bloco">Não encontrado nesta leitura — '+
+        esc(def.fotoBloco)+'. Isso não trava o veredito de elegibilidade.</p>';
+    }
+    if(c.alternativas && c.alternativas.length && !confirmado){
+      var opcoes = [{valor:c.valor}].concat(c.alternativas)
+        .filter(function(o){ return o && o.valor; });
+      if(opcoes.length>1){
+        extra += '<div class="alt-box"><p>As leituras divergiram — li '+
+          opcoes.map(function(o){ return esc(o.valor); }).join(" ou ")+
+          '? Toque no que está na fatura:</p>'+
+          opcoes.map(function(o){
+            return '<button type="button" data-cliente-alt="'+def.key+
+              '" data-cliente-alt-valor="'+esc(o.valor)+'">'+esc(o.valor)+"</button>";
+          }).join("")+"</div>";
+      }
+    }
     return '<div class="cliente-field'+(def.wide?" wide":"")+'">'+
-      '<div class="rhead"><span class="rlabel">'+esc(def.label)+'</span>'+
-      '<span class="conf '+esc(c.confianca||"nao-encontrado")+'">'+
-      esc(CONFIANCA_ROTULO_CLIENTE[c.confianca]||"não encontrado")+'</span></div>'+
+      '<div class="rhead"><span class="rlabel">'+esc(def.label)+'</span>'+selo+'</div>'+
       '<input type="text" data-cliente-field="'+def.key+'" value="'+esc(c.valor||"")+
       '" placeholder="'+esc(def.placeholder)+'" aria-label="'+esc(def.label)+'"'+
-      (def.readonly?' readonly':'')+' autocomplete="off">'+
-      (c.nota ? '<p class="rsource">'+esc(c.nota)+'</p>' : '')+
-      '</div>';
+      (def.readonly?' readonly':'')+' autocomplete="off">'+extra+'</div>';
   }).join("");
   return '<div class="cliente-panel" role="group" aria-label="Dados do cliente, só durante a validação">'+
     '<h3>Dados do cliente — só durante a validação</h3>'+
     '<p class="aviso"><b>Estes dados aparecem só nesta validação e são apagados ao concluir. Não entram nos resumos.</b> '+
-    'Confira se é o cliente certo e corrija tocando no campo, se a leitura errou. CPF/CNPJ ficam sempre mascarados.</p>'+
+    'Nome do titular, código da UC e número da fatura têm selo próprio: abaixo de confiança alta, confirme com 1 toque ou toque na alternativa certa. CPF/CNPJ ficam sempre mascarados.</p>'+
     '<div class="cliente-grid">'+campos+'</div></div>';
 }
 function ligarPainelCliente(raiz){
   if(!raiz) return;
+  raiz.querySelectorAll("[data-cliente-confirm]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-cliente-confirm");
+      clienteConfirmados[key] = true;
+      renderPainelCliente("doc-cliente");
+      renderPainelCliente("result-cliente");
+      toast("Campo do painel confirmado.");
+    });
+  });
+  raiz.querySelectorAll("[data-cliente-alt]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-cliente-alt");
+      var valor = btn.getAttribute("data-cliente-alt-valor");
+      if(!clienteAtual[key]) clienteAtual[key] = {valor:"", confianca:"medio", nota:""};
+      clienteAtual[key].valor = valor;
+      clienteAtual[key].alternativas = [];
+      clienteEditados[key] = true;
+      clienteConfirmados[key] = true;
+      renderPainelCliente("doc-cliente");
+      renderPainelCliente("result-cliente");
+      toast("Valor confirmado pela sua escolha.");
+    });
+  });
   raiz.querySelectorAll("[data-cliente-field]").forEach(function(inp){
     inp.addEventListener("input", function(){
       var key = inp.getAttribute("data-cliente-field");
@@ -1426,6 +1650,23 @@ function ligarSegs(){
       var v = btn.getAttribute("data-value");
       state[field] = (state[field]===v) ? "" : v;
       if(field==="debito") state.debitoDetalhe = "";
+      if(field==="tarifaSocial" && state.descontosVerificados){
+        /* conferência manual vence a detecção automática do social */
+        if(state.tarifaSocial==="nao"){
+          state.descontosDetectados = (state.descontosDetectados||[])
+            .filter(function(d){
+              return d.id!=="tarifa-social" && d.id!=="desconto-social";
+            });
+        } else if(state.tarifaSocial==="sim" &&
+            !(state.descontosDetectados||[]).some(function(d){
+              return d.id==="tarifa-social" || d.id==="desconto-social";
+            })){
+          state.descontosDetectados = (state.descontosDetectados||[]).concat([{
+            id:"desconto-social", nome:"Desconto Social", onde:"manual",
+            ondeTodos:["manual"], fonte:"", confianca:"alto", valorDesconto:null
+          }]);
+        }
+      }
       sincronizarSegs();
       aoMudar();
     });
@@ -1609,6 +1850,19 @@ function porqueDoItem(i, r){
   if(i.nome==="Grupo / classe"){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar\.?$/,"").replace(/\.$/,""));
     if(i.status==="inc") return "o grupo/classe da conta ainda precisa ser confirmado na fatura";
+    return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.nome.indexOf("Desconto — ")===0){
+    var nomeDesconto = i.nome.replace("Desconto — ","");
+    if(i.status==="fail"){
+      return "a conta tem "+nomeDesconto+" (onde foi achado: "+
+        (i.detalhe||"texto da fatura")+")";
+    }
+    if(i.status==="inc"){
+      return "a conta tem "+nomeDesconto+" (onde foi achado: "+
+        (i.detalhe||"texto da fatura")+
+        ") e o critério dele ainda precisa ser confirmado na fatura";
+    }
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome==="ICMS"){
@@ -1838,7 +2092,8 @@ function baseOk(){
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
     icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
     titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
-    fatura:"sim", documento:"sim", assinatura:"sim"
+    fatura:"sim", documento:"sim", assinatura:"sim",
+    descontosDetectados:[], descontosVerificados:false
   };
 }
 var EXEMPLOS = {
@@ -1891,6 +2146,12 @@ $("form").addEventListener("submit", function(ev){
 $("btn-padrao-ok").addEventListener("click", function(){
   state.group = state.group || "B1";
   state.tarifaSocial = "nao"; state.tarifaBranca = "nao";
+  if(state.descontosVerificados){
+    state.descontosDetectados = (state.descontosDetectados||[])
+      .filter(function(d){
+        return d.id!=="tarifa-social" && d.id!=="desconto-social";
+      });
+  }
   state.energiaReativa = "nao"; state.geracaoPropria = "nao";
   state.titularTipo = state.titularTipo || "PF";
   if(state.titularTipo==="PJ" && !state.cnpjSituacao) state.cnpjSituacao = "ativo";
@@ -1969,6 +2230,7 @@ function montarConfig(){
     });
   });
   atualizarExportacao();
+  montarDescontosConfig();
 }
 function atualizarBadge(id){
   var row = document.querySelector('[data-cfg-row="'+id+'"]');
@@ -1985,36 +2247,12 @@ function atualizarBadge(id){
 function textoExportacao(){
   var dados = {};
   DISTRIBUIDORAS.forEach(function(d){ dados[d.id] = config[d.id]; });
-  return "CONFIG-IGREEN v1 — cole na aba Configuração do Sistema Identificador\n"+
-    JSON.stringify({versao:1, geradoEm:new Date().toISOString(), distribuidoras:dados}, null, 1);
+  return "CONFIG-IGREEN v2 — cole na aba Configuração do Sistema Identificador\n"+
+    JSON.stringify({versao:2, geradoEm:new Date().toISOString(),
+      distribuidoras:dados, descontos:regrasDesconto}, null, 1);
 }
-function atualizarExportacao(){ $("cfg-export").value = textoExportacao(); }
-
-$("cfg-search").addEventListener("input", function(){
-  var q = this.value.trim().toLowerCase();
-  document.querySelectorAll("[data-cfg-row]").forEach(function(row){
-    row.style.display = (!q || row.getAttribute("data-busca").indexOf(q)>=0) ? "" : "none";
-  });
-});
-$("btn-cfg-copy").addEventListener("click", function(){
-  copiarTexto(textoExportacao(), "Configuração copiada — mande no grupo da equipe.");
-});
-$("btn-cfg-reset").addEventListener("click", function(){
-  DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
-  configEditada = {};
-  montarConfig();
-  if(jaIdentificou) identificar(false);
-  toast("Configuração voltou à regra geral (100 kWh líquidos).");
-});
-$("btn-cfg-import").addEventListener("click", function(){
-  var texto = $("cfg-import").value.trim();
-  if(!texto){ toast("Cole primeiro o texto de configuração recebido."); return; }
-  var inicio = texto.indexOf("{");
-  if(inicio<0){ toast("Texto não reconhecido — confira se copiou a exportação inteira."); return; }
-  var dados;
-  try { dados = JSON.parse(texto.slice(inicio)); }
-  catch(e){ toast("Texto inválido — confira se copiou a exportação inteira."); return; }
-  var fonte = dados.distribuidoras || dados;
+function aplicarConfigImportada(dados){
+  var fonte = (dados && dados.distribuidoras) || dados || {};
   var aplicadas = 0;
   DISTRIBUIDORAS.forEach(function(d){
     var c = fonte[d.id];
@@ -2030,12 +2268,173 @@ $("btn-cfg-import").addEventListener("click", function(){
     config[d.id] = novo;
     aplicadas++;
   });
-  if(!aplicadas){ toast("Nenhuma distribuidora reconhecida nesse texto."); return; }
+  var descontosAplicados = 0;
+  if(dados && Array.isArray(dados.descontos)){
+    var novas = dados.descontos.map(sanitizarRegraDesconto)
+      .filter(function(r){ return !!r; });
+    if(novas.length){
+      regrasDesconto = novas;
+      descontosAplicados = novas.length;
+    }
+  }
+  return {distribuidoras:aplicadas, descontos:descontosAplicados};
+}
+function atualizarExportacao(){ $("cfg-export").value = textoExportacao(); }
+
+$("cfg-search").addEventListener("input", function(){
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll("[data-cfg-row]").forEach(function(row){
+    row.style.display = (!q || row.getAttribute("data-busca").indexOf(q)>=0) ? "" : "none";
+  });
+});
+$("btn-cfg-copy").addEventListener("click", function(){
+  copiarTexto(textoExportacao(), "Configuração copiada — mande no grupo da equipe.");
+});
+$("btn-cfg-reset").addEventListener("click", function(){
+  DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
+  configEditada = {};
+  regrasDesconto = descontosPadrao();
+  montarConfig();
+  if(jaIdentificou) identificar(false);
+  toast("Configuração voltou à regra geral (100 kWh líquidos) e aos descontos iniciais.");
+});
+$("btn-cfg-import").addEventListener("click", function(){
+  var texto = $("cfg-import").value.trim();
+  if(!texto){ toast("Cole primeiro o texto de configuração recebido."); return; }
+  var inicio = texto.indexOf("{");
+  if(inicio<0){ toast("Texto não reconhecido — confira se copiou a exportação inteira."); return; }
+  var dados;
+  try { dados = JSON.parse(texto.slice(inicio)); }
+  catch(e){ toast("Texto inválido — confira se copiou a exportação inteira."); return; }
+  var aplicado = aplicarConfigImportada(dados);
+  if(!aplicado.distribuidoras && !aplicado.descontos){
+    toast("Nenhuma distribuidora nem desconto reconhecido nesse texto."); return;
+  }
   montarConfig();
   $("cfg-import").value = "";
   if(jaIdentificou) identificar(false);
-  toast("Configuração aplicada em "+aplicadas+" distribuidora(s) neste aparelho.");
+  toast("Configuração aplicada neste aparelho: "+aplicado.distribuidoras+
+    " distribuidora(s) e "+aplicado.descontos+" regra(s) de desconto.");
 });
+
+/* ---------- tabela editável de descontos e benefícios ---------- */
+function montarDescontosConfig(){
+  var list = $("desc-list");
+  if(!list) return;
+  var ondeOpcoes = [["classificacao","Classificação"],["itens","Itens da fatura"],
+    ["avisos","Avisos"],["cabecalho","Cabeçalho"]];
+  list.innerHTML = regrasDesconto.map(function(r, idx){
+    var ondeChecks = ondeOpcoes.map(function(o){
+      return '<label><input type="checkbox" aria-label="Onde procurar: '+o[1]+'" data-desc-onde="'+idx+'" value="'+o[0]+'"'+
+        (r.onde.indexOf(o[0])>=0?" checked":"")+'> '+o[1]+"</label>";
+    }).join("");
+    var criterioOpcoes = [
+      ["","Sem critério — reprova imediatamente ao identificar"],
+      ["valor","Só reprova se o valor do desconto for maior que R$ …"],
+      ["classe","Só reprova se a classe for … (ex.: B1)"],
+      ["texto","Só reprova se também aparecer o texto/faixa … na conta"]
+    ].map(function(o){
+      return '<option value="'+o[0]+'"'+(r.criterioTipo===o[0]?" selected":"")+">"+
+        esc(o[1])+"</option>";
+    }).join("");
+    return '<div class="desc-regra" data-desc-regra="'+idx+'">'+
+      "<h4>"+esc(r.nome||"Desconto")+" "+
+      '<span class="badge'+(r.criterioTipo?"":" edited")+'">'+
+      esc(r.criterioTipo ? "com critério" : "reprova imediato")+"</span>"+
+      (r.ativo?"":' <span class="badge">desativado</span>')+"</h4>"+
+      '<div class="cfg-grid">'+
+      '<div class="field"><label for="desc-nome-'+idx+'">Nome do desconto</label>'+
+      '<input type="text" aria-label="Nome do desconto" id="desc-nome-'+idx+'" data-desc-campo="nome" data-desc-idx="'+idx+
+      '" value="'+esc(r.nome)+'" autocomplete="off"></div>'+
+      '<div class="field"><label for="desc-criterio-'+idx+'">Ação ao identificar</label>'+
+      '<select aria-label="Ação ao identificar" id="desc-criterio-'+idx+'" data-desc-campo="criterioTipo" data-desc-idx="'+idx+'">'+
+      criterioOpcoes+"</select></div>"+
+      '<div class="field"><label for="desc-valor-'+idx+'">Critério (valor R$ / classe / texto)</label>'+
+      '<input type="text" aria-label="Critério do desconto" id="desc-valor-'+idx+'" data-desc-campo="criterioValor" data-desc-idx="'+idx+
+      '" value="'+esc(r.criterioValor)+'" placeholder="vazio = reprova na hora" autocomplete="off"></div>'+
+      "</div>"+
+      '<div class="field"><label for="desc-padroes-'+idx+'">Como aparece escrito na conta (um padrão por linha; + = frases juntas)</label>'+
+      '<textarea aria-label="Como aparece escrito na conta" id="desc-padroes-'+idx+'" data-desc-campo="padroes" data-desc-idx="'+idx+
+      '" placeholder="Ex.: Desconto Social">'+esc(r.padroes)+"</textarea></div>"+
+      '<span class="flabel" style="display:block;font-weight:700;margin-bottom:4px">Onde procurar</span>'+
+      '<div class="desc-onde">'+ondeChecks+"</div>"+
+      '<div class="btnrow">'+
+      '<button type="button" data-desc-ativo="'+idx+'">'+
+      (r.ativo?"Desativar regra":"Ativar regra")+"</button>"+
+      '<button type="button" class="danger" data-desc-remover="'+idx+'">Remover desconto</button>'+
+      "</div></div>";
+  }).join("");
+
+  function aoEditarDesconto(){
+    atualizarExportacao();
+    if(jaIdentificou) identificar(false);
+  }
+  list.querySelectorAll("[data-desc-campo]").forEach(function(el){
+    el.addEventListener("input", function(){
+      var idx = Number(el.getAttribute("data-desc-idx"));
+      var campo = el.getAttribute("data-desc-campo");
+      if(!regrasDesconto[idx]) return;
+      regrasDesconto[idx][campo] = el.value;
+      aoEditarDesconto();
+    });
+    el.addEventListener("change", function(){
+      var idx = Number(el.getAttribute("data-desc-idx"));
+      var campo = el.getAttribute("data-desc-campo");
+      if(!regrasDesconto[idx]) return;
+      regrasDesconto[idx][campo] = el.value;
+      montarDescontosConfig();
+      aoEditarDesconto();
+      toast("Regra de desconto atualizada nesta sessão.");
+    });
+  });
+  list.querySelectorAll("[data-desc-onde]").forEach(function(el){
+    el.addEventListener("change", function(){
+      var idx = Number(el.getAttribute("data-desc-onde"));
+      if(!regrasDesconto[idx]) return;
+      var marcados = [];
+      list.querySelectorAll('[data-desc-onde="'+idx+'"]').forEach(function(c){
+        if(c.checked) marcados.push(c.value);
+      });
+      regrasDesconto[idx].onde = marcados.length ? marcados
+        : ["classificacao","itens","avisos","cabecalho"];
+      aoEditarDesconto();
+    });
+  });
+  list.querySelectorAll("[data-desc-ativo]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = Number(btn.getAttribute("data-desc-ativo"));
+      if(!regrasDesconto[idx]) return;
+      regrasDesconto[idx].ativo = !regrasDesconto[idx].ativo;
+      montarDescontosConfig();
+      aoEditarDesconto();
+    });
+  });
+  list.querySelectorAll("[data-desc-remover]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = Number(btn.getAttribute("data-desc-remover"));
+      regrasDesconto.splice(idx,1);
+      montarDescontosConfig();
+      aoEditarDesconto();
+      toast("Desconto removido da tabela nesta sessão.");
+    });
+  });
+}
+var btnDescAdd = $("btn-desc-add");
+if(btnDescAdd){
+  btnDescAdd.addEventListener("click", function(){
+    regrasDesconto.push({
+      id:"desconto-"+Date.now().toString(36),
+      nome:"Novo desconto", ativo:true, padroes:"",
+      onde:["classificacao","itens","avisos","cabecalho"],
+      criterioTipo:"", criterioValor:""
+    });
+    montarDescontosConfig();
+    atualizarExportacao();
+    var novo = $("desc-nome-"+(regrasDesconto.length-1));
+    if(novo){ novo.focus(); novo.select(); }
+    toast("Desconto adicionado — escreva o nome e como ele aparece na conta.");
+  });
+}
 
 /* ================= autoteste: 12 casos da especificação ================= */
 function casoBase(extra){
@@ -2045,7 +2444,8 @@ function casoBase(extra){
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
     icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
     titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
-    fatura:"sim", documento:"sim", assinatura:"sim"
+    fatura:"sim", documento:"sim", assinatura:"sim",
+    descontosDetectados:[], descontosVerificados:false
   };
   Object.keys(extra||{}).forEach(function(k){ s[k] = extra[k]; });
   return s;
@@ -2079,6 +2479,8 @@ var CASOS_TESTE = [
 function rodarAutoteste(){
   /* autoteste sempre contra a regra geral, sem a configuração da sessão */
   var backup = config;
+  var backupDescontos = regrasDesconto;
+  regrasDesconto = descontosPadrao();
   config = {};
   DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
   var resultados = CASOS_TESTE.map(function(caso){
@@ -2087,6 +2489,7 @@ function rodarAutoteste(){
             obtido:VEREDITO[obtido].nome, ok:obtido===caso.esperado};
   });
   config = backup;
+  regrasDesconto = backupDescontos;
   return resultados;
 }
 $("btn-selftest").addEventListener("click", function(){
@@ -2133,6 +2536,10 @@ function mascararTexto(t){
   s = s.replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, "[CPF mascarado]");
   s = s.replace(/\(\d{2}\)\s?9?\d{4}[-\s]\d{4}\b/g, "[telefone mascarado]");
   s = s.replace(/\b\d{5}-\d{3}\b/g, "[CEP mascarado]");
+  s = s.replace(/\b\d\.\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, "[UC mascarada]");
+  s = s.replace(/(?:\b\d{4}[ .-]){10}\d{4}\b/g, "[chave de acesso mascarada]");
+  s = s.replace(/\b(nota fiscal|fatura|numero da uc)\b(\s*[:nºo.]*\s*)[0-9][0-9.\-/ ]{3,}[0-9]/gi,
+    "$1$2[mascarado]");
   /* código de barras / linha digitável em grupos */
   s = s.replace(/(?:\b\d{4,}[ .-]){3,}\d{2,}\b/g, "[código mascarado]");
   /* campos rotulados: instalação, unidade consumidora, medidor, RG... */
@@ -2166,20 +2573,26 @@ function mascararDadosCliente(t, cliente){
   });
   return s;
 }
-function campoCliente(valor, confianca, nota){
-  return {valor:valor||"", confianca:valor?(confianca||"medio"):"nao-encontrado", nota:nota||""};
+function campoCliente(valor, confianca, nota, alternativas){
+  return {valor:valor||"", confianca:valor?(confianca||"medio"):"nao-encontrado",
+          nota:nota||"", alternativas:alternativas||[]};
 }
 function clienteVazio(nota){
   var c = {};
   ["nomeTitular","endereco","cidadeUf","codigoInstalacao","numeroFatura",
-   "codigoBarras","documentoMascarado"].forEach(function(k){
+   "serieFatura","emissaoFatura","codigoBarras","documentoMascarado"].forEach(function(k){
     c[k] = campoCliente("", "nao-encontrado", nota||"");
   });
   return c;
 }
 /* Extrai os dados de identificação do cliente da conta, para o
-   painel "só durante a validação". CPF/CNPJ nunca são devolvidos
-   legíveis e o código de barras sai só com os últimos 4 dígitos. */
+   painel "só durante a validação". v6: nome do titular, código
+   da UC e número da fatura são extraídos por candidatos com
+   pontuação e votação entre as ocorrências (na CPFL DANF3E o
+   nome aparece em 2 blocos: destinatário no topo e bloco da
+   classificação/CPF mascarado). Divergência vira alternativas
+   de 1 toque no painel. CPF/CNPJ nunca são devolvidos legíveis
+   e o código de barras sai só com os últimos 4 dígitos. */
 function extrairCliente(linhas, linhasNorm, norm){
   var cliente = clienteVazio("");
   function limparValor(v){
@@ -2193,29 +2606,202 @@ function extrairCliente(linhas, linhasNorm, norm){
     return s;
   }
   function palavrasDe(v){ return (String(v).match(/[A-Za-zÀ-ú]{2,}/g)||[]).length; }
-
-  /* ----- nome do titular ----- */
-  var idxNome = -1;
-  for(var i=0;i<linhas.length && !cliente.nomeTitular.valor;i++){
-    var mNome = linhas[i].match(/^\s*(titular|nome do titular|cliente|nome do cliente|consumidor|nome)\s*[:\-]\s*(.+)$/i);
-    if(!mNome) continue;
-    var nome = limparValor(mNome[2]);
-    if(palavrasDe(nome)>=2 && !/energia|distribuidora|fatura|conta de luz/i.test(nome)){
-      cliente.nomeTitular = campoCliente(nome,
-        /titular|cliente/i.test(mNome[1]) ? "alto" : "medio", "");
-      idxNome = i;
-    }
+  function chaveComparacao(v){
+    return normalizarTexto(v).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
   }
-  if(!cliente.nomeTitular.valor){
-    for(var j=0;j<linhas.length;j++){
-      var mCpf = linhas[j].match(/^\s*([A-Za-zÀ-ú][A-Za-zÀ-ú' ]{5,60}?)\s+(?:cpf|cnpj)\b/i);
-      if(mCpf && palavrasDe(mCpf[1])>=2 && !/energia|distribuidora|fatura/i.test(mCpf[1])){
-        cliente.nomeTitular = campoCliente(limparValor(mCpf[1]), "medio",
-          "Lido junto ao CPF/CNPJ da conta — confira.");
-        idxNome = j;
-        break;
+  /* votação genérica: agrupa candidatos equivalentes, soma
+     ocorrências e devolve vencedor + alternativas divergentes */
+  function votarCandidatos(candidatos, chaveFn, exibicaoFn){
+    var grupos = {}, ordem = [];
+    var vistos = {};
+    candidatos.forEach(function(c){
+      var chave = chaveFn(c.valor);
+      if(!chave) return;
+      var vistoChave = chave+"|"+c.idx+"|"+c.score;
+      if(vistos[vistoChave]) return;
+      vistos[vistoChave] = true;
+      if(!grupos[chave]){
+        grupos[chave] = {valor:c.valor, chave:chave, nota:c.nota||"", melhor:c.score,
+          ocorrencias:0, idxs:{}, idx:c.idx, ehPJ:!!c.ehPJ, serie:c.serie||"",
+          emissao:c.emissao||""};
+        ordem.push(chave);
+      }
+      var g = grupos[chave];
+      if(c.idx>=0 && !g.idxs[c.idx]){ g.idxs[c.idx] = true; g.ocorrencias++; }
+      else if(c.idx<0) g.ocorrencias++;
+      if(c.score>g.melhor){
+        g.melhor = c.score; g.nota = c.nota||g.nota; g.idx = c.idx;
+      }
+      if(exibicaoFn && exibicaoFn(c.valor).length>exibicaoFn(g.valor).length){
+        g.valor = c.valor;
+      }
+      if(c.ehPJ) g.ehPJ = true;
+      if(c.serie && !g.serie) g.serie = c.serie;
+      if(c.emissao && !g.emissao) g.emissao = c.emissao;
+    });
+    var lista = ordem.map(function(k){
+      var g = grupos[k];
+      g.pontos = g.melhor + Math.min(24,(g.ocorrencias-1)*12);
+      return g;
+    }).sort(function(a,b){ return b.pontos-a.pontos; });
+    if(!lista.length) return null;
+    var vencedor = lista[0];
+    vencedor.alternativas = lista.slice(1)
+      .filter(function(g){
+        return g.pontos>=vencedor.pontos*0.55 &&
+          !(g.chave.length<vencedor.chave.length &&
+            vencedor.chave.indexOf(g.chave)>=0);
+      })
+      .slice(0,3)
+      .map(function(g){ return {valor:g.valor}; });
+    return vencedor;
+  }
+
+  /* ================= nome do titular ================= */
+  var TOKENS_ENDERECO = {rua:1,avenida:1,av:1,travessa:1,alameda:1,estrada:1,
+    rodovia:1,praca:1,largo:1,viela:1,jd:1,jardim:1,lote:1,lot:1,res:1,cep:1,
+    bairro:1,quadra:1,bloco:1,apto:1,apartamento:1,km:1,numero:1};
+  var FRASES_PROIBIDAS = ["energia eletrica","distribuidora","companhia","danf",
+    "documento auxiliar","nota fiscal","classificacao","tipo de fornecimento",
+    "tarifa social","desconto social","vencimento","leitura proximo","medidor",
+    "numero da uc","aviso importante","historico","total a pagar","bandeira",
+    "reservado ao fisco","roteiro de leitura","data de apresentacao",
+    "descricao da operacao","quant faturada","uso exclusivo","tensao nominal",
+    "grupo b","convencional","conta de luz","fatura de energia","lote roteiro",
+    "loterias","caixa economica","chave de acesso","protocolo de autorizacao",
+    "ref mes","mes ano","consumo kwh","unidade consumidora","codigo de instalacao"];
+  function ehEnderecoLinha(idx){
+    if(idx<0 || idx>=linhas.length) return false;
+    var ln = linhasNorm[idx].trim();
+    if(/^(rua|avenida|av\.?|travessa|alameda|estrada|rodovia|praca|largo|viela|r\.|jd\.?|jardim|bairro)\b/.test(ln)) return true;
+    if(/\b\d{5}-\d{3}\b/.test(ln)) return true;
+    if(/,\s*\d{1,6}\b/.test(ln) && palavrasDe(ln)>=2 &&
+       !/classificacao|consumo|tusd|icms/.test(ln)) return true;
+    return false;
+  }
+  function ehPJTexto(texto){
+    return /\b(LTDA|EIRELI|EPP|S\.A\.|S\/A)\b/.test(texto) ||
+      /\sME\s*$/.test(texto.trim());
+  }
+  function nomeValido(texto){
+    var t = limparValor(texto);
+    if(t.length<5 || t.length>70) return null;
+    var palavras = t.split(/\s+/).filter(Boolean);
+    if(palavras.length<2 || palavras.length>8) return null;
+    if(/\d/.test(t)) return null;
+    if(t.indexOf(":")>=0) return null;
+    if(/^(titular|cliente|nome|consumidor|razao social)\b/i.test(t)) return null;
+    var ln = normalizarTexto(t);
+    for(var i=0;i<FRASES_PROIBIDAS.length;i++){
+      if(ln.indexOf(FRASES_PROIBIDAS[i])>=0) return null;
+    }
+    var tokens = ln.replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
+    var tokensEndereco = tokens.filter(function(tok){
+      return TOKENS_ENDERECO[tok];
+    }).length;
+    if(tokensEndereco>=1 && !ehPJTexto(t)) return null;
+    var TOKENS_DISTRIBUIDORA = {cpfl:1,enel:1,cemig:1,copel:1,celesc:1,
+      coelba:1,cosern:1,neoenergia:1,equatorial:1,energisa:1,elektro:1,
+      edp:1,light:1,energia:1,eletrica:1,danf3e:1};
+    if(tokens.some(function(tok){ return TOKENS_DISTRIBUIDORA[tok]; }) &&
+       !ehPJTexto(t)) return null;
+    if(/\b(ac|al|ap|am|ba|ce|df|es|go|ma|mt|ms|mg|pa|pb|pr|pe|pi|rj|rn|rs|ro|rr|sc|sp|se|to)$/.test(ln) &&
+       /[-/]/.test(t)) return null; /* cidade-UF */
+    var letras = (t.match(/[A-Za-zÀ-ú]/g)||[]).length;
+    if(letras < t.replace(/\s/g,"").length*0.7) return null;
+    return t;
+  }
+  function pontuarNome(texto, base){
+    var letras = texto.match(/[A-Za-zÀ-ú]/g)||[];
+    var maiusculas = texto.match(/[A-ZÀ-Ú]/g)||[];
+    var pontos = base;
+    if(letras.length && maiusculas.length/letras.length>0.8) pontos += 10;
+    var n = palavrasDe(texto);
+    if(n>=2 && n<=6) pontos += 8; else if(n===7) pontos += 3;
+    if(/[À-ú]/.test(texto)) pontos += 2; /* acento preservado: forma completa */
+    if(ehPJTexto(texto)) pontos += 12;
+    return pontos;
+  }
+  var candidatosNome = [];
+  function adicionarNome(texto, base, idx, nota){
+    var t = nomeValido(texto);
+    if(!t) return;
+    candidatosNome.push({valor:t, score:pontuarNome(t,base), idx:idx,
+      nota:nota||"", ehPJ:ehPJTexto(t)});
+  }
+  /* âncora 1: rótulo explícito */
+  linhas.forEach(function(linha, i){
+    var m = linha.match(/^\s*(titular|nome do titular|razao social|cliente|nome do cliente|consumidor|nome)\s*[:\-]\s*(.+)$/i);
+    if(m) adicionarNome(m[2], 55, i, "Lido no rótulo do titular da conta.");
+    var mCpf = linha.match(/^\s*([A-Za-zÀ-ú][A-Za-zÀ-ú' .&-]{5,60}?)\s+(?:cpf|cnpj)\b/i);
+    if(mCpf) adicionarNome(mCpf[1], 48, i, "Lido junto ao CPF/CNPJ da conta.");
+  });
+  /* âncoras de bloco: acima do endereço, acima do CPF/CNPJ
+     mascarado, perto da classificação, topo destinatário;
+     nome quebrado em 2 linhas entra juntado */
+  var idxClassificacao = -1, idxCpf = [];
+  linhasNorm.forEach(function(ln, i){
+    if(idxClassificacao<0 && /classificacao/.test(ln)) idxClassificacao = i;
+    if(/\b(cpf|cnpj)\b/.test(ln)) idxCpf.push(i);
+  });
+  linhas.forEach(function(linha, i){
+    var base = 0, nota = "";
+    if(ehEnderecoLinha(i+1)){ base = 44; nota = "Lido no bloco do titular, acima do endereço."; }
+    idxCpf.forEach(function(ic){
+      if(i<ic && ic-i<=4 && base<42){
+        base = 42; nota = "Lido no bloco do titular, acima do CPF/CNPJ mascarado.";
+      }
+    });
+    if(idxClassificacao>=0 && Math.abs(i-idxClassificacao)<=6 && base<34){
+      base = 34; nota = "Lido perto do bloco de classificação da conta.";
+    }
+    if(i<15 && base<24 && (ehEnderecoLinha(i+1) || ehEnderecoLinha(i+2) ||
+       ehEnderecoLinha(i+3))){
+      base = 24; nota = "Lido no bloco do destinatário, no topo da conta.";
+    }
+    if(ehPJTexto(linha) && i<25 && base<32){
+      base = 32; nota = "Razão social lida na conta (titular PJ).";
+    }
+    if(base>=24) adicionarNome(linha, base, i, nota);
+    /* nome quebrado em 2 linhas */
+    if(i+1<linhas.length){
+      var fragA = limparValor(linha), fragB = limparValor(linhas[i+1]);
+      var terminaPreposicao = /\b(de|da|do|das|dos|e)$/i.test(fragA);
+      var depoisPar = ehEnderecoLinha(i+2) ||
+        idxCpf.indexOf(i+2)>=0 || idxCpf.indexOf(i+3)>=0 ||
+        (idxClassificacao>=0 && Math.abs(i+1-idxClassificacao)<=6);
+      if((terminaPreposicao || depoisPar) && nomeValido(fragA+" "+fragB) &&
+         palavrasDe(fragA)>=1 && palavrasDe(fragB)>=1 &&
+         !ehEnderecoLinha(i+1)){
+        adicionarNome(fragA+" "+fragB, terminaPreposicao?52:48, i,
+          "Nome juntado de 2 linhas do bloco do titular.");
       }
     }
+  });
+  var nomeVencedor = votarCandidatos(candidatosNome, chaveComparacao,
+    function(v){ return v; });
+  var idxNome = -1;
+  if(nomeVencedor){
+    idxNome = nomeVencedor.idx;
+    var confNome = (nomeVencedor.ocorrencias>=2 && nomeVencedor.pontos>=55) ||
+        nomeVencedor.melhor>=63 ? "alto"
+      : nomeVencedor.pontos>=50 ? "medio" : "baixo";
+    var notaNome = nomeVencedor.nota;
+    if(nomeVencedor.ocorrencias>=2){
+      notaNome = (notaNome?notaNome+" ":"")+
+        "Confere nos "+nomeVencedor.ocorrencias+" blocos da conta.";
+    }
+    if(nomeVencedor.ehPJ){
+      notaNome = (notaNome?notaNome+" ":"")+
+        "Razão social (PJ) — confira a situação do CNPJ no item a item.";
+    }
+    if(nomeVencedor.alternativas.length){
+      notaNome = (notaNome?notaNome+" ":"")+
+        "Os blocos divergiram — toque no nome certo, se este não for.";
+    }
+    cliente.nomeTitular = campoCliente(nomeVencedor.valor, confNome, notaNome,
+      nomeVencedor.alternativas);
+    cliente.nomeTitular.ehPJ = !!nomeVencedor.ehPJ;
   }
 
   /* ----- endereço ----- */
@@ -2227,18 +2813,24 @@ function extrairCliente(linhas, linhasNorm, norm){
     }
   }
   if(!cliente.endereco.valor){
-    var candidatas = [];
-    for(var r=0;r<linhas.length;r++){
-      if(/^\s*(rua|avenida|av\.|travessa|alameda|estrada|rodovia|pra[cç]a|largo|viela)\b/i.test(linhas[r])){
-        candidatas.push(r);
+    var candidatasEnd = [];
+    linhas.forEach(function(linha, r){
+      if(/^\s*(rua|avenida|av\.?|travessa|alameda|estrada|rodovia|pra[cç]a|largo|viela|r\.)\b/i.test(linha)){
+        candidatasEnd.push(r);
       }
-    }
-    if(candidatas.length){
-      var pertoNome = candidatas.filter(function(idx){
-        return idxNome>=0 && idx>idxNome && idx-idxNome<=4;
+    });
+    if(candidatasEnd.length){
+      var pertoNome = candidatasEnd.filter(function(idx){
+        return idxNome>=0 && idx>idxNome && idx-idxNome<=5;
       })[0];
-      var idxEnd = pertoNome!==undefined ? pertoNome : candidatas[0];
+      var idxEnd = pertoNome!==undefined ? pertoNome : candidatasEnd[0];
       var end2 = limparValor(linhas[idxEnd]);
+      /* bairro na linha seguinte (JD VERA CRUZ) entra junto */
+      if(idxEnd+1<linhas.length &&
+         /^\s*(jd\.?|jardim|bairro|res\.?|residencial)\b/i.test(linhas[idxEnd+1]) &&
+         !/\d{5}-\d{3}/.test(linhas[idxEnd+1])){
+        end2 += " - "+limparValor(linhas[idxEnd+1]);
+      }
       if(end2.length>=6){
         cliente.endereco = campoCliente(end2, pertoNome!==undefined?"medio":"baixo",
           pertoNome!==undefined ? "" :
@@ -2261,67 +2853,247 @@ function extrairCliente(linhas, linhasNorm, norm){
     }
   }
   if(!cliente.cidadeUf.valor){
-    var melhor = null;
-    for(var c2=0;c2<linhas.length;c2++){
+    var melhorCidade = null;
+    linhas.forEach(function(linha, c2){
       var ln = linhasNorm[c2];
-      if(/distribuidora|fatura|vencimento|classe|ligacao|historico|icms|total a pagar/.test(ln)) continue;
-      var mCidade = linhas[c2].match(reCidade);
-      if(!mCidade) continue;
-      var cidade = mCidade[1].replace(/^.*?(?:bairro|centro)\s*[-,]?\s*/i,"").trim();
-      if(palavrasDe(cidade)<1 || /energia|conta|rua|avenida/i.test(cidade)) continue;
-      var temCep = /\b\d{5}-\d{3}\b/.test(linhas[c2]);
-      var perto = idxNome>=0 && Math.abs(c2-idxNome)<=5;
+      if(/distribuidora|fatura|vencimento|classe|ligacao|historico|icms|total a pagar/.test(ln)) return;
+      var mCidade = linha.match(reCidade);
+      if(!mCidade) return;
+      var cidade = mCidade[1].replace(/^.*?(?:bairro|centro|jd\.?|jardim)\s*[-,]?\s*/i,"")
+        .replace(/^\d{5}-\d{3}\s*/,"").trim();
+      if(palavrasDe(cidade)<1 || /energia|conta|rua|avenida/i.test(cidade)) return;
+      var temCep = /\b\d{5}-\d{3}\b/.test(linha);
+      var perto = idxNome>=0 && Math.abs(c2-idxNome)<=6;
       var peso = temCep ? 3 : (perto ? 2 : 1);
-      if(!melhor || peso>melhor.peso){
-        melhor = {valor:cidade+" - "+mCidade[2], peso:peso,
+      if(!melhorCidade || peso>melhorCidade.peso){
+        melhorCidade = {valor:cidade+" - "+mCidade[2], peso:peso,
           confianca:temCep?"alto":(perto?"medio":"baixo")};
       }
-    }
-    if(melhor){
-      cliente.cidadeUf = campoCliente(melhor.valor, melhor.confianca,
-        melhor.confianca==="baixo" ? "Confira se é a cidade do cliente." : "");
+    });
+    if(melhorCidade){
+      cliente.cidadeUf = campoCliente(melhorCidade.valor, melhorCidade.confianca,
+        melhorCidade.confianca==="baixo" ? "Confira se é a cidade do cliente." : "");
     }
   }
 
-  /* ----- código de instalação / UC ----- */
-  var reInst = /(c[oó]digo de instala[cç][aã]o|instala[cç][aã]o|unidade consumidora|conta contrato|c[oó]digo do cliente|n[uú]mero do cliente|cliente n[uú]mero|n[uú]mero da uc|\buc\b)\s*[:nºo.]*\s*([0-9][0-9.\-/ ]{3,}[0-9]|[A-Za-z0-9][A-Za-z0-9.\-/]{4,})/i;
-  for(var k=0;k<linhas.length && !cliente.codigoInstalacao.valor;k++){
-    var mInst = linhas[k].match(reInst);
-    if(mInst){
-      var codigo = mInst[2].replace(/\s+/g,"").trim();
-      if(codigo.replace(/\D/g,"").length>=5){
-        cliente.codigoInstalacao = campoCliente(codigo, "alto", "");
+  /* ================= código da UC / instalação =================
+     Ordem: caixa "Número da UC" (formato novo
+     d.ddd.ddd.ddd-dd, tolerando OCR sem pontos/traço),
+     "Código da Instalação"/"Instalação", e os rótulos das
+     outras distribuidoras. O aviso de troca de código (REN
+     ANEEL) confirma a UC nova. Número do medidor NUNCA vira
+     UC. */
+  var medidorNums = {};
+  linhas.forEach(function(linha, i){
+    if(/medidor/.test(linhasNorm[i])){
+      var numsMedidor = linha.match(/\d{5,}/g)||[];
+      if(!numsMedidor.length){
+        numsMedidor = String(linhas[i+1]||"").match(/\d{5,}/g)||[];
       }
+      numsMedidor.forEach(function(n){ medidorNums[n] = true; });
     }
+    if(/energia ativa/.test(linhasNorm[i])){
+      var mMed = linha.match(/^\s*(\d{5,})\b/);
+      if(mMed) medidorNums[mMed[1]] = true;
+    }
+  });
+  function formatarUC(digitos){
+    if(digitos.length===12){
+      return digitos.charAt(0)+"."+digitos.slice(1,4)+"."+
+        digitos.slice(4,7)+"."+digitos.slice(7,10)+"-"+digitos.slice(10,12);
+    }
+    return digitos;
   }
-  if(!cliente.codigoInstalacao.valor){
-    /* CPFL DANF3E: "Número da UC" é cabeçalho, valor na linha abaixo */
-    for(var ku=0;ku<linhas.length-1 && !cliente.codigoInstalacao.valor;ku++){
-      if(/n[uú]mero da uc/i.test(linhas[ku])){
-        var mUc = linhas[ku+1].match(/([0-9][0-9.\- ]{4,}[0-9])/);
-        if(mUc && mUc[1].replace(/\D/g,"").length>=5){
-          cliente.codigoInstalacao = campoCliente(
-            mUc[1].replace(/\s+/g,"").trim(), "alto", "");
+  var candidatosUC = [];
+  function adicionarUC(bruto, score, nota, idx){
+    var texto = String(bruto||"").trim().replace(/\s+/g,"");
+    var digitos = texto.replace(/\D/g,"");
+    if(digitos.length<7 || digitos.length>12) return;
+    if(medidorNums[digitos]) return; /* medidor não é UC */
+    if(/^\d{2}\/\d{2}\/\d{4}$/.test(texto)) return;
+    var valor = digitos.length===12 ? formatarUC(digitos) : texto.toUpperCase();
+    candidatosUC.push({valor:valor, score:score, nota:nota||"", idx:idx});
+  }
+  var ROTULOS_UC = [
+    [/numero da uc/, 52, "Lido na caixa “Número da UC”."],
+    [/codigo de instalacao|codigo da instalacao/, 48, "Lido em “Código de instalação”."],
+    [/unidade consumidora/, 46, "Lido em “Unidade consumidora”."],
+    [/conta contrato/, 44, "Lido em “Conta contrato”."],
+    [/codigo do cliente/, 44, "Lido em “Código do cliente”."],
+    [/numero do cliente|cliente numero/, 42, "Lido em “Número do cliente”."],
+    [/instalacao/, 40, "Lido em “Instalação”."],
+    [/\buc\b/, 34, "Lido junto ao rótulo UC."]
+  ];
+  linhas.forEach(function(linha, i){
+    var ln = linhasNorm[i];
+    /* formato novo pontuado, em qualquer bloco */
+    var mFormato = linha.match(/\b\d[.\s]\d{3}[.\s]\d{3}[.\s]\d{3}\s*-\s*\d{2}\b/);
+    if(mFormato){
+      var contextoUC = /numero da uc|unidade consumidora|instalacao/.test(ln) ||
+        (i>0 && /numero da uc|unidade consumidora|instalacao/.test(linhasNorm[i-1]));
+      var contextoAviso = /novo codigo|codigo.*alterad|ren aneel|troca de codigo/.test(ln) ||
+        (i>0 && /novo codigo|codigo.*alterad|ren aneel/.test(linhasNorm[i-1]));
+      adicionarUC(mFormato[0], contextoUC?62:(contextoAviso?56:40),
+        contextoAviso ? "UC nova confirmada também no aviso de troca de código."
+          : "Formato novo da UC (d.ddd.ddd.ddd-dd).", i);
+    }
+    /* rótulo + valor na mesma linha, ou cabeçalho + valor abaixo */
+    ROTULOS_UC.forEach(function(rot){
+      if(!rot[0].test(ln)) return;
+      if(/medidor/.test(ln)) return;
+      var mRotulo = ln.match(rot[0]);
+      var depois = linha.slice(mRotulo.index + mRotulo[0].length);
+      var mValor = depois.match(/^\s*[:\-]?\s*(?:n[ºo.]?\s*)?([0-9][0-9.\-/ ]{5,}[0-9]|[A-Za-z0-9][A-Za-z0-9.\-/]{5,})/);
+      /* o primeiro número depois do rótulo não pode ser o ano/data */
+      if(mValor && mValor[1].replace(/\D/g,"").length>=7){
+        adicionarUC(mValor[1], rot[1], rot[2], i);
+        return;
+      }
+      for(var d=1; d<=2 && i+d<linhas.length; d++){
+        var mAbaixo = linhas[i+d].match(/([0-9][0-9.\- ]{5,}[0-9])/);
+        if(mAbaixo && mAbaixo[1].replace(/\D/g,"").length>=7 &&
+           !/medidor/.test(linhasNorm[i+d])){
+          adicionarUC(mAbaixo[1], rot[1]+8, rot[2]+" (valor abaixo do cabeçalho)", i+d);
+          break;
         }
       }
+    });
+    /* aviso de troca de código: UC nova citada no texto */
+    if(/novo codigo|codigo de sua instalacao foi alterado|codigo.*alterad|ren aneel/.test(ln)){
+      [linha, linhas[i+1]||""].forEach(function(l, d){
+        var mAviso = String(l).match(/\b\d[.\s]?\d{3}[.\s]?\d{3}[.\s]?\d{3}\s*-?\s*\d{2}\b/);
+        if(mAviso) adicionarUC(mAviso[0], 54,
+          "UC nova citada no aviso de troca de código (REN ANEEL).", i+d);
+      });
+    }
+    /* 12 dígitos sozinhos numa linha: UC sem pontuação do OCR */
+    var soDigitos = linha.trim().match(/^\d{12}$/);
+    if(soDigitos){
+      adicionarUC(soDigitos[0], 26,
+        "12 dígitos lidos sem pontuação — confira se é a UC.", i);
+    }
+  });
+  var ucVencedora = votarCandidatos(candidatosUC,
+    function(v){ return v.replace(/\D/g,""); },
+    function(v){ return v; });
+  if(ucVencedora){
+    var confUC = ucVencedora.pontos>=58 ? "alto"
+      : ucVencedora.pontos>=40 ? "medio" : "baixo";
+    var notaUC = ucVencedora.nota;
+    if(ucVencedora.ocorrencias>=2){
+      notaUC = (notaUC?notaUC+" ":"")+"Confere em "+
+        ucVencedora.ocorrencias+" lugares da conta.";
+    }
+    if(ucVencedora.alternativas.length){
+      notaUC = (notaUC?notaUC+" ":"")+
+        "Leituras divergiram — toque no código certo (medidor não entra aqui).";
+    }
+    cliente.codigoInstalacao = campoCliente(ucVencedora.valor, confUC, notaUC,
+      ucVencedora.alternativas);
+  }
+
+  /* ================= número da fatura =================
+     "NOTA FISCAL Nº … SÉRIE … / DATA DE EMISSÃO", "Fatura nº",
+     DANF3E/Nota Fiscal Conta de Energia, e derivação da chave
+     de acesso de 44 dígitos (número da NF nas posições da
+     chave), conferida com o número impresso. */
+  var candidatosFatura = [];
+  var faturasVistas = {};
+  function adicionarFatura(bruto, score, nota, idx, serie, emissao){
+    var digitos = String(bruto||"").replace(/\D/g,"");
+    if(digitos.length<4 || digitos.length>12) return;
+    if(medidorNums[digitos]) return;
+    var vistaChave = digitos+"|"+(nota||"");
+    if(faturasVistas[vistaChave]) return;
+    faturasVistas[vistaChave] = true;
+    candidatosFatura.push({valor:digitos, score:score, nota:nota||"",
+      idx:idx, serie:serie||"", emissao:emissao||""});
+  }
+  linhas.forEach(function(linha, i){
+    var junto = linha+" "+(linhas[i+1]||"");
+    var lnJunto = normalizarTexto(junto);
+    var mSerie = lnJunto.match(/serie\s*[:\-]?\s*(\d{1,3})\b/);
+    var mEmissao = lnJunto.match(/data de emissao\s*[:\-]?\s*(\d{2}\/\d{2}\/\d{4})/) ||
+      lnJunto.match(/emissao\s*[:\-]\s*(\d{2}\/\d{2}\/\d{4})/);
+    var serie = mSerie ? String(Number(mSerie[1])) : "";
+    var emissao = mEmissao ? mEmissao[1] : "";
+    var mNF = junto.match(/nota fiscal(?:\s+conta de energia(?:\s+eletrica)?)?[^0-9]{0,16}(?:n[ºo.]?|numero)?\s*[:\-]?\s*(\d[\d.]{2,}\d|\d{4,})/i);
+    if(mNF && !/chave de acesso/.test(lnJunto.slice(0, lnJunto.indexOf("nota fiscal")+30))){
+      adicionarFatura(mNF[1], 62,
+        "Lido em “Nota Fiscal nº”"+(serie?" (série "+serie+")":"")+".",
+        i, serie, emissao);
+    }
+    var mFat = junto.match(/(?:numero da fatura|fatura\s*n[ºo.]?|n[ºo.]\s*da\s*(?:fatura|conta)|numero da conta)\s*[:\-]?\s*(\d[\d.\-/]{2,}\d|\d{4,})/i);
+    if(mFat) adicionarFatura(mFat[1], 58, "Lido no número da fatura/conta.", i, serie, emissao);
+    var mDoc = linha.match(/(?:numero do documento|documento\s*n[ºo.])\s*[:\-]?\s*(\d[\d.\-/]{2,}\d|\d{4,})/i);
+    if(mDoc) adicionarFatura(mDoc[1], 42, "Lido no número do documento.", i, serie, emissao);
+    var mDanf = junto.match(/(?:danf3e|nf3e|nf-?e|nota fiscal eletronica)[^0-9]{0,24}(?:n[ºo.]?|numero)?\s*[:\-]?\s*(\d[\d.]{2,}\d|\d{4,})/i);
+    if(mDanf) adicionarFatura(mDanf[1], 52, "Lido no DANF3E/Nota Fiscal Eletrônica.", i, serie, emissao);
+  });
+  /* chave de acesso: 44 dígitos (cUF2 AAMM4 CNPJ14 mod2 série3
+     nNF9 tpEmis1 cNF8 cDV1) — número nas posições 26-34 */
+  var textoJunto = linhas.join("\n");
+  var reChave = /(?:\d[ .-]?){43}\d/g, mChave;
+  while((mChave = reChave.exec(textoJunto)) !== null){
+    var chave = mChave[0].replace(/\D/g,"");
+    if(chave.length!==44) continue;
+    var modelo = chave.slice(20,22);
+    var serieChave = String(Number(chave.slice(22,25)));
+    var numeroChave = chave.slice(25,34);
+    var somaDV = 0;
+    for(var dpos=0; dpos<43; dpos++){
+      somaDV += Number(chave.charAt(42-dpos)) * (2 + (dpos % 8));
+    }
+    var dvEsperado = 11 - (somaDV % 11);
+    if(dvEsperado>=10) dvEsperado = 0;
+    var dvOk = dvEsperado === Number(chave.charAt(43));
+    var modeloOk = ["55","65","66"].indexOf(modelo)>=0;
+    var emissaoChave = chave.slice(4,6)+"/20"+chave.slice(2,4);
+    adicionarFatura(numeroChave,
+      dvOk && modeloOk ? 58 : modeloOk ? 40 : 26,
+      "Derivado da chave de acesso de 44 dígitos"+
+        (dvOk ? " (dígito verificador confere)" : " (confira: dígito verificador não fechou)")+
+        ", série "+serieChave+".",
+      -1, serieChave, emissaoChave);
+    break;
+  }
+  var faturaVencedora = votarCandidatos(candidatosFatura,
+    function(v){ return v.replace(/^0+/,"") || "0"; },
+    function(v){ return v; });
+  if(faturaVencedora){
+    var confFat = faturaVencedora.pontos>=58 ? "alto"
+      : faturaVencedora.pontos>=40 ? "medio" : "baixo";
+    var notaFat = faturaVencedora.nota;
+    if(faturaVencedora.ocorrencias>=2){
+      notaFat = (notaFat?notaFat+" ":"")+
+        "Número impresso e chave de acesso conferem.";
+    }
+    if(faturaVencedora.alternativas.length){
+      notaFat = (notaFat?notaFat+" ":"")+
+        "Impresso e chave divergiram — toque no número certo.";
+    }
+    cliente.numeroFatura = campoCliente(faturaVencedora.valor, confFat, notaFat,
+      faturaVencedora.alternativas);
+    if(faturaVencedora.serie){
+      cliente.serieFatura = campoCliente(faturaVencedora.serie, confFat,
+        "Série da nota fiscal/fatura.");
+    }
+    if(faturaVencedora.emissao){
+      cliente.emissaoFatura = campoCliente(faturaVencedora.emissao,
+        /^\d{2}\/\d{2}\/\d{4}$/.test(faturaVencedora.emissao) ? confFat : "medio",
+        /^\d{2}\/\d{4}$/.test(faturaVencedora.emissao)
+          ? "Mês/ano de emissão derivados da chave de acesso."
+          : "Data de emissão da nota fiscal/fatura.");
     }
   }
 
-  /* ----- número da fatura ----- */
-  var reFatura = /(n[uú]mero da fatura|fatura\s*n[ºo.]?|nota fiscal(?: eletr[oô]nica)?|nf-?e|n[uú]mero do documento|documento\s*n[ºo.])\s*[:\-]?\s*([0-9][0-9.\-/]{2,}[0-9])/i;
-  for(var f=0;f<linhas.length && !cliente.numeroFatura.valor;f++){
-    var mFat = linhas[f].match(reFatura);
-    if(mFat && !/^\d{2}\/\d{2}\/\d{4}$/.test(mFat[2])){
-      cliente.numeroFatura = campoCliente(mFat[2].trim(), "alto", "");
-    }
-  }
-
-  /* ----- código de barras: só últimos 4 ----- */
-  var mBarras = String(linhas.join("\n")).match(/(?:\b\d{4,}[ .]){3,}\d{4,}\b/) ||
-    String(linhas.join("\n")).match(/\b\d{30,}\b/);
+  /* ----- código de barras: só últimos 4 (conferência) ----- */
+  var mBarras = textoJunto.match(/(?:\b\d{4,}[ .]){3,}\d{4,}\b/) ||
+    textoJunto.match(/\b\d{30,}\b/);
   if(mBarras){
     var digitosBarras = mBarras[0].replace(/\D/g,"");
-    if(digitosBarras.length>=30){
+    var ehChaveAgrupada = /^(?:\d{4}[ .-]){10}\d{4}$/.test(mBarras[0].trim());
+    if(digitosBarras.length>=30 && !ehChaveAgrupada){
       cliente.codigoBarras = campoCliente("•••• •••• "+digitosBarras.slice(-4), "medio",
         "Só os últimos 4 dígitos — o código completo não é necessário para validar.");
     }
@@ -2672,6 +3444,7 @@ function parseDocumento(textoBruto, opcoes){
       (documentoDigital ? documentoDigital+" detectada. " : "Documento pessoal detectado. ")+
       "Presença e legibilidade registradas ("+palavras+" palavras legíveis) — nome, número e datas não foram extraídos nem guardados.");
     return {tipo:tipo, classificacao:"documento-pessoal", campos:campos, textoMascarado:"",
+            descontos:[],
             cliente:clienteVazio("Documento pessoal: dados não extraídos."),
             legibilidade:legibilidade, score:1,
             documentoPessoalTipo:documentoDigital||"documento pessoal",
@@ -2890,6 +3663,33 @@ function parseDocumento(textoBruto, opcoes){
 
   /* ----- benefícios impeditivos ----- */
   campos.tarifaSocial = detectarTarifaSocial(linhas, linhasNorm, norm);
+  /* motor de descontos: cada regra da tabela procurada na conta;
+     Tarifa/Desconto Social detectado confirma o campo acima e,
+     se a assinatura clássica achar e o motor não, sintetiza a
+     detecção para o veredito citar o desconto e onde foi achado */
+  var resultadoDescontos = detectarDescontos(linhas, linhasNorm, norm);
+  var deteccoesDesconto = resultadoDescontos.deteccoes;
+  var socialDetectado = deteccoesDesconto.filter(function(d){
+    return d.id==="tarifa-social" || d.id==="desconto-social";
+  })[0];
+  if(socialDetectado){
+    campos.tarifaSocial = campoDoc("sim", socialDetectado.confianca,
+      socialDetectado.fonte,
+      socialDetectado.nome+" identificado ("+
+      socialDetectado.ondeTodos.map(function(o){
+        return ONDE_ROTULO[o]||o;
+      }).join(", ")+") — reprova imediatamente, salvo critério da regra.");
+  } else if(campos.tarifaSocial.valor==="sim"){
+    deteccoesDesconto.push({
+      id:"desconto-social", nome:"Desconto Social",
+      onde:/classificacao/.test(normalizarTexto(campos.tarifaSocial.fonte||""))
+        ? "classificacao" : "itens",
+      ondeTodos:[/classificacao/.test(normalizarTexto(campos.tarifaSocial.fonte||""))
+        ? "classificacao" : "itens"],
+      fonte:campos.tarifaSocial.fonte||"",
+      confianca:campos.tarifaSocial.confianca, valorDesconto:null
+    });
+  }
   campos.tarifaBranca = detectarBeneficio(linhas, linhasNorm,
     /tarifa branca|modalidade tarifaria branca/, "Tarifa Branca");
   campos.energiaReativa = detectarBeneficio(linhas, linhasNorm,
@@ -2926,6 +3726,11 @@ function parseDocumento(textoBruto, opcoes){
      silencioso: confiança média/baixa + nota "inferido — confirme". */
   /* candidato interno p/ inferência; só é exposto se não for "outro" */
   var clienteCandidato = extrairCliente(linhas, linhasNorm, norm);
+  if(clienteCandidato.nomeTitular.ehPJ &&
+     campos.titularTipo.valor!=="PJ"){
+    campos.titularTipo = campoDoc("PJ", "medio", "",
+      "Razão social com LTDA/ME/EIRELI/S.A. no bloco do titular — titular PJ; confira a situação do CNPJ.");
+  }
   if(campos.ligacao.valor==="nao-sei"){
     var ligInferida = null, fonteInferida = "", notaInferida = "";
     for(var di=0;di<linhasNorm.length && !ligInferida;di++){
@@ -3145,6 +3950,7 @@ function parseDocumento(textoBruto, opcoes){
   if(classificacao==="conta-provavel" && tipo==="incerto") tipo = "conta-provavel";
   var cliente = classificacao!=="outro" ? clienteCandidato : clienteVazio("");
   return {tipo:tipo, classificacao:classificacao, campos:campos, cliente:cliente,
+          descontos:deteccoesDesconto,
           textoMascarado:mascararDadosCliente(texto, cliente),
           legibilidade:legibilidade, score:score, criticos:criticos,
           sinaisConta:sinais.rotulos, sinaisPontos:sinais.pontos};
@@ -3532,6 +4338,150 @@ function extrairGrupo(linhas, linhasNorm, norm){
   return campoDoc("nao-sei", "nao-encontrado", "", "Grupo/classe não identificado.");
 }
 
+
+/* ============================================================
+   DETECTOR DE DESCONTOS (v6) — procura cada regra da tabela
+   (aba Configuração) no texto da conta, tolerante a acento,
+   caixa e ruído de OCR ("DESCONTO SOC1AL", "tarifa soclal").
+   Padrão um por linha; "+" = frases juntas. Menção genérica
+   (cabeçalho "Tarifa Social criada pela Lei 10.438", texto
+   informativo "saiba como solicitar") e negação explícita
+   ("não possui") não contam como desconto ativo. ============================================================ */
+function textoToleranteOCR(t){
+  return normalizarTexto(t)
+    .replace(/([a-z])1(?=[a-z])/g, "$1i")
+    .replace(/([a-z])0(?=[a-z])/g, "$1o")
+    .replace(/\s+/g, " ");
+}
+function frasePresenteTolerante(frase, linhasTolerantes, textoTolerante, linhasNorm){
+  var alvo = textoToleranteOCR(frase).trim();
+  if(!alvo) return null;
+  var exatas = [];
+  for(var i=0;i<linhasTolerantes.length;i++){
+    if(linhasTolerantes[i].indexOf(alvo)>=0){
+      var originalTem = linhasNorm &&
+        linhasNorm[i].replace(/\s+/g," ").indexOf(alvo)>=0;
+      exatas.push({linha:i, fuzzy:!originalTem});
+    }
+  }
+  if(exatas.length) return exatas;
+  if(textoTolerante.indexOf(alvo)>=0) return [{linha:-1, fuzzy:false}];
+  /* fuzzy por palavra: 1 letra trocada (2 em palavra longa) */
+  var palavrasAlvo = alvo.split(" ").filter(Boolean);
+  if(palavrasAlvo.length===1 && palavrasAlvo[0].length<7) return null;
+  for(var li=0;li<linhasTolerantes.length;li++){
+    var palavrasLinha = linhasTolerantes[li].split(/[^a-z0-9]+/).filter(Boolean);
+    for(var ini=0; ini+palavrasAlvo.length<=palavrasLinha.length; ini++){
+      var ok = true, trocas = 0;
+      for(var w=0;w<palavrasAlvo.length;w++){
+        var a = palavrasAlvo[w], b = palavrasLinha[ini+w];
+        if(a===b) continue;
+        var limite = a.length>=7 ? 2 : a.length>=5 ? 1 : 0;
+        if(!limite || Math.abs(a.length-b.length)>limite ||
+           distanciaEdicao(a,b)>limite){ ok = false; break; }
+        trocas++;
+      }
+      if(ok && trocas>0) return [{linha:li, fuzzy:true}];
+    }
+  }
+  return null;
+}
+function ondeDaLinhaDesconto(ln, idx){
+  if(/criada pela lei|danf|documento auxiliar/.test(ln)) return "cabecalho";
+  if(/classificacao|classe|subclasse/.test(ln)) return "classificacao";
+  if(/aviso|reducao|importante/.test(ln)) return "avisos";
+  if(/consumo|tusd|\bte\b|kwh|r\$|desconto|beneficio|item/.test(ln)) return "itens";
+  if(idx>=0 && idx<6) return "cabecalho";
+  return "texto";
+}
+function valorDescontoDaLinha(linhaOriginal){
+  var m = String(linhaOriginal||"").match(/r\$\s*(-?[\d.]+,\d{2})/i) ||
+    String(linhaOriginal||"").match(/-\s*([\d.]+,\d{2})\b/);
+  if(!m) return null;
+  var v = parseNumeroBR(m[1].replace("-",""));
+  return isNaN(v) ? null : Math.abs(v);
+}
+function detectarDescontos(linhas, linhasNorm, norm){
+  var linhasTolerantes = linhas.map(textoToleranteOCR);
+  var textoTolerante = textoToleranteOCR(linhas.join("\n"));
+  var deteccoes = [], genericos = [], explicitosNao = [];
+  regrasDesconto.filter(function(r){ return r.ativo; }).forEach(function(regra){
+    var padroes = String(regra.padroes||"").split(/\n+/)
+      .map(function(x){ return x.trim(); }).filter(Boolean);
+    var achados = [];
+    padroes.forEach(function(padrao){
+      var partes = padrao.split("+").map(function(x){ return x.trim(); })
+        .filter(Boolean);
+      if(!partes.length) return;
+      var resultadosPorParte = partes.map(function(parte){
+        return frasePresenteTolerante(parte, linhasTolerantes, textoTolerante, linhasNorm);
+      });
+      if(resultadosPorParte.some(function(r){ return !r; })) return;
+      var resultados = [];
+      resultadosPorParte.forEach(function(lista){
+        lista.forEach(function(r){ resultados.push(r); });
+      });
+      resultados.forEach(function(r){
+        var ln = r.linha>=0 ? linhasNorm[r.linha] : "";
+        var original = r.linha>=0 ? linhas[r.linha].trim() : "";
+        var generico = /criada pela lei|saiba|tem direito|para solicitar|como solicitar|requisitos|informac/.test(ln);
+        var negacao = /nao possui|nao tem|sem desconto|ausencia|nao se aplica|nao consta/.test(ln);
+        achados.push({
+          onde:ondeDaLinhaDesconto(ln, r.linha),
+          linha:r.linha, fuzzy:r.fuzzy, generico:generico, negacao:negacao,
+          fonte:original, valorDesconto:valorDescontoDaLinha(original),
+          conjunto:partes.length>1
+        });
+      });
+    });
+    var ativos = achados.filter(function(a){
+      if(a.negacao || a.generico) return false;
+      if(regra.onde && regra.onde.length && a.onde!=="texto" &&
+         regra.onde.indexOf(a.onde)<0) return false;
+      return true;
+    });
+    if(!ativos.length){
+      if(achados.some(function(a){ return a.negacao; })){
+        explicitosNao.push(regra.id);
+      } else if(achados.length){
+        genericos.push(regra.id);
+      }
+      return;
+    }
+    var ondeTodos = [];
+    ativos.forEach(function(a){
+      if(ondeTodos.indexOf(a.onde)<0) ondeTodos.push(a.onde);
+    });
+    var ordemOnde = ["classificacao","itens","avisos","cabecalho","texto"];
+    ondeTodos.sort(function(a,b){
+      return ordemOnde.indexOf(a)-ordemOnde.indexOf(b);
+    });
+    var melhor = ativos.slice().sort(function(a,b){
+      return (a.fuzzy?1:0)-(b.fuzzy?1:0) ||
+        ordemOnde.indexOf(a.onde)-ordemOnde.indexOf(b.onde);
+    })[0];
+    var valores = ativos.map(function(a){ return a.valorDesconto; })
+      .filter(function(v){ return v!==null && v!==undefined; });
+    var confianca = (!melhor.fuzzy && melhor.onde!=="texto" &&
+        melhor.onde!=="cabecalho" && !melhor.conjunto) ? "alto"
+      : (!melhor.fuzzy || ondeTodos.length>=2 ||
+         melhor.onde==="classificacao" || melhor.onde==="itens")
+        ? "medio" : "baixo";
+    if(melhor.conjunto && ondeTodos.length===1) confianca = "medio";
+    var deteccao = {
+      id:regra.id, nome:regra.nome, onde:ondeTodos[0], ondeTodos:ondeTodos,
+      fonte:melhor.fonte, confianca:confianca,
+      valorDesconto:valores.length ? Math.max.apply(null,valores) : null
+    };
+    if(regra.criterioTipo==="texto" && regra.criterioValor){
+      deteccao.criterioTextoPresente = !!frasePresenteTolerante(
+        regra.criterioValor, linhasTolerantes, textoTolerante, linhasNorm);
+    }
+    deteccoes.push(deteccao);
+  });
+  return {deteccoes:deteccoes, genericos:genericos, explicitosNao:explicitosNao};
+}
+
 /* Tarifa/Desconto Social no layout CPFL DANF3E: aparece na linha
    de classificação ("Convencional B1 Residencial - Desconto
    Social"), no aviso de redução e na assinatura das faixas de
@@ -3785,7 +4735,8 @@ function mesclarParse(resultados){
   if(!base && pessoais.length){
     var so = pessoais[0];
     return {tipo:"documento-pessoal", classificacao:"documento-pessoal", campos:so.campos,
-            textoMascarado:"", cliente:clienteVazio("Documento pessoal: dados não extraídos."),
+            textoMascarado:"", descontos:[],
+            cliente:clienteVazio("Documento pessoal: dados não extraídos."),
             legibilidade:so.legibilidade, score:so.score,
             sinaisConta:so.sinaisConta||[], sinaisPontos:so.sinaisPontos||0,
             temDocumentoPessoal:true, outros:outros.length};
@@ -3864,15 +4815,48 @@ function mesclarParse(resultados){
       " palavras legíveis). Presença registrada — nome, número e datas não foram extraídos nem guardados.");
     if(pessoais[0].origem) campos.documento.origem = pessoais[0].origem;
   }
-  /* cliente: melhor confiança entre as fotos da mesma conta */
+  /* cliente: melhor confiança entre as fotos da mesma conta;
+     valor divergente entre fotos vira alternativa de 1 toque */
   var cliente = clienteVazio("");
   contas.forEach(function(r){
     if(!r.cliente) return;
     Object.keys(cliente).forEach(function(k){
       var atual = cliente[k], novo = r.cliente[k];
       if(!novo || !novo.valor) return;
-      if(!atual.valor || (CONFIANCA_PESO[novo.confianca]||0)>(CONFIANCA_PESO[atual.confianca]||0)){
+      if(!atual.valor){
         cliente[k] = novo;
+      } else if(novo.valor!==atual.valor &&
+          (CONFIANCA_PESO[novo.confianca]||0)>(CONFIANCA_PESO[atual.confianca]||0)){
+        var copiaNovo = {};
+        Object.keys(novo).forEach(function(ch){ copiaNovo[ch] = novo[ch]; });
+        copiaNovo.alternativas = [{valor:atual.valor}]
+          .concat(novo.alternativas||[]);
+        cliente[k] = copiaNovo;
+      } else if(novo.valor!==atual.valor){
+        atual.alternativas = (atual.alternativas||[])
+          .concat([{valor:novo.valor}]);
+      } else if((CONFIANCA_PESO[novo.confianca]||0)>(CONFIANCA_PESO[atual.confianca]||0)){
+        cliente[k] = novo;
+      }
+    });
+  });
+  /* descontos: união das detecções das fotos, por regra */
+  var descontosMesclados = [];
+  contas.forEach(function(r){
+    (r.descontos||[]).forEach(function(d){
+      var existente = descontosMesclados.filter(function(x){
+        return x.id===d.id;
+      })[0];
+      if(!existente){ descontosMesclados.push(d); return; }
+      (d.ondeTodos||[d.onde]).forEach(function(o){
+        if(existente.ondeTodos.indexOf(o)<0) existente.ondeTodos.push(o);
+      });
+      if((CONFIANCA_PESO[d.confianca]||0)>(CONFIANCA_PESO[existente.confianca]||0)){
+        existente.confianca = d.confianca;
+        existente.fonte = d.fonte;
+      }
+      if(existente.valorDesconto===null && d.valorDesconto!==null){
+        existente.valorDesconto = d.valorDesconto;
       }
     });
   });
@@ -3889,7 +4873,8 @@ function mesclarParse(resultados){
   var classificacaoMesclada = contas.some(function(r){ return r.classificacao==="conta"; })
     ? "conta" : "conta-provavel";
   return {tipo:classificacaoMesclada, classificacao:classificacaoMesclada,
-          campos:campos, cliente:cliente, textoMascarado:texto,
+          campos:campos, cliente:cliente, descontos:descontosMesclados,
+          textoMascarado:texto,
           legibilidade:base.legibilidade, score:base.score,
           criticos:camposCriticosExtraidos(campos),
           sinaisConta:sinaisUniao, sinaisPontos:sinaisPontos,
@@ -4065,7 +5050,42 @@ function fundirTentativas(resultados){
   Object.keys(cliente).forEach(function(k){
     var votado = votar(function(p){ return p.cliente ? p.cliente[k] : null; });
     if(votado) cliente[k] = {valor:votado.valor, confianca:votado.confianca,
-                             nota:votado.nota||""};
+                             nota:votado.nota||"",
+                             alternativas:votado.alternativas||[],
+                             ehPJ:!!votado.ehPJ};
+  });
+  /* descontos: detecção em qualquer tentativa entra; confiança
+     sobe com a concordância entre tentativas */
+  var descontosFundidos = [];
+  uteis.forEach(function(r){
+    (r.parse.descontos||[]).forEach(function(d){
+      var existente = descontosFundidos.filter(function(x){
+        return x.id===d.id;
+      })[0];
+      if(!existente){
+        var copiaD = {};
+        Object.keys(d).forEach(function(ch){ copiaD[ch] = d[ch]; });
+        copiaD.ondeTodos = (d.ondeTodos||[d.onde]).slice();
+        copiaD.tentativas = 1;
+        descontosFundidos.push(copiaD);
+        return;
+      }
+      existente.tentativas++;
+      (d.ondeTodos||[d.onde]).forEach(function(o){
+        if(existente.ondeTodos.indexOf(o)<0) existente.ondeTodos.push(o);
+      });
+      if((CONFIANCA_PESO[d.confianca]||0)>(CONFIANCA_PESO[existente.confianca]||0)){
+        existente.confianca = d.confianca;
+        existente.fonte = d.fonte;
+      }
+      if(existente.valorDesconto===null && d.valorDesconto!==null){
+        existente.valorDesconto = d.valorDesconto;
+      }
+      if(d.criterioTextoPresente!==undefined){
+        existente.criterioTextoPresente =
+          existente.criterioTextoPresente || d.criterioTextoPresente;
+      }
+    });
   });
 
   var sinaisUniao = [], sinaisPontos = 0, algumaConta = false, algumaProvavel = false;
@@ -4086,7 +5106,7 @@ function fundirTentativas(resultados){
     if(temValor(campos[k])) score += CONFIANCA_PESO[campos[k].confianca]||0;
   });
   return {tipo:classificacao, classificacao:classificacao, campos:campos,
-          cliente:cliente,
+          cliente:cliente, descontos:descontosFundidos,
           textoMascarado:mascararDadosCliente(melhor.parse.textoMascarado, cliente),
           legibilidade:melhor.parse.legibilidade, score:score, criticos:criticos,
           sinaisConta:sinaisUniao, sinaisPontos:sinaisPontos,
@@ -4827,7 +5847,7 @@ function ocrCanvas(canvas, callbacks){
     var fase = 0;
     var regioesAdicionadas = false;
     var guiadasAdicionadas = false;
-    var TOTAL_PREVISTO = 12;
+    var TOTAL_PREVISTO = 15;
     function melhorAtual(){
       return resultados.slice().sort(function(a,b){ return b.pontos-a.pontos; })[0] || null;
     }
@@ -4845,9 +5865,15 @@ function ocrCanvas(canvas, callbacks){
       var plausivel = valsCons.length>=6 &&
         Math.max.apply(null, valsCons)<=2500 &&
         Math.max.apply(null, valsCons)/Math.max(1,Math.min.apply(null, valsCons))<=5;
-      if(resultados.length>=2 && m.confianca>=80 && criticos>=6 && plausivel) return true;
+      /* painel do cliente (titular/UC/fatura) também conta:
+         sem ele, segue para as regiões dedicadas do bloco */
+      var cliEns = ens ? (ens.cliente||{}) : {};
+      var painelOk = !!(cliEns.nomeTitular && cliEns.nomeTitular.valor &&
+        ((cliEns.codigoInstalacao && cliEns.codigoInstalacao.valor) ||
+         (cliEns.numeroFatura && cliEns.numeroFatura.valor)));
+      if(resultados.length>=2 && m.confianca>=80 && criticos>=6 && plausivel && painelOk) return true;
       /* ensemble já entregou quase tudo: não gastar mais tempo */
-      if(resultados.length>=2 && criticos>=7 && plausivel &&
+      if(resultados.length>=2 && criticos>=7 && plausivel && painelOk &&
          ens.campos.distribuidora.valor && ens.campos.ligacao.valor!=="nao-sei"){
         return true;
       }
@@ -4860,6 +5886,14 @@ function ocrCanvas(canvas, callbacks){
       return !c.distribuidora.valor || c.ligacao.valor==="nao-sei" ||
         !c.consumos.valor || c.consumos.valor.length<6 ||
         c.grupo.valor==="nao-sei";
+    }
+    function faltandoPainel(){
+      var ens = ensembleAtual();
+      if(!ens) return true;
+      var cli = ens.cliente || {};
+      return !(cli.nomeTitular && cli.nomeTitular.valor) ||
+        !(cli.codigoInstalacao && cli.codigoInstalacao.valor) ||
+        !(cli.numeroFatura && cli.numeroFatura.valor);
     }
     var executar = function(indice){
       if(cancelado()){
@@ -4942,12 +5976,27 @@ function ocrCanvas(canvas, callbacks){
             obter:function(){ return canvasRegiao(canvas, 0.35, 0.75); },
             combinar:combinador
           });
+          /* OCR dedicado ao bloco do titular/UC/fatura (topo +
+             classificação): passe de letras p/ o nome e passe de
+             dígitos/pontuação p/ UC e número da fatura */
+          tentativas.push({
+            nome:"bloco do titular (só letras)", psm:"6", regiao:true,
+            whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÁÂÃÉÊÍÓÔÕÚÇàáâãéêíóôõúç' .-&",
+            obter:function(){ return canvasRegiao(canvas, 0, 0.48); },
+            combinar:combinador
+          });
+          tentativas.push({
+            nome:"UC e fatura (só dígitos e pontuação)", psm:"6", regiao:true,
+            whitelist:"0123456789.-/ ",
+            obter:function(){ return canvasRegiao(canvas, 0, 0.58); },
+            combinar:combinador
+          });
           tentativas.push({nome:"recorte útil + nitidez", psm:"6", obter:function(){
             return canvasNitidez(canvasRecorteUtil(canvas));
           }});
           return executar(indice);
         }
-        if(!guiadasAdicionadas && faltandoCritico() && melhor &&
+        if(!guiadasAdicionadas && (faltandoCritico() || faltandoPainel()) && melhor &&
            ((melhor.parse.sinaisPontos||0)>=1 || (melhor.parse.criticos||0)>=1)){
           guiadasAdicionadas = true;
           /* passes guiados por campo sobre a faixa do histórico e
@@ -5846,6 +6895,16 @@ function blocosFaltantes(){
   if(!c.icms || c.icms.valor===null){
     pedidos.push("falta o ICMS — fotografe o bloco de tributos/alíquotas da fatura");
   }
+  var cli = docResultado.cliente || {};
+  if(!cli.nomeTitular || !cli.nomeTitular.valor){
+    pedidos.push("falta o nome do titular no painel — fotografe o bloco do topo/classificação (não trava o veredito)");
+  }
+  if(!cli.codigoInstalacao || !cli.codigoInstalacao.valor){
+    pedidos.push("falta o código da UC no painel — fotografe a caixa “Número da UC”/instalação (não trava o veredito)");
+  }
+  if(!cli.numeroFatura || !cli.numeroFatura.valor){
+    pedidos.push("falta o número da fatura no painel — fotografe o bloco “Nota Fiscal nº … Série …” ou a chave de acesso (não trava o veredito)");
+  }
   return pedidos;
 }
 function pendentesConfirmacao(){
@@ -6147,6 +7206,25 @@ function estadoDaRevisao(){
   novo.consumos = $("rev-consumos").value;
   novo.group = $("rev-grupo").value;
   novo.tarifaSocial = $("rev-tarifaSocial").value;
+  /* motor de descontos: detecções da leitura entram no veredito;
+     a conferência manual do operador sobre Tarifa/Desconto
+     Social vence a detecção automática desse item */
+  novo.descontosVerificados = true;
+  novo.descontosDetectados = ((docResultado && docResultado.descontos) || [])
+    .slice();
+  if(novo.tarifaSocial==="nao"){
+    novo.descontosDetectados = novo.descontosDetectados.filter(function(d){
+      return d.id!=="tarifa-social" && d.id!=="desconto-social";
+    });
+  } else if(novo.tarifaSocial==="sim" &&
+      !novo.descontosDetectados.some(function(d){
+        return d.id==="tarifa-social" || d.id==="desconto-social";
+      })){
+    novo.descontosDetectados.push({
+      id:"desconto-social", nome:"Desconto Social", onde:"manual",
+      ondeTodos:["manual"], fonte:"", confianca:"alto", valorDesconto:null
+    });
+  }
   novo.tarifaBranca = $("rev-tarifaBranca").value;
   novo.energiaReativa = $("rev-energiaReativa").value;
   novo.geracaoPropria = $("rev-geracaoPropria").value;
@@ -6211,6 +7289,11 @@ function talvezVereditoAutomatico(){
     if(i.nome==="Grupo / classe") return c.grupo.confianca==="alto";
     var beneficio = BENEFICIOS.filter(function(b){ return b.nome===i.nome; })[0];
     if(beneficio) return c[beneficio.field] && c[beneficio.field].confianca==="alto";
+    if(i.nome.indexOf("Desconto — ")===0){
+      return (docResultado.descontos||[]).some(function(d){
+        return ("Desconto — "+d.nome)===i.nome && d.confianca==="alto";
+      });
+    }
     return false;
   });
   if(pend.criticos.length && !failFundamentado) return false;
@@ -6313,6 +7396,7 @@ function rodarTesteExtrator(){
     "Tarifa Social de Energia Eletrica criada pela Lei n 10.438",
     "Numero da UC",
     "1.000.000.000-00",
+    "NOTA FISCAL Nº 068177811 - SÉRIE 0 / DATA DE EMISSÃO: 28/10/2026",
     "Ref: mes/ano   Vencimento   Total a pagar",
     "OUT/2026   09/11/2026   R$ 396,44",
     "Aviso importante: reducao pelo Desconto Social criado pela Lei n 15.235/2025.",
@@ -6336,6 +7420,7 @@ function rodarTesteExtrator(){
     consumos:(parseC01.campos.consumos.valor||[]).join(", "),
     group:parseC01.campos.grupo.valor,
     tarifaSocial:parseC01.campos.tarifaSocial.valor,
+    descontosDetectados:parseC01.descontos, descontosVerificados:true,
     icms:String(parseC01.campos.icms.valor)
   });
   var resultadoC01 = evaluate(estadoC01);
@@ -6392,6 +7477,10 @@ function rodarTesteExtrator(){
       "Tarifa Social de Energia Eletrica criada pela Lei n 10.438",
       "Numero da UC",
       "2.000.000.000-00",
+      op.titular,
+      "Rua Exemplo de Teste, 200 - Centro",
+      "CPF: ***.***.***-00",
+      "NOTA FISCAL Nº 123456780 - SÉRIE 1 / DATA DE EMISSÃO: 10/12/2026",
       "Ref: mes/ano   Vencimento   Total a pagar",
       "Descricao da operacao Quantidade Tarifa Base Calc ICMS ICMS % ICMS PIS COFINS",
       op.ref+"   16/12/2026   R$ 256,36",
@@ -6439,6 +7528,7 @@ function rodarTesteExtrator(){
     consumos:(parseC02.campos.consumos.valor||[]).join(", "),
     group:parseC02.campos.grupo.valor,
     tarifaSocial:"nao",
+    descontosDetectados:parseC02.descontos, descontosVerificados:true,
     icms:String(parseC02.campos.icms.valor),
     debito:parseC02.campos.debito.valor,
     debitoDetalhe:parseC02.campos.debito.debitoDetalhe||"",
@@ -6473,6 +7563,7 @@ function rodarTesteExtrator(){
     consumos:(parseC03.campos.consumos.valor||[]).join(", "),
     group:parseC03.campos.grupo.valor,
     tarifaSocial:"nao",
+    descontosDetectados:parseC03.descontos, descontosVerificados:true,
     icms:String(parseC03.campos.icms.valor),
     debito:parseC03.campos.debito.valor,
     debitoDetalhe:parseC03.campos.debito.debitoDetalhe||"",
@@ -6574,6 +7665,144 @@ function rodarTesteExtrator(){
       !parseCnh.cliente.nomeTitular.valor &&
       parseCnh.campos.documento.valor==="sim"]
   );
+
+  /* ----- v6: titular, UC, fatura e motor de descontos ----- */
+  var parseNomeQuebrado = parseDocumento([
+    "CPFL ENERGIA",
+    "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+    "Companhia Paulista de Forca e Luz",
+    "MARIA CLARA DE", "SOUZA ÁLMEIDA",
+    "RUA EXEMPLO, 1153", "JD VERA CRUZ", "14407-483 FRANCA/SP",
+    "Classificacao: Convencional B1 Residencial",
+    "Tipo de Fornecimento: Monofasico",
+    "MARIA CLARA DE SOUZA ÁLMEIDA",
+    "RUA EXEMPLO, 1153", "JD VERA CRUZ", "14407-483 - FRANCA /SP",
+    "CPF: ***.***.***-00",
+    "Numero da UC", "1.000.000.000-00",
+    "Consumo kWh historico OUT/26 404 33"
+  ].join("\n"), {});
+  var parseUcSemPont = parseDocumento([
+    "Conta de energia eletrica consumo kwh historico",
+    "Titular: JOAO TESTE SILVA", "Numero da UC", "100000000000"
+  ].join("\n"), {});
+  var parseUcAntiga = parseDocumento([
+    "Conta de energia eletrica consumo kwh historico",
+    "Titular: JOAO TESTE SILVA", "Instalacao: 123456789",
+    "Medidor: 987654321", "Fatura nº 555444333"
+  ].join("\n"), {});
+  var parseSoMedidor = parseDocumento([
+    "Conta de energia eletrica consumo kwh historico",
+    "Titular: JOAO TESTE SILVA", "Nº Medidor", "987654321",
+    "Energia Ativa-kWh unico 80000 80404 1,00 404"
+  ].join("\n"), {});
+  var parseChave = parseDocumento([
+    "Conta de energia eletrica consumo kwh historico vencimento",
+    "Titular: JOAO TESTE SILVA",
+    "Chave de acesso: 3526 1000 0000 0000 0191 6600 1123 4567 8918 7654 3213"
+  ].join("\n"), {});
+  var parsePJ = parseDocumento([
+    "CPFL ENERGIA", "Companhia Paulista de Forca e Luz",
+    "PADARIA EXEMPLO LTDA", "RUA EXEMPLO, 200", "CENTRO",
+    "14000-000 CIDADE EXEMPLO/SP",
+    "Classificacao: Convencional B3 Comercial",
+    "Tipo de Fornecimento: Bifasico",
+    "PADARIA EXEMPLO LTDA", "RUA EXEMPLO, 200",
+    "CNPJ: **.***.***/0001-00",
+    "Numero da UC 2.000.000.000-00",
+    "Consumo kWh historico OUT/26 300 30"
+  ].join("\n"), {});
+  var parseRuido = parseDocumento([
+    "Conta de energia eletrica consumo kwh historico",
+    "Classificacao: Convencional B1 Residencial - DESCONTO SOC1AL",
+    "Titular: JOAO TESTE SILVA"
+  ].join("\n"), {});
+  var fraseC01 = fraseVeredito(resultadoC01);
+
+  /* motor de descontos: sem critério reprova na hora; com
+     critério não atendido não reprova; atendido reprova;
+     impossível conferir = incerto */
+  var backupRegrasTeste = regrasDesconto;
+  regrasDesconto = descontosPadrao().concat([{
+    id:"desconto-x-teste", nome:"Desconto X", ativo:true,
+    padroes:"Desconto X", onde:["itens"],
+    criterioTipo:"valor", criterioValor:"0"
+  }]);
+  function estadoDesconto(det){
+    return casoBase({descontosDetectados:det, descontosVerificados:true});
+  }
+  var detX0 = [{id:"desconto-x-teste", nome:"Desconto X", onde:"itens",
+    ondeTodos:["itens"], confianca:"alto", valorDesconto:0}];
+  var detX10 = [{id:"desconto-x-teste", nome:"Desconto X", onde:"itens",
+    ondeTodos:["itens"], confianca:"alto", valorDesconto:10}];
+  var detXNull = [{id:"desconto-x-teste", nome:"Desconto X", onde:"itens",
+    ondeTodos:["itens"], confianca:"alto", valorDesconto:null}];
+  var vereditoCriterioNao = evaluate(estadoDesconto(detX0)).verdict;
+  var vereditoCriterioSim = evaluate(estadoDesconto(detX10)).verdict;
+  var vereditoCriterioInc = evaluate(estadoDesconto(detXNull)).verdict;
+  var exportacaoTeste = textoExportacao();
+  var importacaoTeste = aplicarConfigImportada(
+    JSON.parse(exportacaoTeste.slice(exportacaoTeste.indexOf("{"))));
+  var regrasAposImport = regrasDesconto.length;
+  regrasDesconto = backupRegrasTeste;
+  montarDescontosConfig();
+  atualizarExportacao();
+
+  checagens.push(
+    ["v6 nome composto com acento quebrado em 2 linhas (votação 2 blocos)",
+      parseNomeQuebrado.cliente.nomeTitular.valor==="MARIA CLARA DE SOUZA ÁLMEIDA" &&
+      parseNomeQuebrado.cliente.nomeTitular.confianca==="alto"],
+    ["v6 UC nova com OCR sem pontuação vira d.ddd.ddd.ddd-dd",
+      parseUcSemPont.cliente.codigoInstalacao.valor==="1.000.000.000-00"],
+    ["v6 UC antiga só “Instalação” (medidor ao lado não confunde)",
+      parseUcAntiga.cliente.codigoInstalacao.valor==="123456789" &&
+      parseUcAntiga.cliente.numeroFatura.valor==="555444333"],
+    ["v6 medidor presente sem virar UC",
+      !parseSoMedidor.cliente.codigoInstalacao.valor],
+    ["v6 número da fatura só derivável da chave de 44 dígitos (+série/emissão)",
+      parseChave.cliente.numeroFatura.valor==="123456789" &&
+      parseChave.cliente.serieFatura.valor==="1" &&
+      parseChave.cliente.emissaoFatura.valor==="10/2026"],
+    ["v6 nome PJ com LTDA = titular PJ (sinaliza CNPJ)",
+      parsePJ.cliente.nomeTitular.valor==="PADARIA EXEMPLO LTDA" &&
+      parsePJ.campos.titularTipo.valor==="PJ"],
+    ["v6 painel C01: titular/UC/fatura/série/emissão",
+      parseC01.cliente.nomeTitular.valor.indexOf("JOAO TESTE")>=0 &&
+      parseC01.cliente.codigoInstalacao.valor==="1.000.000.000-00" &&
+      parseC01.cliente.numeroFatura.valor==="068177811" &&
+      parseC01.cliente.serieFatura.valor==="0" &&
+      parseC01.cliente.emissaoFatura.valor==="28/10/2026"],
+    ["v6 painel C02: titular/UC/fatura",
+      parseC02.cliente.nomeTitular.valor.indexOf("MARIA TESTE")>=0 &&
+      parseC02.cliente.codigoInstalacao.valor==="2.000.000.000-00" &&
+      parseC02.cliente.numeroFatura.valor==="123456780"],
+    ["v6 painel C03: titular/UC/fatura",
+      parseC03.cliente.nomeTitular.valor.indexOf("JOSE TESTE")>=0 &&
+      parseC03.cliente.codigoInstalacao.valor==="2.000.000.000-00" &&
+      parseC03.cliente.numeroFatura.valor==="123456780"],
+    ["v6 desconto sem critério reprova imediato citando onde (classificação, itens, aviso)",
+      resultadoC01.verdict==="fail" &&
+      fraseC01.indexOf("Não passa, porque a conta tem Desconto Social (onde foi achado: classificação, itens da fatura, aviso)")===0],
+    ["v6 item a item lista desconto procurado não achado (Tarifa Social)",
+      resultadoC01.items.some(function(i){
+        return i.nome==="Desconto — Tarifa Social" && i.status==="ok" &&
+          /Não encontrado/.test(i.motivo);
+      })],
+    ["v6 cabeçalho Tarifa Social Lei 10.438 sozinho não reprova (C02/C03)",
+      !(parseC02.descontos||[]).length && !(parseC03.descontos||[]).length],
+    ["v6 padrão com ruído de OCR (DESCONTO SOC1AL) ainda detecta",
+      (parseRuido.descontos||[]).some(function(d){
+        return d.id==="desconto-social" && d.onde==="classificacao";
+      })],
+    ["v6 desconto com critério não atendido (valor R$ 0) não reprova",
+      vereditoCriterioNao==="pass"],
+    ["v6 desconto com critério atendido (valor > R$ 0) reprova",
+      vereditoCriterioSim==="fail"],
+    ["v6 critério impossível de conferir vira INCERTO",
+      vereditoCriterioInc==="inc"],
+    ["v6 exportar/importar leva a tabela de descontos junto",
+      exportacaoTeste.indexOf("descontos")>=0 &&
+      importacaoTeste.descontos===3 && regrasAposImport===3]
+  );
   var acertos = checagens.filter(function(c){return c[1];}).length;
   var box = $("parsertestout");
   box.classList.add("show");
@@ -6658,6 +7887,11 @@ function iniciarLeituraDocumentos(){
       var campoEl = $("rev-field-"+k);
       if(campoEl) campoEl.classList.add("confirmado");
     });
+    if(docResultado && docResultado.descontos){
+      docResultado.descontos = docResultado.descontos.filter(function(d){
+        return d.id!=="tarifa-social" && d.id!=="desconto-social";
+      });
+    }
     atualizarCaixaConfirmacao(false);
     toast("Benefícios confirmados como “não” — vale a sua conferência na fatura.");
   });
@@ -6704,6 +7938,17 @@ if(typeof window!=="undefined" && window.__igreen){
   window.__igreen.consumoMesAtualFontes = consumoMesAtualFontes;
   window.__igreen.ehPaginaInstitucional = ehPaginaInstitucional;
   window.__igreen.detectarDocumentoPessoalDigital = detectarDocumentoPessoalDigital;
+  window.__igreen.detectarDescontos = detectarDescontos;
+  window.__igreen.regrasDesconto = function(){ return regrasDesconto; };
+  window.__igreen.definirRegrasDesconto = function(novas){
+    regrasDesconto = (novas||[]).map(sanitizarRegraDesconto)
+      .filter(function(r){ return !!r; });
+    montarDescontosConfig();
+    atualizarExportacao();
+    return regrasDesconto;
+  };
+  window.__igreen.textoExportacao = textoExportacao;
+  window.__igreen.aplicarConfigImportada = aplicarConfigImportada;
 }
 </script>
 </body>
