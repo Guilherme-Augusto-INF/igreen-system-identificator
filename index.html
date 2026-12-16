@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Sistema Identificador iGreen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a07; --bg2:#0b100b; --panel:#111711; --panel2:#161e16; --line:#263326;
+    --ink:#f2f6ef; --muted:#a7b8a4; --faint:#7d8f7a;
+    --green:#35d05a; --green-d:#123d1e; --green-ink:#7ce894;
+    --orange:#ff7a1a; --orange-d:#3d2008;
+    --red:#ff5a4e; --red-d:#3d130f;
+    --amber:#ffb020; --amber-d:#3a2a05;
+    --blue:#4db2ff; --blue-d:#0d2a40;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 420px at 85% -120px, rgba(53,208,90,.16), transparent 60%),
+      radial-gradient(700px 380px at -10% 240px, rgba(255,122,26,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+  button{font-family:inherit;cursor:pointer}
+  button,select,input,textarea{font-size:16px}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+  /* ---------- topo ---------- */
+  header.top{padding:28px 0 8px}
+  .brandline{display:flex;align-items:center;gap:10px;color:var(--green-ink);font-weight:800;letter-spacing:.02em;font-size:14px;text-transform:uppercase}
+  .brandline .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(53,208,90,.18)}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:10px 0 8px;font-weight:900;letter-spacing:-.01em}
+  h1 .hl{color:var(--green)}
+  .sub{color:var(--muted);max-width:640px;margin:0;font-size:17px}
+  .team{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .team span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+  .team span b{color:var(--green-ink)}
+  .notice{
+    margin-top:18px;border:1px solid #4a3410;background:linear-gradient(180deg,#1d1608,#171106);
+    border-radius:var(--radius);padding:14px 16px;color:#f3ddba;font-size:15px;
+  }
+  .notice b{color:var(--amber)}
+  .notice p{margin:0}
+  .notice p+p{margin-top:6px}
+
+  /* ---------- abas ---------- */
+  nav.tabs{
+    position:sticky;top:0;z-index:30;margin:22px -16px 0;padding:10px 16px;
+    background:rgba(7,10,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;
+  }
+  nav.tabs button{
+    flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-weight:800;font-size:15px;padding:10px 6px;
+  }
+  nav.tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#04150a}
+  section.view{display:none;padding-top:22px}
+  section.view.active{display:block}
+
+  /* ---------- layout triagem ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  @media(min-width:960px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+  @media(max-width:560px){.card{padding:16px}}
+  .card h2{margin:0 0 4px;font-size:21px;font-weight:900}
+  .card .hint{color:var(--muted);margin:0 0 16px;font-size:14.5px}
+
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .examples .lbl{width:100%;font-size:13px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+  .examples button{
+    min-height:44px;border-radius:999px;border:1px dashed #3c5a3c;background:var(--bg2);
+    color:var(--green-ink);font-weight:700;font-size:14px;padding:9px 15px;
+  }
+  .examples button:active{background:var(--green-d)}
+
+  fieldset{border:0;margin:0 0 22px;padding:0}
+  legend{font-weight:900;font-size:16px;padding:0;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  legend .n{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+    background:var(--orange);color:#1c0e00;font-size:14px;font-weight:900;flex:none;
+  }
+  .field{margin-bottom:16px}
+  .field>label,.field>.flabel{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+  .field .help{color:var(--faint);font-size:13.5px;margin:6px 0 0}
+  select,input[type="text"],input[type="number"],textarea{
+    width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--ink);padding:12px 14px;
+  }
+  textarea{min-height:96px;resize:vertical;font-family:"IBM Plex Mono",monospace;font-size:15px}
+  .row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+  @media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
+
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{
+    flex:1 1 auto;min-height:48px;border-radius:12px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--muted);font-weight:700;font-size:15px;padding:10px 12px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--green-d);border-color:var(--green);color:var(--green-ink)}
+  .seg button[aria-pressed="true"].bad{background:var(--red-d);border-color:var(--red);color:#ffb3ac}
+  .seg button[aria-pressed="true"].warn{background:var(--amber-d);border-color:var(--amber);color:#ffd27a}
+  .seg.small button{min-height:44px;font-size:14px}
+
+  .checkline{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px;font-weight:600;cursor:pointer}
+  .checkline input{width:24px;height:24px;accent-color:var(--green);flex:none;margin:0}
+
+  .consumo-preview{
+    margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);
+    padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:14.5px;color:var(--muted);
+    display:none;
+  }
+  .consumo-preview.show{display:block}
+  .consumo-preview b{color:var(--ink)}
+  .warnline{color:var(--amber);font-weight:700}
+
+  .helperbtn{
+    width:100%;min-height:48px;border-radius:12px;border:1px solid #3c5a3c;background:transparent;
+    color:var(--green-ink);font-weight:700;font-size:14.5px;padding:10px 14px;margin-bottom:22px;
+  }
+  .identify{
+    width:100%;min-height:60px;border:0;border-radius:16px;background:var(--green);color:#04150a;
+    font-size:19px;font-weight:900;padding:16px;letter-spacing:.01em;
+  }
+  .identify:active{transform:translateY(1px)}
+  .clearbtn{
+    width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font-weight:700;
+  }
+  .privacy{color:var(--faint);font-size:13.5px;margin:14px 0 0;text-align:center}
+
+  /* ---------- resultado ---------- */
+  .result{position:static;scroll-margin-top:96px}
+  @media(min-width:960px){.result{position:sticky;top:84px}}
+  .placeholder{color:var(--muted)}
+  .placeholder .big{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 8px}
+  .verdict{border-radius:16px;padding:18px;margin-bottom:16px;border:1.5px solid}
+  .verdict .vlabel{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;opacity:.85}
+  .verdict .vname{font-size:clamp(28px,6vw,36px);font-weight:900;line-height:1.1;display:flex;align-items:center;gap:12px;margin-top:2px}
+  .verdict .vname svg{flex:none}
+  .verdict .vsub{margin:6px 0 0;font-size:15px}
+  .verdict.pass{background:var(--green-d);border-color:var(--green);color:#d9ffe0}
+  .verdict.fail{background:var(--red-d);border-color:var(--red);color:#ffe0dc}
+  .verdict.pend{background:var(--amber-d);border-color:var(--amber);color:#ffedc9}
+  .verdict.inc{background:var(--blue-d);border-color:var(--blue);color:#d9efff}
+
+  .calc{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px 16px;margin-bottom:16px}
+  .calc h3{margin:0 0 10px;font-size:15px;font-weight:900}
+  .calc .line{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:15px;color:var(--muted)}
+  .calc .line b{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;white-space:nowrap}
+  .calc .line.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;font-size:16px}
+  .calc .line.total b{font-size:19px;color:var(--green-ink)}
+  .calc .scenarios{margin-top:8px;display:grid;gap:6px}
+  .calc .scen{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px}
+  .calc .scen b{font-family:"IBM Plex Mono",monospace}
+  .tag{font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .tag.ok{background:var(--green-d);color:var(--green-ink)}
+  .tag.fail{background:var(--red-d);color:#ffb3ac}
+  .tag.pend{background:var(--amber-d);color:#ffd27a}
+  .tag.inc{background:var(--blue-d);color:#a8d8ff}
+
+  .items{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+  .items li{
+    display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);
+    border-radius:12px;padding:11px 13px;background:var(--bg2);
+  }
+  .items .ic{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .items .ic.ok{background:var(--green-d);color:var(--green-ink)}
+  .items .ic.fail{background:var(--red-d);color:#ffb3ac}
+  .items .ic.pend{background:var(--amber-d);color:#ffd27a}
+  .items .ic.inc{background:var(--blue-d);color:#a8d8ff}
+  .items .iname{font-weight:800;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .items .imotivo{color:var(--muted);font-size:14px;margin-top:2px}
+
+  .nextstep{border-left:4px solid var(--orange);background:#1a1206;border-radius:0 12px 12px 0;padding:13px 15px;margin-bottom:16px}
+  .nextstep b{color:var(--orange);display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .nextstep p{margin:0;font-size:15.5px}
+
+  .copygrid{display:grid;gap:10px}
+  .copybtn{
+    min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);font-weight:800;font-size:15.5px;padding:12px 16px;text-align:left;
+    display:flex;align-items:center;gap:12px;
+  }
+  .copybtn small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:1px}
+  .copybtn.primary{background:var(--orange);border-color:var(--orange);color:#1c0e00}
+  .copybtn.primary small{color:#5a3405}
+  .copybtn svg{flex:none}
+  .disclaimer{color:var(--faint);font-size:13.5px;margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
+
+  /* ---------- configuração ---------- */
+  .badge{
+    display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;
+    background:var(--amber-d);color:#ffd27a;border:1px solid #6b4d08;white-space:nowrap;
+  }
+  .badge.edited{background:var(--green-d);color:var(--green-ink);border-color:#1e6b34}
+  .cfg-tools{display:grid;gap:12px;margin-bottom:16px}
+  .cfg-list{display:grid;gap:10px}
+  details.cfg{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+  details.cfg summary{
+    min-height:54px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:12px 16px;cursor:pointer;font-weight:800;list-style:none;
+  }
+  details.cfg summary::-webkit-details-marker{display:none}
+  details.cfg summary .uf{color:var(--faint);font-weight:700;font-size:13px}
+  details.cfg summary .chev{margin-left:auto;color:var(--faint);font-weight:900}
+  details.cfg[open ] summary .chev{transform:rotate(180deg)}
+  .cfg-body{padding:4px 16px 18px;border-top:1px solid var(--line)}
+  .cfg-grid{display:grid;grid-template-columns:1fr;gap:0 14px;margin-top:12px}
+  @media(min-width:700px){.cfg-grid{grid-template-columns:1fr 1fr 1fr}}
+  .cfg-grid label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .cfg-grid .field{margin-bottom:14px}
+  .cfg-grid select,.cfg-grid input{min-height:48px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px}
+  .btnrow button{
+    flex:1 1 200px;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font-weight:800;padding:12px;
+  }
+  .btnrow button.primary{background:var(--green);border-color:var(--green);color:#04150a}
+  .btnrow button.danger{color:#ffb3ac;border-color:#6b211a}
+
+  /* ---------- referência ---------- */
+  .refgrid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.refgrid{grid-template-columns:1fr 1fr}}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--faint);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  td b{font-family:"IBM Plex Mono",monospace}
+  .reflist{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:7px;font-size:15px}
+  .reflist b{color:var(--ink)}
+  .refcard h3{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;gap:10px;align-items:center}
+  .testout{margin-top:14px;display:none}
+  .testout.show{display:block}
+  .testout li{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--line);list-style:none}
+  .testout ul{margin:0;padding:0}
+  .testout .pass-t{color:var(--green-ink);font-weight:700}
+  .testout .fail-t{color:#ffb3ac;font-weight:700}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--green);color:#04150a;font-weight:900;
+    border-radius:999px;padding:13px 24px;z-index:60;transition:transform .25s ease,opacity .25s ease,visibility .25s;
+    width:max-content;max-width:92vw;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  @media(prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação</div>
+    <h1>Identificador de contas: <span class="hl">passa ou não passa?</span></h1>
+    <p class="sub">Preencha os dados de elegibilidade da conta em menos de 1 minuto e receba o veredito, a conta da média líquida, a conferência item a item e as mensagens prontas para copiar.</p>
+    <div class="team" aria-label="Equipe">
+      <span><b>Guilherme</b></span><span><b>Arthur</b></span><span><b>Luan</b></span><span><b>Luddy</b></span>
+    </div>
+    <div class="notice" role="note">
+      <p><b>Como a equipe compartilha:</b> cada pessoa abre a sua cópia desta página no celular, sem login. Não existe histórico central compartilhado — o registro da equipe é o <b>resumo da triagem copiado para o WhatsApp</b> (botão no resultado).</p>
+      <p>A configuração por distribuidora vale só nesta sessão e neste aparelho; para a equipe usar a mesma, copie o texto de exportação na aba <b>Configuração</b> e cada um importa no seu aparelho.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button type="button" role="tab" id="tab-triagem" aria-selected="true" data-view="view-triagem">Triagem</button>
+    <button type="button" role="tab" id="tab-config" aria-selected="false" data-view="view-config">Configuração</button>
+    <button type="button" role="tab" id="tab-ref" aria-selected="false" data-view="view-ref">Referência rápida</button>
+  </nav>
+
+  <!-- ================= TRIAGEM ================= -->
+  <section class="view active" id="view-triagem" role="tabpanel" aria-labelledby="tab-triagem">
+    <div class="grid">
+      <div class="card">
+        <h2>Dados da conta</h2>
+        <p class="hint">Sem dados sensíveis: não peça nem digite nome completo, CPF, endereço, código de instalação, código de barras ou foto de documento. Só o que decide a elegibilidade.</p>
+
+        <div class="examples">
+          <span class="lbl">Exemplos de teste — toque para preencher e ver o veredito</span>
+          <button type="button" data-example="guia">Exemplo do guia → PASSA</button>
+          <button type="button" data-example="tri180">Trifásica 180 kWh → NÃO PASSA</button>
+          <button type="button" data-example="icms12">ICMS 12% → INCERTO</button>
+          <button type="button" data-example="pendencia">Débito + doc. só frente → PENDÊNCIA</button>
+        </div>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend><span class="n">1</span> Quem está triando e qual é a conta</legend>
+            <div class="row2">
+              <div class="field">
+                <label for="f-operator">Operador</label>
+                <select id="f-operator">
+                  <option value="">Selecione quem você é</option>
+                  <option>Guilherme</option>
+                  <option>Arthur</option>
+                  <option>Luan</option>
+                  <option>Luddy</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-code">Código interno da triagem <span style="color:var(--faint);font-weight:600">(opcional)</span></label>
+                <input type="text" id="f-code" placeholder="Ex.: 2026-12-16-01" autocomplete="off">
+                <p class="help">Se deixar vazio, o resumo gera um código com data e hora.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-dist">Distribuidora / UF</label>
+              <select id="f-dist"></select>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-ligacao">Tipo de ligação</span>
+              <div class="seg" data-field="connection" role="group" aria-labelledby="lbl-ligacao">
+                <button type="button" data-value="mono" aria-pressed="false">Monofásica<br><small>abate 30</small></button>
+                <button type="button" data-value="bi" aria-pressed="false">Bifásica<br><small>abate 50</small></button>
+                <button type="button" data-value="tri" aria-pressed="false">Trifásica<br><small>abate 100</small></button>
+                <button type="button" data-value="nao-sei" class="warn" aria-pressed="false">Não sei</button>
+              </div>
+              <p class="help">Está escrito na fatura. Se não souber, o sistema calcula os 3 cenários.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">2</span> Consumo do histórico</legend>
+            <div class="field">
+              <label for="f-consumos">Consumos mensais em kWh</label>
+              <textarea id="f-consumos" placeholder="Cole a sequência do histórico da fatura. Ex.:&#10;150, 160, 170, 145, 155, 165" autocomplete="off"></textarea>
+              <p class="help"><span class="warnline">kWh, não R$.</span> Aceita vírgula, espaço ou uma linha por mês. Não arredonde para cima — digite como está na fatura.</p>
+              <div class="consumo-preview" id="consumo-preview" aria-live="polite"></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">3</span> Perfil da conta</legend>
+            <div class="field">
+              <label for="f-group">Grupo / classe</label>
+              <select id="f-group">
+                <option value="">Selecione</option>
+                <option value="B1">B1 — residencial</option>
+                <option value="B2">B2 — rural</option>
+                <option value="B3">B3 — comercial / outros</option>
+                <option value="A">Grupo A — alta tensão</option>
+                <option value="B-optante">B optante / transformador próprio</option>
+                <option value="nao-sei">Não sei</option>
+              </select>
+            </div>
+            <div id="beneficios"></div>
+            <div class="row2">
+              <div class="field">
+                <label for="f-icms">ICMS na fatura (%)</label>
+                <input type="number" id="f-icms" inputmode="decimal" min="0" max="100" step="0.1" placeholder="Ex.: 18">
+              </div>
+              <div class="field">
+                <span class="flabel">&nbsp;</span>
+                <label class="checkline" for="f-icms-unknown">
+                  <input type="checkbox" id="f-icms-unknown" aria-label="ICMS não sei / não consta na fatura"> Não sei / não consta na fatura
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">4</span> Titular, débito e documentos</legend>
+            <div class="row2">
+              <div class="field">
+                <label for="f-titular">Tipo de titular</label>
+                <select id="f-titular">
+                  <option value="">Selecione</option>
+                  <option value="PF">Pessoa física</option>
+                  <option value="PJ">Pessoa jurídica (empresa)</option>
+                  <option value="procurador">Procurador</option>
+                  <option value="condominio">Condomínio</option>
+                  <option value="igreja">Igreja / associação</option>
+                </select>
+              </div>
+              <div class="field hidden" id="wrap-cnpj">
+                <label for="f-cnpj">Situação do CNPJ</label>
+                <select id="f-cnpj">
+                  <option value="">Selecione</option>
+                  <option value="ativo">Ativo</option>
+                  <option value="baixado">Baixado</option>
+                  <option value="inativo">Inativo</option>
+                  <option value="inapto">Inapto</option>
+                  <option value="nao-sei">Não sei</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-titular-problema">Titular falecido ou sem assinatura digital?</span>
+              <div class="seg" data-field="titularProblema" role="group" aria-labelledby="lbl-titular-problema">
+                <button type="button" data-value="nao" aria-pressed="false">Não</button>
+                <button type="button" data-value="falecido" class="bad" aria-pressed="false">Sim — falecido</button>
+                <button type="button" data-value="sem-assinatura" class="bad" aria-pressed="false">Sim — sem assinatura digital</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-debito">Débito aberto na distribuidora?</span>
+              <div class="seg" data-field="debito" role="group" aria-labelledby="lbl-debito">
+                <button type="button" data-value="nao" aria-pressed="false">Não</button>
+                <button type="button" data-value="sim-com" class="warn" aria-pressed="false">Sim, com comprovante</button>
+                <button type="button" data-value="sim-sem" class="warn" aria-pressed="false">Sim, sem comprovante</button>
+                <button type="button" data-value="nao-sei" class="warn" aria-pressed="false">Não sei</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-fatura">Fatura completa, legível e recente?</span>
+              <div class="seg" data-field="fatura" role="group" aria-labelledby="lbl-fatura">
+                <button type="button" data-value="sim" aria-pressed="false">Sim</button>
+                <button type="button" data-value="incompleta" class="warn" aria-pressed="false">Incompleta / ilegível</button>
+                <button type="button" data-value="desatualizada" class="warn" aria-pressed="false">Desatualizada</button>
+                <button type="button" data-value="nao" class="warn" aria-pressed="false">Não tenho</button>
+              </div>
+              <p class="help">Prefira o PDF do app/site da distribuidora — foto cortada ou borrada gera devolutiva.</p>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-documento">Documento frente e verso (e complementares, se PJ/procuração)?</span>
+              <div class="seg" data-field="documento" role="group" aria-labelledby="lbl-documento">
+                <button type="button" data-value="sim" aria-pressed="false">Sim, completo</button>
+                <button type="button" data-value="so-frente" class="warn" aria-pressed="false">Só a frente</button>
+                <button type="button" data-value="falta-complementar" class="warn" aria-pressed="false">Falta complementar</button>
+                <button type="button" data-value="nao" class="warn" aria-pressed="false">Não tenho</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel" id="lbl-assinatura">Assinatura / token concluído pelo cliente?</span>
+              <div class="seg" data-field="assinatura" role="group" aria-labelledby="lbl-assinatura">
+                <button type="button" data-value="sim" aria-pressed="false">Sim</button>
+                <button type="button" data-value="nao" class="warn" aria-pressed="false">Não concluído</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="button" class="helperbtn" id="btn-padrao-ok">Já conferi na fatura e está tudo ok nos itens 3 e 4 — marcar padrão</button>
+          <button type="submit" class="identify" id="btn-identificar">Identificar conta</button>
+          <button type="button" class="clearbtn" id="btn-limpar">Limpar para a próxima triagem</button>
+          <p class="privacy">Nada do que você digita aqui sai do aparelho ou fica salvo. O registro da equipe é o resumo copiado.</p>
+        </form>
+      </div>
+
+      <div class="card result" id="result-card" aria-live="polite">
+        <div class="placeholder" id="result-placeholder">
+          <p class="big">O veredito aparece aqui</p>
+          <p>Preencha os dados e toque em <b>Identificar conta</b> — ou teste um dos exemplos acima. Você recebe:</p>
+          <ul class="reflist">
+            <li><b>PASSA</b>, <b>NÃO PASSA</b>, <b>PENDÊNCIA</b> ou <b>INCERTO</b>, com a conta da média líquida;</li>
+            <li>a conferência item a item, mesmo quando um item já decide;</li>
+            <li>o próximo passo e 3 textos prontos para copiar: resumo da equipe, mensagem ao cliente e checklist do que falta.</li>
+          </ul>
+          <p class="disclaimer">Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora.</p>
+        </div>
+        <div id="result-body" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFIGURAÇÃO ================= -->
+  <section class="view" id="view-config" role="tabpanel" aria-labelledby="tab-config">
+    <div class="card">
+      <h2>Configuração por distribuidora</h2>
+      <p class="hint">Hoje tudo nasce com a referência geral do guia — <b>mínimo de 100 kWh líquidos/mês</b> — e o selo <span class="badge">regra geral — aguardando tabela do Luan</span>. Quando a tabela chegar, preencha aqui: a triagem passa a usar a regra local, sem reconstruir nada. A regra local vence a geral.</p>
+      <p class="hint">A configuração vale só nesta sessão e neste aparelho (não sincroniza sozinha entre celulares). Para a equipe inteira usar a mesma, exporte o texto abaixo, mande no grupo e cada um importa na sua cópia.</p>
+
+      <div class="cfg-tools">
+        <div class="field" style="margin:0">
+          <label for="cfg-search">Buscar distribuidora</label>
+          <input type="text" id="cfg-search" placeholder="Ex.: Cemig, Enel, CPFL…" autocomplete="off">
+        </div>
+      </div>
+      <div class="cfg-list" id="cfg-list"></div>
+
+      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Exportar / importar para a equipe</h3>
+      <p class="hint">Exporte, copie e mande no WhatsApp da equipe. Quem receber cola no campo de importação e toca em aplicar — a configuração fica igual no aparelho dela.</p>
+      <div class="field">
+        <label for="cfg-export">Configuração atual (texto para copiar)</label>
+        <textarea id="cfg-export" readonly></textarea>
+      </div>
+      <div class="btnrow" style="margin-bottom:18px">
+        <button type="button" class="primary" id="btn-cfg-copy">Copiar configuração</button>
+        <button type="button" class="danger" id="btn-cfg-reset">Voltar tudo à regra geral</button>
+      </div>
+      <div class="field">
+        <label for="cfg-import">Colar configuração recebida da equipe</label>
+        <textarea id="cfg-import" placeholder="Cole aqui o texto exportado por outro aparelho…"></textarea>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="primary" id="btn-cfg-import">Aplicar configuração colada</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFERÊNCIA ================= -->
+  <section class="view" id="view-ref" role="tabpanel" aria-labelledby="tab-ref">
+    <div class="refgrid">
+      <div class="card refcard">
+        <h3>A regra da média líquida</h3>
+        <p class="hint" style="margin-bottom:10px">Média líquida = média bruta do histórico − custo de disponibilidade do padrão. Com o mínimo líquido de referência de <b>100 kWh/mês</b>:</p>
+        <table>
+          <thead><tr><th>Ligação</th><th>Abater</th><th>Bruto mínimo</th></tr></thead>
+          <tbody>
+            <tr><td>Monofásica</td><td><b>30 kWh</b></td><td><b>130 kWh/mês</b></td></tr>
+            <tr><td>Bifásica</td><td><b>50 kWh</b></td><td><b>150 kWh/mês</b></td></tr>
+            <tr><td>Trifásica</td><td><b>100 kWh</b></td><td><b>200 kWh/mês</b></td></tr>
+          </tbody>
+        </table>
+        <ul class="reflist" style="margin-top:14px">
+          <li><b>kWh, não R$</b> — tarifa, imposto e iluminação pública mudam o valor sem aumentar o consumo elegível.</li>
+          <li><b>Nunca arredonde para cima</b> para “fazer passar”.</li>
+          <li>Exemplo do guia: 1.900 kWh em 12 meses → média bruta 158,3 → bifásica sobra <b>108,3 (passa)</b>; trifásica sobra <b>58,3 (não passa)</b>.</li>
+          <li>O mínimo e o período de histórico variam por distribuidora — a regra local vence a geral.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3><span class="tag fail">NÃO PASSA</span> Reprovação de perfil — não cadastrar</h3>
+        <ul class="reflist">
+          <li>Distribuidora fora da cobertura — no APN de dez/2026: <b>Enel SP, CPFL Piratininga SP e DF</b>.</li>
+          <li>Média líquida abaixo do mínimo da distribuidora.</li>
+          <li><b>Grupo A</b> (alta tensão) ou <b>B optante</b> / transformador próprio.</li>
+          <li><b>Tarifa Social</b> ou outro desconto social ativo.</li>
+          <li><b>Tarifa Branca</b> ou <b>energia reativa</b> cobrada.</li>
+          <li><b>Geração própria</b> com compensação na conta.</li>
+          <li><b>CNPJ</b> baixado, inativo ou inapto.</li>
+          <li>Titular <b>falecido</b> ou <b>sem assinatura digital</b>.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3><span class="tag pend">PENDÊNCIA</span> Devolutiva corrigível — corrigir e reenviar</h3>
+        <ul class="reflist">
+          <li>Fatura cortada, borrada, incompleta, desatualizada ou sem histórico — pedir o <b>PDF do app/site da distribuidora</b>.</li>
+          <li>Documento só pela frente — pedir <b>frente e verso</b>.</li>
+          <li>Falta documento complementar de PJ, procuração, igreja ou condomínio.</li>
+          <li><b>Débito aberto</b> sem comprovante de pagamento.</li>
+          <li>Cliente não concluiu o link de <b>assinatura/token</b>.</li>
+          <li>Cada devolutiva pode reiniciar o prazo — corrija tudo de uma vez antes de reenviar.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3><span class="tag inc">INCERTO</span> Pausar e confirmar antes de enviar</h3>
+        <ul class="reflist">
+          <li><b>ICMS abaixo de 17%</b> ou não informado — regra geral com exceções por usina/distribuidora; sem a tabela local, nunca reprova sozinho.</li>
+          <li>Conta <b>rural B2</b> — não é reprovação automática; depende da distribuidora/usina.</li>
+          <li>Distribuidora “outra/não sei”, cota em espera ou <b>troca de titularidade obrigatória</b> a confirmar.</li>
+          <li>Qualquer item que não esteja claro na fatura (grupo, benefício, débito, ligação).</li>
+          <li>Na dúvida, pare e confirme com o Luan, a tabela vigente ou o sistema — não chute no cadastro.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3>Como falar com o cliente</h3>
+        <ul class="reflist">
+          <li>Diga <b>“passou na pré-análise”</b>, nunca “aprovado”.</li>
+          <li>Pré-validação não é aprovação final — <b>quem aprova é a análise da iGreen com a distribuidora</b>.</li>
+          <li>Peça a conta completa em PDF antes de pedir documento: primeiro confira se a conta entra.</li>
+          <li>Se não passar no consumo, explique a conta (média − mínimo da ligação) e deixe a porta aberta se o consumo subir.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3>Testar o motor de regras</h3>
+        <p class="hint">Roda os 12 casos de validação da especificação (exemplo do guia, trifásica 180, Tarifa Social, Grupo A, ICMS 12%, B2, pendências, Enel SP, ligação “não sei” e CNPJ inapto) contra as regras atuais desta página.</p>
+        <div class="btnrow">
+          <button type="button" class="primary" id="btn-selftest">Rodar os 12 casos</button>
+        </div>
+        <div class="testout" id="testout" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Sistema Identificador iGreen — motor de regras
+   Base: Guia de Validação Conexão Green (Luan, 15/12/2026),
+   kit de triagem e lista de cobertura (13/12/2026).
+   Hierarquia: NÃO PASSA > INCERTO > PENDÊNCIA > PASSA.
+   ============================================================ */
+
+var DISTRIBUIDORAS = [
+  {id:"equatorial-pa", nome:"Equatorial", uf:"PA", regiao:"Norte"},
+  {id:"energisa-to", nome:"Energisa", uf:"TO", regiao:"Norte"},
+  {id:"equatorial-ma", nome:"Equatorial", uf:"MA", regiao:"Nordeste"},
+  {id:"equatorial-pi", nome:"Equatorial", uf:"PI", regiao:"Nordeste"},
+  {id:"enel-ce", nome:"Enel", uf:"CE", regiao:"Nordeste"},
+  {id:"cosern-rn", nome:"Cosern", uf:"RN", regiao:"Nordeste"},
+  {id:"energisa-pb", nome:"Energisa", uf:"PB", regiao:"Nordeste"},
+  {id:"neoenergia-pe", nome:"Neoenergia", uf:"PE", regiao:"Nordeste"},
+  {id:"equatorial-al", nome:"Equatorial", uf:"AL", regiao:"Nordeste"},
+  {id:"energisa-se", nome:"Energisa", uf:"SE", regiao:"Nordeste"},
+  {id:"coelba-ba", nome:"Coelba", uf:"BA", regiao:"Nordeste"},
+  {id:"energisa-mt", nome:"Energisa", uf:"MT", regiao:"Centro-Oeste"},
+  {id:"energisa-ms", nome:"Energisa", uf:"MS", regiao:"Centro-Oeste"},
+  {id:"equatorial-go", nome:"Equatorial", uf:"GO", regiao:"Centro-Oeste"},
+  {id:"cemig-mg", nome:"Cemig", uf:"MG", regiao:"Sudeste"},
+  {id:"energisa-mg", nome:"Energisa", uf:"MG", regiao:"Sudeste"},
+  {id:"edp-es", nome:"EDP", uf:"ES", regiao:"Sudeste"},
+  {id:"energisa-minas-rio-rj", nome:"Energisa Minas-Rio", uf:"RJ", regiao:"Sudeste"},
+  {id:"enel-rj", nome:"Enel", uf:"RJ", regiao:"Sudeste"},
+  {id:"elektro-sp", nome:"Elektro", uf:"SP", regiao:"Sudeste"},
+  {id:"cpfl-paulista-sp", nome:"CPFL Paulista", uf:"SP", regiao:"Sudeste"},
+  {id:"cpfl-santa-cruz-sp", nome:"CPFL Santa Cruz", uf:"SP", regiao:"Sudeste"},
+  {id:"edp-sp", nome:"EDP", uf:"SP", regiao:"Sudeste"},
+  {id:"copel-pr", nome:"Copel", uf:"PR", regiao:"Sul"},
+  {id:"celesc-sc", nome:"Celesc", uf:"SC", regiao:"Sul"},
+  {id:"ceee-rs", nome:"CEEE", uf:"RS", regiao:"Sul"},
+  {id:"rge-rs", nome:"RGE", uf:"RS", regiao:"Sul"}
+];
+var NAO_ATENDIDAS = [
+  {id:"enel-sp", nome:"Enel", uf:"SP"},
+  {id:"cpfl-piratininga-sp", nome:"CPFL Piratininga", uf:"SP"},
+  {id:"df", nome:"Distrito Federal", uf:"DF"}
+];
+var DESCONTO = {mono:30, bi:50, tri:100};
+var LIGACAO_NOME = {mono:"Monofásica", bi:"Bifásica", tri:"Trifásica", "nao-sei":"Não sei"};
+var BENEFICIOS = [
+  {field:"tarifaSocial", nome:"Tarifa Social / desconto social", pergunta:"Tem Tarifa Social ou outro desconto social?",
+   motivoFail:"Tarifa Social/desconto social ativo reprova o perfil — não cadastrar.",
+   cliente:"sua conta tem Tarifa Social/desconto social ativo, e nesse perfil o desconto da Conexão Green não entra"},
+  {field:"tarifaBranca", nome:"Tarifa Branca", pergunta:"Tem Tarifa Branca?",
+   motivoFail:"Tarifa Branca reprova o perfil — não cadastrar.",
+   cliente:"sua conta está na Tarifa Branca, e nesse perfil o desconto da Conexão Green não entra"},
+  {field:"energiaReativa", nome:"Energia reativa", pergunta:"Tem cobrança de energia reativa?",
+   motivoFail:"Energia reativa cobrada reprova o perfil — não cadastrar.",
+   cliente:"sua conta tem cobrança de energia reativa, e nesse perfil o desconto da Conexão Green não entra"},
+  {field:"geracaoPropria", nome:"Geração própria", pergunta:"Tem geração própria com compensação (placa solar etc.)?",
+   motivoFail:"Geração própria com compensação na conta reprova o perfil — não cadastrar.",
+   cliente:"sua conta já tem geração própria com compensação, e nesse caso o desconto da Conexão Green não entra"}
+];
+
+function configPadrao(){
+  return {minimoLiquido:100, mesesHistorico:0, cota:"a-confirmar",
+          trocaTitularidade:"a-confirmar", excecaoIcms:"a-confirmar", aceiteB2:"a-confirmar"};
+}
+var config = {};
+DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
+var configEditada = {}; /* id -> true */
+
+function distPorId(id){
+  var i;
+  for(i=0;i<DISTRIBUIDORAS.length;i++) if(DISTRIBUIDORAS[i].id===id) return DISTRIBUIDORAS[i];
+  for(i=0;i<NAO_ATENDIDAS.length;i++) if(NAO_ATENDIDAS[i].id===id) return NAO_ATENDIDAS[i];
+  return null;
+}
+function distLabel(d){ return d ? (d.nome+" — "+d.uf) : ""; }
+
+/* ---------- números: exibir sem arredondar para cima ---------- */
+function fmt1(n){
+  if(n===null||n===undefined||isNaN(n)) return "—";
+  var v = Math.floor(n*10)/10;
+  return v.toFixed(1).replace(".",",");
+}
+function fmtInt(n){
+  if(n===null||n===undefined||isNaN(n)) return "—";
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+}
+function parseConsumos(texto){
+  if(!texto) return [];
+  var tokens = String(texto).replace(/kwh/gi," ").split(/[\s;,]+/);
+  var out = [];
+  tokens.forEach(function(t){
+    t = t.trim();
+    if(!t) return;
+    /* aceita 1.234 (milhar) e 158.3 / 158,3 já separado por vírgula acima */
+    var limpo = t.replace(/\.(?=\d{3}(\D|$))/g,"");
+    var v = parseFloat(limpo);
+    if(!isNaN(v) && v>=0) out.push(v);
+  });
+  return out;
+}
+
+/* ============================================================
+   MOTOR — evaluate(state) -> {verdict, items, calc, nextStep}
+   status: ok | fail (não passa) | pend (pendência) | inc (incerto)
+   ============================================================ */
+function evaluate(s){
+  var items = [];
+  function add(nome,status,motivo,cliente){
+    items.push({nome:nome,status:status,motivo:motivo,cliente:cliente||""});
+  }
+  var dist = distPorId(s.distributor);
+  var cfg = (dist && config[dist.id]) ? config[dist.id] : configPadrao();
+  var minimo = (cfg.minimoLiquido>0) ? cfg.minimoLiquido : 100;
+
+  /* --- cobertura --- */
+  var ehNaoAtendida = NAO_ATENDIDAS.some(function(d){return d.id===s.distributor;});
+  if(!s.distributor){
+    add("Cobertura","inc","Distribuidora não selecionada — confirme qual é antes de enviar.",
+        "preciso confirmar qual é a sua distribuidora para fechar a conferência");
+  } else if(s.distributor==="outra"){
+    add("Cobertura","inc","Distribuidora fora da lista conhecida — confirmar cobertura e cota com o Luan/sistema antes de enviar.",
+        "preciso confirmar se a sua distribuidora está atendida na sua região");
+  } else if(ehNaoAtendida){
+    add("Cobertura","fail",distLabel(dist)+" consta como não atendida no APN de dez/2026 — não cadastrar. Confirme no sistema se algo mudou.",
+        "na sua região ("+distLabel(dist)+") o desconto ainda não está atendendo no momento");
+  } else if(cfg.cota==="fechada"){
+    add("Cobertura","fail",distLabel(dist)+" está atendida, mas a cota está fechada na configuração — não cadastrar agora.",
+        "na sua região as vagas do desconto estão esgotadas no momento; assim que abrir cota, a gente retoma");
+  } else if(cfg.cota==="em-espera"){
+    add("Cobertura","inc",distLabel(dist)+" está em espera de cota na configuração — confirmar disponibilidade antes de enviar.",
+        "preciso confirmar a disponibilidade de vaga na sua região para fechar a conferência");
+  } else {
+    add("Cobertura","ok",distLabel(dist)+" está na lista de cobertura"+(cfg.cota==="aberta"?" e a cota consta aberta.":" (cota ainda a confirmar na tabela do Luan)."));
+  }
+
+  /* --- consumo / média líquida --- */
+  var consumos = parseConsumos(s.consumos);
+  var soma = consumos.reduce(function(a,b){return a+b;},0);
+  var meses = consumos.length;
+  var mediaBruta = meses ? soma/meses : null;
+  var calc = {consumos:consumos,soma:soma,meses:meses,mediaBruta:mediaBruta,
+              desconto:null,mediaLiquida:null,minimo:minimo,brutoMinimo:null,cenarios:null};
+
+  if(!meses){
+    add("Consumo (média líquida)","inc","Sem histórico de consumo em kWh — peça a conta completa com o histórico para calcular a média.",
+        "preciso do histórico de consumo em kWh da sua conta para calcular a média");
+  } else if(s.connection==="mono"||s.connection==="bi"||s.connection==="tri"){
+    var desc = DESCONTO[s.connection];
+    var liq = mediaBruta - desc;
+    calc.desconto = desc; calc.mediaLiquida = liq; calc.brutoMinimo = minimo + desc;
+    if(liq >= minimo){
+      add("Consumo (média líquida)","ok",
+        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, acima do mínimo de "+fmtInt(minimo)+".");
+    } else {
+      add("Consumo (média líquida)","fail",
+        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, abaixo do mínimo de "+fmtInt(minimo)+". Bruto mínimo necessário: "+fmtInt(calc.brutoMinimo)+" kWh/mês.",
+        "sua média é de "+fmt1(mediaBruta)+" kWh por mês e, descontando o mínimo da sua ligação ("+desc+" kWh), sobram "+fmt1(liq)+" kWh — abaixo do mínimo da sua região");
+    }
+  } else {
+    /* ligação não sei / não selecionada: 3 cenários */
+    var cen = ["mono","bi","tri"].map(function(k){
+      var l = mediaBruta - DESCONTO[k];
+      return {ligacao:k, desconto:DESCONTO[k], liquida:l, passa:l>=minimo, brutoMinimo:minimo+DESCONTO[k]};
+    });
+    calc.cenarios = cen;
+    var passam = cen.filter(function(c){return c.passa;}).length;
+    var detalhe = cen.map(function(c){
+      return LIGACAO_NOME[c.ligacao]+" "+fmt1(c.liquida)+" líquidos ("+(c.passa?"passa":"não passa")+")";
+    }).join(" · ");
+    if(passam===3){
+      add("Consumo (média líquida)","ok",
+        "Ligação não identificada, mas a média bruta de "+fmt1(mediaBruta)+" kWh passa nos 3 cenários: "+detalhe+". Confirme a ligação na fatura para o cadastro.");
+    } else if(passam===0){
+      add("Consumo (média líquida)","fail",
+        "Média bruta de "+fmt1(mediaBruta)+" kWh não passa em nenhum cenário: "+detalhe+". Mínimo líquido: "+fmtInt(minimo)+" kWh/mês.",
+        "sua média é de "+fmt1(mediaBruta)+" kWh por mês e, mesmo na ligação de menor desconto, o que sobra fica abaixo do mínimo da sua região");
+    } else {
+      add("Consumo (média líquida)","inc",
+        "O resultado depende da ligação: "+detalhe+". Identifique o tipo de ligação na fatura (mono/bi/tri) para decidir.",
+        "preciso confirmar o tipo de ligação da sua conta (está escrito na fatura) para fechar a conta do consumo");
+    }
+  }
+
+  /* histórico exigido pela configuração local */
+  if(cfg.mesesHistorico>0 && meses>0){
+    if(meses >= cfg.mesesHistorico){
+      add("Histórico exigido","ok",meses+" meses informados; a configuração local pede "+cfg.mesesHistorico+".");
+    } else {
+      add("Histórico exigido","pend","Só "+meses+" meses informados; a configuração local pede "+cfg.mesesHistorico+" meses de histórico — peça as faturas que faltam.",
+          "preciso do histórico de consumo de "+cfg.mesesHistorico+" meses da sua conta");
+    }
+  }
+
+  /* --- grupo / classe --- */
+  if(s.group==="B1"||s.group==="B3"){
+    add("Grupo / classe","ok","Grupo "+s.group+" compatível.");
+  } else if(s.group==="B2"){
+    if(cfg.aceiteB2==="sim"){
+      add("Grupo / classe","ok","Rural B2 aceito na configuração desta distribuidora.");
+    } else if(cfg.aceiteB2==="nao"){
+      add("Grupo / classe","fail","Rural B2 não aceito na configuração desta distribuidora — não cadastrar.",
+          "contas rurais (B2) não estão entrando na sua região no momento");
+    } else {
+      add("Grupo / classe","inc","Rural B2 não reprova automático — depende da distribuidora/usina. Confirmar aceite antes de enviar.",
+          "sua conta é rural (B2) e preciso confirmar o aceite na sua região para fechar a conferência");
+    }
+  } else if(s.group==="A"){
+    add("Grupo / classe","fail","Grupo A (alta tensão) reprova o perfil — não cadastrar.",
+        "sua conta é de alta tensão (Grupo A), e nesse perfil o desconto da Conexão Green não entra");
+  } else if(s.group==="B-optante"){
+    add("Grupo / classe","fail","B optante / transformador próprio reprova o perfil — não cadastrar.",
+        "sua conta é B optante (transformador próprio), e nesse perfil o desconto da Conexão Green não entra");
+  } else {
+    add("Grupo / classe","inc","Grupo/classe não informado ou não sei — confira a classificação tarifária na fatura.",
+        "preciso confirmar a classe/grupo da sua conta na fatura");
+  }
+
+  /* --- benefícios impeditivos --- */
+  BENEFICIOS.forEach(function(b){
+    var v = s[b.field];
+    if(v==="sim"){
+      add(b.nome,"fail",b.motivoFail,b.cliente);
+    } else if(v==="nao"){
+      add(b.nome,"ok","Não consta na conta.");
+    } else {
+      add(b.nome,"inc","Não conferido / não sei — verifique na fatura antes de enviar.",
+          "preciso confirmar um item da sua conta ("+b.nome.toLowerCase()+") para fechar a conferência");
+    }
+  });
+
+  /* --- ICMS --- */
+  if(s.icmsUnknown || s.icms==="" || s.icms===null || s.icms===undefined || isNaN(Number(s.icms))){
+    add("ICMS","inc","ICMS não informado — confira o percentual na fatura. Abaixo de 17% é regra geral de reprovação, com exceções por usina/distribuidora.",
+        "preciso confirmar o ICMS que consta na sua fatura");
+  } else if(Number(s.icms) < 17){
+    if(cfg.excecaoIcms==="sim"){
+      add("ICMS","ok","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%, mas há exceção registrada na configuração desta distribuidora.");
+    } else if(cfg.excecaoIcms==="nao"){
+      add("ICMS","fail","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17% e sem exceção na configuração desta distribuidora — não cadastrar.",
+          "o ICMS da sua conta fica abaixo do mínimo aceito na sua região");
+    } else {
+      add("ICMS","inc","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%: regra geral reprova, mas há exceções por usina/distribuidora. Sem a tabela local, confirmar antes de enviar — nunca reprovar só pelo ICMS.",
+          "preciso confirmar uma regra da sua região (ICMS da fatura) para fechar a conferência");
+    }
+  } else {
+    add("ICMS","ok","ICMS de "+fmt1(Number(s.icms))+"% — dentro da regra geral (≥ 17%).");
+  }
+
+  /* --- titular / CNPJ --- */
+  if(s.titularProblema==="falecido"){
+    add("Titular / CNPJ","fail","Titular falecido reprova — não cadastrar neste titular.",
+        "a conta está em nome de titular falecido, e assim o cadastro não entra; seria preciso regularizar a titularidade primeiro");
+  } else if(s.titularProblema==="sem-assinatura"){
+    add("Titular / CNPJ","fail","Titular sem assinatura digital reprova — não cadastrar.",
+        "o titular precisa conseguir assinar digitalmente para o cadastro entrar");
+  } else if(!s.titularTipo){
+    add("Titular / CNPJ","inc","Tipo de titular não informado — confirme PF, PJ, procurador, condomínio ou igreja/associação.",
+        "preciso confirmar em nome de quem está a conta");
+  } else if(s.titularTipo==="PJ"){
+    if(s.cnpjSituacao==="ativo"){
+      add("Titular / CNPJ","ok","PJ com CNPJ ativo.");
+    } else if(s.cnpjSituacao==="baixado"||s.cnpjSituacao==="inativo"||s.cnpjSituacao==="inapto"){
+      add("Titular / CNPJ","fail","CNPJ "+s.cnpjSituacao+" reprova — não cadastrar. Confira a situação do CNPJ antes de começar qualquer cadastro PJ.",
+          "o CNPJ da conta consta como "+s.cnpjSituacao+", e assim o cadastro não entra; seria preciso regularizar primeiro");
+    } else {
+      add("Titular / CNPJ","inc","Situação do CNPJ não conferida — verifique se está ativo antes de enviar.",
+          "preciso confirmar a situação do CNPJ da conta");
+    }
+  } else if(!s.titularProblema){
+    add("Titular / CNPJ","inc","Confirme se o titular está vivo e consegue assinar digitalmente.",
+        "preciso confirmar os dados do titular da conta");
+  } else {
+    var tipoNome = {PF:"Pessoa física",procurador:"Procurador",condominio:"Condomínio",igreja:"Igreja/associação"}[s.titularTipo]||s.titularTipo;
+    add("Titular / CNPJ","ok",tipoNome+", sem impedimento de assinatura informado."+
+      (s.titularTipo!=="PF"?" Confira os documentos complementares (procuração/ata/estatuto).":""));
+  }
+
+  /* troca de titularidade obrigatória (configuração local) */
+  if(cfg.trocaTitularidade==="sim" && dist && !ehNaoAtendida){
+    add("Troca de titularidade","ok","Obrigatória nesta distribuidora (configuração local) — inclua a troca no fluxo do cadastro e avise o cliente.");
+  }
+
+  /* --- débito --- */
+  if(s.debito==="nao"){
+    add("Débito aberto","ok","Sem débito aberto informado.");
+  } else if(s.debito==="sim-com"){
+    add("Débito aberto","ok","Débito com comprovante de pagamento — anexe o comprovante no cadastro. Não prometa aprovação até o sistema confirmar.");
+  } else if(s.debito==="sim-sem"){
+    add("Débito aberto","pend","Débito aberto sem comprovante — peça o comprovante de pagamento; pode travar troca de titularidade/boleto consolidado.",
+        "o comprovante de pagamento do débito em aberto com a distribuidora");
+  } else {
+    add("Débito aberto","inc","Débito não conferido / não sei — verifique se há débito aberto na distribuidora.",
+        "preciso confirmar se há algum débito em aberto na sua conta");
+  }
+
+  /* --- fatura --- */
+  if(s.fatura==="sim"){
+    add("Fatura","ok","Fatura completa, legível e recente em mãos.");
+  } else if(s.fatura==="incompleta"){
+    add("Fatura","pend","Fatura incompleta/ilegível — peça o PDF completo do app/site da distribuidora (com histórico de kWh).",
+        "a conta de luz completa em PDF, direto do app ou site da distribuidora (a foto atual está cortada/ilegível)");
+  } else if(s.fatura==="desatualizada"){
+    add("Fatura","pend","Fatura desatualizada — peça a fatura mais recente, completa e legível.",
+        "a sua conta de luz mais recente, completa em PDF do app ou site da distribuidora");
+  } else {
+    add("Fatura","pend","Fatura completa ainda não está em mãos — peça o PDF do app/site da distribuidora.",
+        "a conta de luz completa em PDF, direto do app ou site da distribuidora");
+  }
+
+  /* --- documento --- */
+  if(s.documento==="sim"){
+    add("Documento","ok","Documento frente e verso (e complementares) completos.");
+  } else if(s.documento==="so-frente"){
+    add("Documento","pend","Documento só pela frente — peça frente e verso.",
+        "o verso do seu documento (frente e verso)");
+  } else if(s.documento==="falta-complementar"){
+    add("Documento","pend","Falta documento complementar (cartão CNPJ, contrato social, estatuto/ata vigente, documento do representante ou procuração) — peça antes de enviar.",
+        "o documento complementar do cadastro (cartão CNPJ/contrato social/procuração, conforme o caso)");
+  } else {
+    add("Documento","pend","Documento ainda não está em mãos — peça frente e verso (e complementares, se PJ/procuração).",
+        "seu documento frente e verso");
+  }
+
+  /* --- assinatura / token --- */
+  if(s.assinatura==="sim"){
+    add("Assinatura / token","ok","Assinatura/token concluído pelo cliente.");
+  } else {
+    add("Assinatura / token","pend","Assinatura/token não concluído — o cliente precisa concluir o link/código para o cadastro andar.",
+        "você concluir a assinatura pelo link/código que foi enviado");
+  }
+
+  /* --- veredito: hierarquia --- */
+  var tem = function(st){ return items.some(function(i){return i.status===st;}); };
+  var verdict = tem("fail") ? "fail" : tem("inc") ? "inc" : tem("pend") ? "pend" : "pass";
+
+  var travados = items.filter(function(i){return i.status!=="ok";});
+  var nextStep;
+  if(verdict==="pass"){
+    nextStep = "Seguir para o cadastro. Diga ao cliente “passou na pré-análise” — nunca “aprovado”."+
+      (cfg.trocaTitularidade==="sim" ? " Inclua a troca de titularidade obrigatória desta distribuidora." : "");
+  } else if(verdict==="fail"){
+    nextStep = "Não cadastrar. Explique o motivo ao cliente sem promessa e registre o resumo no grupo da equipe."+
+      (travados.length>1 ? " Corrija também os demais itens listados se o perfil mudar." : "");
+  } else if(verdict==="inc"){
+    nextStep = "Pausar e confirmar antes de enviar: "+travados.filter(function(i){return i.status==="inc";})
+      .map(function(i){return i.nome.toLowerCase();}).join(", ")+
+      " — com o Luan, a tabela vigente ou o sistema. Não chute no cadastro.";
+  } else {
+    nextStep = "Pedir ao cliente o que falta ("+travados.map(function(i){return i.nome.toLowerCase();}).join(", ")+
+      "), corrigir tudo de uma vez e reenviar — cada devolutiva pode reiniciar o prazo.";
+  }
+
+  return {verdict:verdict, items:items, calc:calc, nextStep:nextStep,
+          dist:dist, cfg:cfg, minimo:minimo};
+}
+
+var VEREDITO = {
+  pass:{nome:"PASSA", titulo:"Passa na pré-validação", sub:"Todos os itens conferidos. Seguir para o cadastro — sem dizer “aprovado” ao cliente."},
+  fail:{nome:"NÃO PASSA", titulo:"Não passa", sub:"Perfil reprovado na pré-validação. Não cadastrar."},
+  pend:{nome:"PENDÊNCIA", titulo:"Pendência corrigível", sub:"O perfil pode entrar, mas falta item corrigível. Corrigir tudo de uma vez antes de enviar."},
+  inc:{nome:"INCERTO", titulo:"Incerto — confirmar", sub:"Falta confirmação de regra ou de dado. Pausar e confirmar antes de enviar."}
+};
+var STATUS_TAG = {ok:"OK", fail:"NÃO PASSA", pend:"PENDÊNCIA", inc:"INCERTO"};
+</script>
+<script>
+"use strict";
+/* ================= interface ================= */
+function $(id){ return document.getElementById(id); }
+function esc(t){
+  return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+function copiarTexto(texto, msgOk){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? msgOk : "Não consegui copiar — selecione o texto e copie manualmente.");
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(function(){ toast(msgOk); }, fallback);
+  } else fallback();
+}
+
+/* ---------- abas ---------- */
+document.querySelectorAll("nav.tabs button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("nav.tabs button").forEach(function(b){
+      b.setAttribute("aria-selected", b===btn ? "true" : "false");
+    });
+    document.querySelectorAll("section.view").forEach(function(v){
+      v.classList.toggle("active", v.id===btn.getAttribute("data-view"));
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+
+/* ---------- estado do formulário ---------- */
+var state = {
+  operator:"", code:"", distributor:"", connection:"", consumos:"",
+  group:"", tarifaSocial:"", tarifaBranca:"", energiaReativa:"", geracaoPropria:"",
+  icms:"", icmsUnknown:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
+  debito:"", fatura:"", documento:"", assinatura:""
+};
+var jaIdentificou = false;
+var ultimoResultado = null;
+
+function montarDistribuidoras(){
+  var sel = $("f-dist");
+  var html = '<option value="">Selecione a distribuidora</option>';
+  var regioes = [];
+  DISTRIBUIDORAS.forEach(function(d){ if(regioes.indexOf(d.regiao)<0) regioes.push(d.regiao); });
+  regioes.forEach(function(r){
+    html += '<optgroup label="Atendidas — '+esc(r)+'">';
+    DISTRIBUIDORAS.filter(function(d){return d.regiao===r;}).forEach(function(d){
+      html += '<option value="'+d.id+'">'+esc(distLabel(d))+'</option>';
+    });
+    html += "</optgroup>";
+  });
+  html += '<optgroup label="Não atendidas (APN dez/2026)">';
+  NAO_ATENDIDAS.forEach(function(d){
+    html += '<option value="'+d.id+'">'+esc(distLabel(d))+' — não atendida</option>';
+  });
+  html += '</optgroup><option value="outra">Outra / não sei</option>';
+  sel.innerHTML = html;
+}
+
+function montarBeneficios(){
+  var wrap = $("beneficios");
+  wrap.innerHTML = BENEFICIOS.map(function(b){
+    return '<div class="field"><span class="flabel" id="lbl-'+b.field+'">'+esc(b.pergunta)+'</span>'+
+      '<div class="seg" data-field="'+b.field+'" role="group" aria-labelledby="lbl-'+b.field+'">'+
+      '<button type="button" data-value="sim" class="bad" aria-pressed="false">Sim</button>'+
+      '<button type="button" data-value="nao" aria-pressed="false">Não</button>'+
+      '<button type="button" data-value="nao-sei" class="warn" aria-pressed="false">Não sei</button>'+
+      "</div></div>";
+  }).join("");
+}
+
+function sincronizarSegs(){
+  document.querySelectorAll(".seg[data-field]").forEach(function(seg){
+    var field = seg.getAttribute("data-field");
+    seg.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", state[field]===b.getAttribute("data-value") ? "true" : "false");
+    });
+  });
+}
+function ligarSegs(){
+  document.querySelectorAll(".seg[data-field]").forEach(function(seg){
+    var field = seg.getAttribute("data-field");
+    seg.addEventListener("click", function(ev){
+      var btn = ev.target.closest("button");
+      if(!btn) return;
+      var v = btn.getAttribute("data-value");
+      state[field] = (state[field]===v) ? "" : v;
+      sincronizarSegs();
+      aoMudar();
+    });
+  });
+}
+
+function lerFormulario(){
+  state.operator = $("f-operator").value;
+  state.code = $("f-code").value.trim();
+  state.distributor = $("f-dist").value;
+  state.consumos = $("f-consumos").value;
+  state.group = $("f-group").value;
+  state.icms = $("f-icms").value;
+  state.icmsUnknown = $("f-icms-unknown").checked;
+  state.titularTipo = $("f-titular").value;
+  state.cnpjSituacao = $("f-cnpj").value;
+}
+function escreverFormulario(){
+  $("f-operator").value = state.operator;
+  $("f-code").value = state.code;
+  $("f-dist").value = state.distributor;
+  $("f-consumos").value = state.consumos;
+  $("f-group").value = state.group;
+  $("f-icms").value = state.icms;
+  $("f-icms-unknown").checked = !!state.icmsUnknown;
+  $("f-icms").disabled = !!state.icmsUnknown;
+  $("f-titular").value = state.titularTipo;
+  $("f-cnpj").value = state.cnpjSituacao;
+  $("wrap-cnpj").classList.toggle("hidden", state.titularTipo!=="PJ");
+  sincronizarSegs();
+  atualizarPreviewConsumo();
+}
+
+function atualizarPreviewConsumo(){
+  var vals = parseConsumos($("f-consumos").value);
+  var box = $("consumo-preview");
+  if(!vals.length){ box.classList.remove("show"); box.innerHTML=""; return; }
+  var soma = vals.reduce(function(a,b){return a+b;},0);
+  box.classList.add("show");
+  box.innerHTML = vals.length+" mês(es) · soma <b>"+fmtInt(soma)+" kWh</b> · média bruta <b>"+
+    fmt1(soma/vals.length)+" kWh/mês</b>"+
+    (vals.length===1 ? '<br><span class="warnline">Só 1 mês informado — confira se o histórico está completo.</span>' : "");
+}
+
+function aoMudar(){
+  lerFormulario();
+  $("wrap-cnpj").classList.toggle("hidden", state.titularTipo!=="PJ");
+  $("f-icms").disabled = !!state.icmsUnknown;
+  atualizarPreviewConsumo();
+  if(jaIdentificou) identificar(false);
+}
+
+/* ---------- textos copiáveis ---------- */
+function codigoTriagem(){
+  if(state.code) return state.code;
+  var d = new Date();
+  function p(n){ return (n<10?"0":"")+n; }
+  return "TRI-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());
+}
+function dataHora(){
+  var d = new Date();
+  function p(n){ return (n<10?"0":"")+n; }
+  return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" às "+p(d.getHours())+":"+p(d.getMinutes());
+}
+function linhaConta(r){
+  var c = r.calc;
+  if(!c.meses) return "sem histórico de consumo informado";
+  if(c.cenarios){
+    return "média bruta "+fmt1(c.mediaBruta)+" kWh ("+c.meses+" meses, soma "+fmtInt(c.soma)+") · ligação não sei: "+
+      c.cenarios.map(function(x){ return LIGACAO_NOME[x.ligacao]+" "+fmt1(x.liquida)+" líquidos"; }).join(" / ")+
+      " · mínimo "+fmtInt(r.minimo)+" líquidos";
+  }
+  return "média bruta "+fmt1(c.mediaBruta)+" kWh ("+c.meses+" meses, soma "+fmtInt(c.soma)+") − desconto "+
+    c.desconto+" = "+fmt1(c.mediaLiquida)+" kWh líquidos · mínimo "+fmtInt(r.minimo)+
+    " · bruto mínimo "+fmtInt(c.brutoMinimo)+" kWh/mês";
+}
+function textoResumoInterno(r){
+  var travados = r.items.filter(function(i){return i.status!=="ok";});
+  var linhas = [
+    "🔎 TRIAGEM iGREEN — "+VEREDITO[r.verdict].nome,
+    "Código: "+codigoTriagem(),
+    "Operador: "+(state.operator||"não informado"),
+    "Data/hora: "+dataHora(),
+    "Distribuidora: "+(r.dist?distLabel(r.dist):(state.distributor==="outra"?"Outra / não sei":"não informada")),
+    "Ligação: "+(LIGACAO_NOME[state.connection]||"não informada"),
+    "Conta: "+linhaConta(r),
+    "Grupo/classe: "+(state.group||"não informado"),
+    "Itens travados: "+(travados.length
+      ? travados.map(function(i){return i.nome+" ("+STATUS_TAG[i.status]+")";}).join("; ")
+      : "nenhum — todos os itens ok"),
+    "Próximo passo: "+r.nextStep,
+    "Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora."
+  ];
+  return linhas.join("\n");
+}
+function textoMensagemCliente(r){
+  var travados = r.items.filter(function(i){return i.status!=="ok";});
+  var frases = travados.filter(function(i){return i.cliente;}).map(function(i){return i.cliente;});
+  if(r.verdict==="pass"){
+    return "Conferi sua conta e ela passou na pré-análise: distribuidora atendida, média de consumo dentro do mínimo da sua região e documentos completos. "+
+      "Vou seguir com o cadastro. Só reforçando: a aprovação final quem confirma é a análise da iGreen com a distribuidora — assim que sair o retorno, te aviso por aqui.";
+  }
+  if(r.verdict==="fail"){
+    var motivos = travados.filter(function(i){return i.status==="fail" && i.cliente;})
+      .map(function(i){return i.cliente;});
+    return "Conferi sua conta com calma: "+(motivos.length?motivos.join("; e "):"ela não atende aos critérios no momento")+
+      ". Por isso, no momento, sua conta não entra no desconto. Se alguma dessas condições mudar (por exemplo, seu consumo médio subir), me chama que a gente reavalia.";
+  }
+  if(r.verdict==="pend"){
+    var faltas = travados.filter(function(i){return i.status==="pend" && i.cliente;})
+      .map(function(i){return i.cliente;});
+    return "Sua conta passou na conferência inicial. Pra concluir, falta: "+faltas.join("; ")+
+      ". Assim que você enviar, eu concluo o cadastro. A aprovação final quem confirma é a análise da iGreen com a distribuidora.";
+  }
+  /* incerto */
+  return "Já comecei a conferência da sua conta. Antes de fechar, "+(frases.length?frases.join("; e "):"preciso confirmar uma regra da sua região")+
+    ". Estou confirmando e já te retorno com o resultado — não precisa enviar documento por enquanto.";
+}
+function textoChecklist(r){
+  var travados = r.items.filter(function(i){return i.status!=="ok";});
+  var cab = "CHECKLIST — "+codigoTriagem()+" ("+(state.operator||"operador não informado")+") — "+VEREDITO[r.verdict].nome;
+  if(!travados.length){
+    return cab+"\n☐ Nada faltando: cobertura, consumo, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura conferidos.\n"+
+      "☐ Seguir para o cadastro dizendo “passou na pré-análise” (nunca “aprovado”).";
+  }
+  return cab+"\n"+travados.map(function(i){
+    return "☐ ["+STATUS_TAG[i.status]+"] "+i.nome+": "+i.motivo;
+  }).join("\n")+"\nPróximo passo: "+r.nextStep;
+}
+
+/* ---------- render do resultado ---------- */
+var ICONES = {
+  pass:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fail:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  pend:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg>',
+  inc:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.35-1.3.9-1.3 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg>'
+};
+var ICONE_ITEM = {
+  ok:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fail:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+  pend:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="18" r="1.8" fill="currentColor"/></svg>',
+  inc:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.6 9.4a2.5 2.5 0 1 1 3.7 2.2c-.8.35-1.3.9-1.3 1.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.7" fill="currentColor"/></svg>'
+};
+var ICONE_COPIAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+function renderResultado(r){
+  var v = VEREDITO[r.verdict];
+  var c = r.calc;
+  var html = "";
+  html += '<div class="verdict '+r.verdict+'">'+
+    '<div class="vlabel">Veredito da pré-validação</div>'+
+    '<div class="vname">'+ICONES[r.verdict]+esc(v.nome)+'</div>'+
+    '<p class="vsub">'+esc(v.sub)+'</p></div>';
+
+  /* conta */
+  html += '<div class="calc"><h3>A conta da média líquida</h3>';
+  if(!c.meses){
+    html += '<div class="line"><span>Histórico</span><b>sem consumos informados</b></div>';
+  } else {
+    html += '<div class="line"><span>Soma do histórico ('+c.meses+' mês(es))</span><b>'+fmtInt(c.soma)+' kWh</b></div>';
+    html += '<div class="line"><span>Média bruta</span><b>'+fmt1(c.mediaBruta)+' kWh/mês</b></div>';
+    if(c.cenarios){
+      html += '<div class="scenarios">'+c.cenarios.map(function(x){
+        return '<div class="scen"><span>'+LIGACAO_NOME[x.ligacao]+' (−'+x.desconto+')</span>'+
+          '<span><b>'+fmt1(x.liquida)+' líquidos</b> <span class="tag '+(x.passa?"ok":"fail")+'">'+(x.passa?"PASSA":"NÃO PASSA")+'</span></span></div>';
+      }).join("")+"</div>";
+      html += '<div class="line" style="margin-top:8px"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
+    } else {
+      html += '<div class="line"><span>Desconto do padrão ('+LIGACAO_NOME[state.connection].toLowerCase()+')</span><b>− '+c.desconto+' kWh</b></div>';
+      html += '<div class="line total"><span>Média líquida</span><b style="color:'+(c.mediaLiquida>=r.minimo?"var(--green-ink)":"#ffb3ac")+'">'+fmt1(c.mediaLiquida)+' kWh/mês</b></div>';
+      html += '<div class="line"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
+      html += '<div class="line"><span>Bruto mínimo necessário</span><b>'+fmtInt(c.brutoMinimo)+' kWh/mês</b></div>';
+    }
+  }
+  html += '<p class="help" style="color:var(--faint);font-size:13px;margin:10px 0 0">Valores em kWh, não em R$. Exibição sem arredondar para cima.</p></div>';
+
+  /* itens */
+  html += '<ul class="items">'+r.items.map(function(i){
+    return '<li><span class="ic '+i.status+'">'+ICONE_ITEM[i.status]+'</span>'+
+      '<div><div class="iname">'+esc(i.nome)+' <span class="tag '+i.status+'">'+STATUS_TAG[i.status]+'</span></div>'+
+      '<div class="imotivo">'+esc(i.motivo)+'</div></div></li>';
+  }).join("")+"</ul>";
+
+  html += '<div class="nextstep"><b>Próximo passo</b><p>'+esc(r.nextStep)+'</p></div>';
+
+  html += '<div class="copygrid">'+
+    '<button type="button" class="copybtn primary" id="copy-resumo">'+ICONE_COPIAR+
+      '<span>Copiar resumo da equipe<small>Para o WhatsApp da equipe — é o registro compartilhado da triagem</small></span></button>'+
+    '<button type="button" class="copybtn" id="copy-cliente">'+ICONE_COPIAR+
+      '<span>Copiar mensagem ao cliente<small>Texto pronto, adequado ao veredito '+esc(v.nome)+'</small></span></button>'+
+    '<button type="button" class="copybtn" id="copy-checklist">'+ICONE_COPIAR+
+      '<span>Copiar checklist do que falta<small>Só os itens travados, para corrigir tudo de uma vez</small></span></button>'+
+    "</div>";
+
+  html += '<p class="disclaimer">Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora. '+
+    'Código '+esc(codigoTriagem())+' · operador '+(esc(state.operator)||"não informado")+' · '+esc(dataHora())+'.</p>';
+
+  $("result-placeholder").classList.add("hidden");
+  var body = $("result-body");
+  body.innerHTML = html;
+  body.classList.remove("hidden");
+
+  $("copy-resumo").addEventListener("click", function(){
+    copiarTexto(textoResumoInterno(ultimoResultado), "Resumo da equipe copiado — cole no WhatsApp.");
+  });
+  $("copy-cliente").addEventListener("click", function(){
+    copiarTexto(textoMensagemCliente(ultimoResultado), "Mensagem ao cliente copiada.");
+  });
+  $("copy-checklist").addEventListener("click", function(){
+    copiarTexto(textoChecklist(ultimoResultado), "Checklist copiado.");
+  });
+}
+
+function identificar(rolar){
+  lerFormulario();
+  ultimoResultado = evaluate(state);
+  jaIdentificou = true;
+  renderResultado(ultimoResultado);
+  if(rolar && window.innerWidth < 960){
+    $("result-card").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+
+/* ---------- exemplos ---------- */
+function baseOk(){
+  return {
+    operator: state.operator || "Guilherme", code:"", distributor:"cemig-mg",
+    connection:"bi", consumos:"175, 185, 180, 180, 175, 185", group:"B1",
+    tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
+    icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
+    titularProblema:"nao", debito:"nao", fatura:"sim", documento:"sim", assinatura:"sim"
+  };
+}
+var EXEMPLOS = {
+  guia: function(){
+    var s = baseOk();
+    s.consumos = "150, 160, 170, 145, 155, 165, 180, 140, 150, 160, 155, 170"; /* soma 1.900 / 12 */
+    s.connection = "bi";
+    return s;
+  },
+  tri180: function(){
+    var s = baseOk();
+    s.connection = "tri"; /* média 180 → 80 líquidos */
+    return s;
+  },
+  icms12: function(){
+    var s = baseOk();
+    s.consumos = "200, 210, 195, 205, 200, 190";
+    s.icms = "12";
+    return s;
+  },
+  pendencia: function(){
+    var s = baseOk();
+    s.consumos = "200, 210, 195, 205, 200, 190";
+    s.debito = "sim-sem";
+    s.documento = "so-frente";
+    return s;
+  }
+};
+document.querySelectorAll("[data-example]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var s = EXEMPLOS[btn.getAttribute("data-example")]();
+    Object.keys(s).forEach(function(k){ state[k] = s[k]; });
+    escreverFormulario();
+    identificar(true);
+    toast("Exemplo preenchido — veredito ao lado/abaixo.");
+  });
+});
+
+/* ---------- ações do formulário ---------- */
+$("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  identificar(true);
+});
+["f-operator","f-code","f-dist","f-consumos","f-group","f-icms","f-icms-unknown","f-titular","f-cnpj"]
+.forEach(function(id){
+  $(id).addEventListener("input", aoMudar);
+  $(id).addEventListener("change", aoMudar);
+});
+$("btn-padrao-ok").addEventListener("click", function(){
+  state.group = state.group || "B1";
+  state.tarifaSocial = "nao"; state.tarifaBranca = "nao";
+  state.energiaReativa = "nao"; state.geracaoPropria = "nao";
+  state.titularTipo = state.titularTipo || "PF";
+  if(state.titularTipo==="PJ" && !state.cnpjSituacao) state.cnpjSituacao = "ativo";
+  state.titularProblema = "nao";
+  state.debito = "nao"; state.fatura = "sim";
+  state.documento = "sim"; state.assinatura = "sim";
+  escreverFormulario();
+  aoMudar();
+  toast("Padrão ok marcado — confira se bate com a fatura.");
+});
+$("btn-limpar").addEventListener("click", function(){
+  var operador = state.operator;
+  Object.keys(state).forEach(function(k){ state[k] = ""; });
+  state.icmsUnknown = false;
+  state.operator = operador;
+  jaIdentificou = false;
+  ultimoResultado = null;
+  escreverFormulario();
+  $("result-body").classList.add("hidden");
+  $("result-body").innerHTML = "";
+  $("result-placeholder").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+  toast("Pronto para a próxima triagem.");
+});
+</script>
+<script>
+"use strict";
+/* ================= configuração por distribuidora ================= */
+var CFG_CAMPOS = [
+  {key:"cota", label:"Cota", opcoes:[["a-confirmar","A confirmar"],["aberta","Aberta"],["em-espera","Em espera"],["fechada","Fechada"]]},
+  {key:"trocaTitularidade", label:"Troca de titularidade obrigatória", opcoes:[["a-confirmar","A confirmar"],["sim","Sim"],["nao","Não"]]},
+  {key:"excecaoIcms", label:"Exceção de ICMS < 17%", opcoes:[["a-confirmar","A confirmar"],["sim","Sim, tem exceção"],["nao","Não tem exceção"]]},
+  {key:"aceiteB2", label:"Aceita rural B2", opcoes:[["a-confirmar","A confirmar"],["sim","Sim"],["nao","Não"]]}
+];
+function cfgEhPadrao(id){
+  var a = config[id], b = configPadrao();
+  return Object.keys(b).every(function(k){ return String(a[k])===String(b[k]); });
+}
+function montarConfig(){
+  var list = $("cfg-list");
+  list.innerHTML = DISTRIBUIDORAS.map(function(d){
+    var c = config[d.id];
+    var editada = !cfgEhPadrao(d.id);
+    var campos = CFG_CAMPOS.map(function(f){
+      return '<div class="field"><label for="cfg-'+d.id+'-'+f.key+'">'+esc(f.label)+'</label>'+
+        '<select id="cfg-'+d.id+'-'+f.key+'" data-cfg-dist="'+d.id+'" data-cfg-key="'+f.key+'">'+
+        f.opcoes.map(function(o){
+          return '<option value="'+o[0]+'"'+(c[f.key]===o[0]?" selected":"")+'>'+esc(o[1])+'</option>';
+        }).join("")+"</select></div>";
+    }).join("");
+    return '<details class="cfg" data-cfg-row="'+d.id+'" data-busca="'+esc((d.nome+" "+d.uf).toLowerCase())+'">'+
+      "<summary>"+esc(d.nome)+' <span class="uf">'+esc(d.uf)+" · "+esc(d.regiao)+"</span> "+
+      (editada
+        ? '<span class="badge edited">editada nesta sessão</span>'
+        : '<span class="badge">regra geral — aguardando tabela do Luan</span>')+
+      '<span class="chev" aria-hidden="true">▾</span></summary>'+
+      '<div class="cfg-body"><div class="cfg-grid">'+
+      '<div class="field"><label for="cfg-'+d.id+'-minimoLiquido">Mínimo líquido (kWh/mês)</label>'+
+      '<input type="number" id="cfg-'+d.id+'-minimoLiquido" data-cfg-dist="'+d.id+'" data-cfg-key="minimoLiquido" '+
+      'inputmode="numeric" min="0" step="1" value="'+esc(c.minimoLiquido)+'"></div>'+
+      '<div class="field"><label for="cfg-'+d.id+'-mesesHistorico">Meses de histórico exigidos (0 = a confirmar)</label>'+
+      '<input type="number" id="cfg-'+d.id+'-mesesHistorico" data-cfg-dist="'+d.id+'" data-cfg-key="mesesHistorico" '+
+      'inputmode="numeric" min="0" max="24" step="1" value="'+esc(c.mesesHistorico)+'"></div>'+
+      campos+
+      "</div></div></details>";
+  }).join("");
+
+  list.querySelectorAll("[data-cfg-dist]").forEach(function(el){
+    el.addEventListener("change", function(){
+      var id = el.getAttribute("data-cfg-dist");
+      var key = el.getAttribute("data-cfg-key");
+      var val = el.value;
+      if(key==="minimoLiquido"||key==="mesesHistorico"){
+        val = Math.max(0, parseInt(val,10)||0);
+        el.value = val;
+      }
+      config[id][key] = val;
+      configEditada[id] = !cfgEhPadrao(id);
+      atualizarBadge(id);
+      atualizarExportacao();
+      if(jaIdentificou) identificar(false);
+      toast("Configuração de "+distLabel(distPorId(id))+" atualizada nesta sessão.");
+    });
+  });
+  atualizarExportacao();
+}
+function atualizarBadge(id){
+  var row = document.querySelector('[data-cfg-row="'+id+'"]');
+  if(!row) return;
+  var badge = row.querySelector(".badge");
+  if(!cfgEhPadrao(id)){
+    badge.textContent = "editada nesta sessão";
+    badge.classList.add("edited");
+  } else {
+    badge.textContent = "regra geral — aguardando tabela do Luan";
+    badge.classList.remove("edited");
+  }
+}
+function textoExportacao(){
+  var dados = {};
+  DISTRIBUIDORAS.forEach(function(d){ dados[d.id] = config[d.id]; });
+  return "CONFIG-IGREEN v1 — cole na aba Configuração do Sistema Identificador\n"+
+    JSON.stringify({versao:1, geradoEm:new Date().toISOString(), distribuidoras:dados}, null, 1);
+}
+function atualizarExportacao(){ $("cfg-export").value = textoExportacao(); }
+
+$("cfg-search").addEventListener("input", function(){
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll("[data-cfg-row]").forEach(function(row){
+    row.style.display = (!q || row.getAttribute("data-busca").indexOf(q)>=0) ? "" : "none";
+  });
+});
+$("btn-cfg-copy").addEventListener("click", function(){
+  copiarTexto(textoExportacao(), "Configuração copiada — mande no grupo da equipe.");
+});
+$("btn-cfg-reset").addEventListener("click", function(){
+  DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
+  configEditada = {};
+  montarConfig();
+  if(jaIdentificou) identificar(false);
+  toast("Configuração voltou à regra geral (100 kWh líquidos).");
+});
+$("btn-cfg-import").addEventListener("click", function(){
+  var texto = $("cfg-import").value.trim();
+  if(!texto){ toast("Cole primeiro o texto de configuração recebido."); return; }
+  var inicio = texto.indexOf("{");
+  if(inicio<0){ toast("Texto não reconhecido — confira se copiou a exportação inteira."); return; }
+  var dados;
+  try { dados = JSON.parse(texto.slice(inicio)); }
+  catch(e){ toast("Texto inválido — confira se copiou a exportação inteira."); return; }
+  var fonte = dados.distribuidoras || dados;
+  var aplicadas = 0;
+  DISTRIBUIDORAS.forEach(function(d){
+    var c = fonte[d.id];
+    if(!c) return;
+    var novo = configPadrao();
+    ["minimoLiquido","mesesHistorico"].forEach(function(k){
+      if(c[k]!==undefined && !isNaN(Number(c[k]))) novo[k] = Math.max(0, Number(c[k]));
+    });
+    CFG_CAMPOS.forEach(function(f){
+      var validos = f.opcoes.map(function(o){return o[0];});
+      if(validos.indexOf(c[f.key])>=0) novo[f.key] = c[f.key];
+    });
+    config[d.id] = novo;
+    aplicadas++;
+  });
+  if(!aplicadas){ toast("Nenhuma distribuidora reconhecida nesse texto."); return; }
+  montarConfig();
+  $("cfg-import").value = "";
+  if(jaIdentificou) identificar(false);
+  toast("Configuração aplicada em "+aplicadas+" distribuidora(s) neste aparelho.");
+});
+
+/* ================= autoteste: 12 casos da especificação ================= */
+function casoBase(extra){
+  var s = {
+    operator:"Guilherme", code:"", distributor:"cemig-mg", connection:"bi",
+    consumos:"200, 200, 200, 200, 200, 200", group:"B1",
+    tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
+    icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
+    titularProblema:"nao", debito:"nao", fatura:"sim", documento:"sim", assinatura:"sim"
+  };
+  Object.keys(extra||{}).forEach(function(k){ s[k] = extra[k]; });
+  return s;
+}
+var CASOS_TESTE = [
+  {nome:"1. Exemplo do guia: 1.900/12 bifásica (108,3 líquidos)", esperado:"pass",
+   state:casoBase({consumos:"150, 160, 170, 145, 155, 165, 180, 140, 150, 160, 155, 170", connection:"bi"})},
+  {nome:"2. Trifásica 180 kWh (80 líquidos)", esperado:"fail",
+   state:casoBase({consumos:"180, 180, 180", connection:"tri"})},
+  {nome:"3. Monofásica 110 kWh (80 líquidos)", esperado:"fail",
+   state:casoBase({consumos:"110, 110, 110", connection:"mono"})},
+  {nome:"4. Consumo ok + Tarifa Social", esperado:"fail",
+   state:casoBase({tarifaSocial:"sim"})},
+  {nome:"5. Grupo A", esperado:"fail",
+   state:casoBase({group:"A"})},
+  {nome:"6. ICMS 12%", esperado:"inc",
+   state:casoBase({icms:"12"})},
+  {nome:"7. Rural B2", esperado:"inc",
+   state:casoBase({group:"B2"})},
+  {nome:"8. Débito sem comprovante + documento só frente", esperado:"pend",
+   state:casoBase({debito:"sim-sem", documento:"so-frente"})},
+  {nome:"9. Enel SP com 300 kWh", esperado:"fail",
+   state:casoBase({distributor:"enel-sp", consumos:"300, 300, 300", connection:"bi"})},
+  {nome:"10. Ligação não sei, média 200 (passa nos 3)", esperado:"pass",
+   state:casoBase({connection:"nao-sei", consumos:"200, 200, 200"})},
+  {nome:"11. Ligação não sei, média 160 (depende)", esperado:"inc",
+   state:casoBase({connection:"nao-sei", consumos:"160, 160, 160"})},
+  {nome:"12. CNPJ inapto", esperado:"fail",
+   state:casoBase({titularTipo:"PJ", cnpjSituacao:"inapto"})}
+];
+function rodarAutoteste(){
+  /* autoteste sempre contra a regra geral, sem a configuração da sessão */
+  var backup = config;
+  config = {};
+  DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
+  var resultados = CASOS_TESTE.map(function(caso){
+    var obtido = evaluate(caso.state).verdict;
+    return {nome:caso.nome, esperado:VEREDITO[caso.esperado].nome,
+            obtido:VEREDITO[obtido].nome, ok:obtido===caso.esperado};
+  });
+  config = backup;
+  return resultados;
+}
+$("btn-selftest").addEventListener("click", function(){
+  var res = rodarAutoteste();
+  var acertos = res.filter(function(r){return r.ok;}).length;
+  var box = $("testout");
+  box.classList.add("show");
+  box.innerHTML = "<p style='font-weight:900;margin:0 0 8px'>"+acertos+"/12 casos conferem</p><ul>"+
+    res.map(function(r){
+      return "<li>"+esc(r.nome)+" → esperado "+esc(r.esperado)+", obtido "+esc(r.obtido)+" "+
+        (r.ok ? '<span class="pass-t">✓</span>' : '<span class="fail-t">✗ DIVERGE</span>')+"</li>";
+    }).join("")+"</ul>";
+  toast(acertos+"/12 casos do motor conferem.");
+});
+
+/* exposição para validação externa (auditoria) */
+window.__igreen = {evaluate:evaluate, rodarAutoteste:rodarAutoteste, parseConsumos:parseConsumos};
+
+/* ---------- início ---------- */
+montarDistribuidoras();
+montarBeneficios();
+ligarSegs();
+montarConfig();
+escreverFormulario();
+</script>
+</body>
+</html>
