@@ -6,7 +6,7 @@ Sistema de triagem em equipe para contas da Conexão Green (iGreen Energy): iden
 
 ## Como funciona
 
-1. Selecione o operador e preencha os dados de conferência da conta (distribuidora, tipo de ligação, histórico de consumo em kWh, grupo/classe, benefícios, ICMS, débito e documentos).
+1. Selecione o operador e envie as fotos da conta (câmera, seleção ou arrastar e soltar — JPEG, PNG, WebP, PDF e outros). O sistema lê os documentos no navegador, preenche os campos automaticamente com selo de confiança e pede confirmação de 1 toque só no que ficar duvidoso. O preenchimento manual continua disponível como correção.
 2. O sistema calcula a **média líquida**: média bruta do histórico menos o custo de disponibilidade da ligação (30 kWh monofásica, 50 bifásica, 100 trifásica). Na regra geral, precisa sobrar 100 kWh/mês — média de 130, 150 ou 200 kWh conforme a ligação. O mínimo exato varia por região e é confirmado na análise.
 3. O resultado mostra o veredito (**Passa na pré-validação**, **Não passa**, **Pendência** ou **Incerto**), a conta detalhada, a conferência item a item com os motivos, o próximo passo e textos prontos para copiar (resumo da equipe, mensagem ao cliente e checklist).
 
@@ -14,7 +14,7 @@ Pré-validação não é aprovação final: quem aprova é a análise da iGreen 
 
 ## Privacidade
 
-O formulário não pede nome completo, CPF, endereço, código de instalação nem foto de documento. O registro compartilhado da equipe é o resumo copiado para o WhatsApp.
+Os documentos são lidos só no aparelho e não saem dele. CPF, CNPJ, códigos longos e código de barras são mascarados na tela e ficam fora dos resumos; documento pessoal só marca presença e legibilidade, sem leitura de dados pessoais. O registro compartilhado da equipe é o resumo copiado para o WhatsApp.
 
 ## Publicação no Cloudflare Pages
 
@@ -26,4 +26,4 @@ Site estático, sem build: `index.html` na raiz.
 ## Versões
 
 - **v1** — triagem manual completa, configuração por distribuidora (regra geral, aguardando tabela) e referência rápida 130/150/200.
-- **v2 (em construção)** — leitura de documentos (JPEG, PNG, PDF e outros) com OCR no navegador, extração revisável dos campos da conta e vereditos no formato "Não passa, porque..." com os motivos.
+- **v2** — identificação só pelas fotos: leitura de documentos (JPEG, PNG, PDF e outros) com OCR no navegador, autocomplete pela imagem com selo de confiança, fusão de várias fotos, pedido de refoto do bloco que falta e vereditos no formato "Não passa, porque..." com os motivos. Bibliotecas de OCR/PDF carregam por CDN na primeira abertura (precisa de internet); sem CDN, o sistema avisa e mantém o formulário manual.

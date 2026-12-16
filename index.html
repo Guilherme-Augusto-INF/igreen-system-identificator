@@ -256,6 +256,136 @@
   .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
   @media(prefers-reduced-motion:reduce){.toast{transition:none}html{scroll-behavior:auto}}
   .hidden{display:none!important}
+
+  /* ---------- ler documento ---------- */
+  .verdict .vporque{margin:10px 0 0;font-size:16.5px;font-weight:700;line-height:1.45}
+  .items .iporque{color:var(--ink);font-size:14.5px;margin-top:3px}
+  .items .iporque b{color:var(--orange)}
+  .privacy-local{
+    border:1px solid #1e6b34;background:linear-gradient(180deg,#0d2013,#0a180e);
+    border-radius:var(--radius);padding:14px 16px;color:#cdeed4;font-size:15px;margin-bottom:16px;
+  }
+  .privacy-local b{color:var(--green-ink)}
+  .privacy-local p{margin:0}
+  .privacy-local p+p{margin-top:6px}
+  .dropzone{
+    border:2px dashed #3c5a3c;border-radius:20px;background:var(--bg2);
+    padding:28px 18px;text-align:center;transition:border-color .15s,background .15s;
+  }
+  .dropzone.drag{border-color:var(--green);background:var(--green-d)}
+  .dropzone .dz-title{font-size:19px;font-weight:900;margin:0 0 6px}
+  .dropzone .dz-sub{color:var(--muted);margin:0 auto 16px;max-width:560px;font-size:15px}
+  .dropzone .dz-formats{color:var(--faint);font-size:13.5px;margin:14px 0 0}
+  .dz-btn{
+    min-height:56px;border:0;border-radius:14px;background:var(--green);color:#04150a;
+    font-size:17px;font-weight:900;padding:14px 26px;
+  }
+  .dz-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .dz-btn.camera{flex:1 1 220px;min-height:68px;font-size:20px;background:var(--orange);color:#1c0e00}
+  .dz-btn.secondary{flex:1 1 200px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .confirm-box{
+    border:1.5px solid var(--amber);background:var(--amber-d);color:#ffedc9;
+    border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:15px;
+  }
+  .confirm-box b{color:#ffd27a}
+  .confirm-box ul{margin:8px 0 0;padding-left:20px;display:grid;gap:5px}
+  .confirm-box button{
+    min-height:44px;border-radius:10px;border:1px solid #6b4d08;background:#241a05;
+    color:#ffd27a;font-weight:800;padding:8px 14px;margin:4px 6px 0 0;
+  }
+  .confirm-box.ok{border-color:var(--green);background:var(--green-d);color:#d9ffe0}
+  .confirm-box.ok b{color:var(--green-ink)}
+  .review-field.conf-alto{border-color:#1e6b34}
+  .review-field.conf-medio{border-color:#6b4d08;background:#191307}
+  .review-field.conf-baixo,.review-field.conf-nao-encontrado{border-color:#6b211a;background:#1a0d0b}
+  .review-field .aceito{color:var(--green-ink);font-weight:900;font-size:13px}
+  .review-field .confirm-btn{
+    min-height:44px;border-radius:10px;border:0;background:var(--amber);color:#241a05;
+    font-weight:900;padding:9px 16px;margin-top:10px;
+  }
+  .review-field.confirmado{border-color:#1e6b34;background:var(--bg2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid #3c5a3c;background:var(--panel);
+    border-radius:999px;padding:5px 6px 5px 13px;font-family:"IBM Plex Mono",monospace;font-size:14.5px;
+  }
+  .chip input{
+    width:64px;min-height:36px;border:0;background:transparent;color:var(--ink);
+    font-family:inherit;font-size:14.5px;padding:2px;text-align:center;
+  }
+  .chip button{
+    width:36px;height:36px;border-radius:50%;border:0;background:var(--red-d);
+    color:#ffb3ac;font-weight:900;font-size:16px;line-height:1;
+  }
+  .dist-search{margin-bottom:8px}
+  .doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .doc-actions button{flex:1 1 200px;min-height:56px;border-radius:14px;font-weight:900;font-size:16px;padding:13px 16px}
+  .doc-actions .primary{border:0;background:var(--orange);color:#1c0e00}
+  .doc-actions .primary:disabled{background:#4a3a26;color:#a08b6d;cursor:not-allowed}
+  .doc-actions .ghost{border:1px solid var(--line);background:transparent;color:var(--muted)}
+  .doc-actions .danger{border:1px solid #6b211a;background:transparent;color:#ffb3ac}
+  .doc-status{margin-top:14px;font-size:15px;color:var(--muted);display:none}
+  .doc-status.show{display:block}
+  .doc-status.error{color:#ffb3ac}
+  .doc-status b{color:var(--ink)}
+  .progress-wrap{margin-top:12px;display:none}
+  .progress-wrap.show{display:block}
+  .progress-track{height:12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+  .progress-bar{height:100%;width:0;background:var(--green);border-radius:999px;transition:width .25s ease}
+  .progress-label{color:var(--muted);font-size:14px;margin-top:7px}
+  .file-list{display:grid;gap:10px;margin-top:16px}
+  .file-card{
+    display:flex;gap:14px;align-items:center;border:1px solid var(--line);
+    border-radius:14px;background:var(--bg2);padding:12px 14px;min-width:0;
+  }
+  .file-card img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none;background:#000}
+  .file-card .pdf-thumb{
+    width:56px;height:56px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
+    background:var(--red-d);color:#ffb3ac;font-weight:900;font-size:14px;
+  }
+  .file-card .fmeta{min-width:0;flex:1}
+  .file-card .fname{font-weight:800;overflow-wrap:anywhere}
+  .file-card .fsub{color:var(--muted);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+  .file-card .fprog{height:8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin-top:8px;display:none}
+  .file-card .fprog.show{display:block}
+  .file-card .fprog div{height:100%;width:0;background:var(--orange)}
+  .file-card .fremove{
+    flex:none;min-height:44px;border-radius:10px;border:1px solid var(--line);
+    background:transparent;color:#ffb3ac;font-weight:800;padding:8px 13px;
+  }
+  .review{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .review h3{margin:0 0 4px;font-size:19px;font-weight:900}
+  .quality{
+    border-radius:14px;padding:13px 15px;margin:14px 0;font-size:15px;border:1px solid var(--line);
+    background:var(--bg2);color:var(--muted);
+  }
+  .quality b{color:var(--ink)}
+  .quality.low{border-color:#6b4d08;background:var(--amber-d);color:#ffedc9}
+  .quality.low b{color:#ffd27a}
+  .review-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:860px){.review-grid{grid-template-columns:1fr 1fr}}
+  .review-field{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:14px;min-width:0}
+  .review-field.wide{grid-column:1/-1}
+  .review-field .rhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:9px}
+  .review-field .rlabel{font-weight:900;font-size:15px}
+  .conf{font-size:12px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .conf.alto{background:var(--green-d);color:var(--green-ink)}
+  .conf.medio{background:var(--blue-d);color:#a8d8ff}
+  .conf.baixo{background:var(--amber-d);color:#ffd27a}
+  .conf.nao-encontrado{background:var(--red-d);color:#ffb3ac}
+  .review-field select,.review-field input,.review-field textarea{min-height:50px}
+  .review-field .rsource{color:var(--faint);font-size:13.5px;margin:9px 0 0;overflow-wrap:anywhere}
+  .review-field .rsource b{color:var(--muted)}
+  .doc-text{
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:420px;overflow:auto;
+    border:1px solid var(--line);border-radius:14px;background:#050705;color:#c9d8c6;
+    padding:16px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.55;margin-top:12px;
+  }
+  @media(max-width:560px){
+    .file-card{align-items:flex-start}
+    .file-card img,.file-card .pdf-thumb{width:46px;height:46px}
+    nav.tabs button{font-size:13.5px;padding:10px 3px}
+  }
 </style>
 </head>
 <body>
@@ -264,28 +394,90 @@
   <header class="top">
     <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação</div>
     <h1>Identificador de contas: <span class="hl">passa ou não passa?</span></h1>
-    <p class="sub">Preencha os dados de elegibilidade da conta em menos de 1 minuto e receba o veredito, a conta da média líquida, a conferência item a item e as mensagens prontas para copiar.</p>
+    <p class="sub">Envie a conta de luz em PDF ou foto (JPEG, PNG e outros) para o sistema ler o texto aqui no navegador — ou preencha manualmente. Você recebe o veredito com o motivo (“Não passa, porque…”), a conta da média líquida e as mensagens prontas para copiar.</p>
     <div class="team" aria-label="Equipe">
       <span><b>Guilherme</b></span><span><b>Arthur</b></span><span><b>Luan</b></span><span><b>Luddy</b></span>
     </div>
     <div class="notice" role="note">
       <p><b>Como a equipe compartilha:</b> cada pessoa abre a sua cópia desta página no celular, sem login. Não existe histórico central compartilhado — o registro da equipe é o <b>resumo da triagem copiado para o WhatsApp</b> (botão no resultado).</p>
+      <p><b>Documento do cliente não sai deste aparelho:</b> a leitura (PDF e OCR da foto) acontece 100% no navegador. CPF, CNPJ, código de instalação e outros números longos são mascarados na tela e nunca entram nos textos copiáveis.</p>
       <p>A configuração por distribuidora vale só nesta sessão e neste aparelho; para a equipe usar a mesma, copie o texto de exportação na aba <b>Configuração</b> e cada um importa no seu aparelho.</p>
     </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Seções">
-    <button type="button" role="tab" id="tab-triagem" aria-selected="true" data-view="view-triagem">Triagem</button>
+    <button type="button" role="tab" id="tab-doc" aria-selected="true" data-view="view-doc">Pelas fotos</button>
+    <button type="button" role="tab" id="tab-triagem" aria-selected="false" data-view="view-triagem">Triagem</button>
     <button type="button" role="tab" id="tab-config" aria-selected="false" data-view="view-config">Configuração</button>
-    <button type="button" role="tab" id="tab-ref" aria-selected="false" data-view="view-ref">Referência rápida</button>
+    <button type="button" role="tab" id="tab-ref" aria-selected="false" data-view="view-ref">Referência</button>
   </nav>
 
+  <!-- ================= LER DOCUMENTO ================= -->
+  <section class="view active" id="view-doc" role="tabpanel" aria-labelledby="tab-doc">
+    <div class="card">
+      <h2>Identificar só pelas fotos</h2>
+      <p class="hint">Fotografe a conta (pode ser em várias fotos: frente, histórico de consumo, verso) ou envie PDF/print. Os campos se preenchem sozinhos pela imagem — distribuidora, ligação, histórico em kWh, classe, benefícios, ICMS e débito — e, se os campos críticos estiverem nítidos, o veredito sai direto, com o motivo. O formulário manual vira só correção/fallback.</p>
+
+      <div class="privacy-local" role="note">
+        <p><b>O documento não sai deste aparelho.</b> PDF e foto são lidos só no navegador (nenhum arquivo é enviado para servidor). Só as bibliotecas públicas de leitura são baixadas por CDN, na primeira leitura.</p>
+        <p>CPF, CNPJ, código de instalação/conta, código de barras, e-mail e telefone são <b>mascarados automaticamente</b>. Se enviar RG/CNH, os dados pessoais <b>não são extraídos nem exibidos</b> — o sistema só marca “documento enviado” e estima a legibilidade.</p>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <p class="dz-title">Fotografe a conta de luz</p>
+        <p class="dz-sub">Uma foto da fatura inteira ou várias fotos da mesma conta (frente + histórico + verso), e o documento do titular junto se quiser. Um cliente por triagem. A leitura começa sozinha e os campos se preenchem pela imagem.</p>
+        <div class="dz-btns">
+          <button type="button" class="dz-btn camera" id="btn-doc-camera">Fotografar agora</button>
+          <button type="button" class="dz-btn secondary" id="btn-doc-pick">Escolher fotos / PDF</button>
+        </div>
+        <input type="file" id="doc-camera" accept="image/*" capture="environment" class="hidden" aria-label="Fotografar a conta de luz com a câmera">
+        <input type="file" id="doc-input" accept="image/*,application/pdf" multiple class="hidden" aria-label="Enviar conta de luz ou documento em PDF ou imagem">
+        <p class="dz-formats">Ou arraste e solte aqui · PDF, JPEG, PNG, WebP, BMP e GIF · foto difícil também entra: o sistema amplia, corrige rotação/contraste e tenta mais de uma leitura</p>
+      </div>
+
+      <div class="file-list" id="doc-files" aria-live="polite"></div>
+
+      <div class="doc-actions">
+        <button type="button" class="primary" id="btn-doc-read" disabled>Ler documentos</button>
+        <button type="button" class="ghost hidden" id="btn-doc-cancel">Cancelar leitura</button>
+        <button type="button" class="danger" id="btn-doc-clear">Limpar documentos e texto</button>
+      </div>
+      <div class="progress-wrap" id="doc-progress-wrap">
+        <div class="progress-track"><div class="progress-bar" id="doc-progress-bar"></div></div>
+        <p class="progress-label" id="doc-progress-label"></p>
+      </div>
+      <p class="doc-status" id="doc-status" role="status" aria-live="polite"></p>
+
+      <div class="review hidden" id="doc-review">
+        <h3>Autocomplete pela imagem — o que foi lido</h3>
+        <p class="hint">Campo com <b>confiança alta</b> já está aceito automaticamente. Confiança média é sugestão: confirme com 1 toque. Baixa/não encontrado fica em destaque para você escolher tocando, sem digitar. Cada campo mostra o trecho de origem (mascarado) e de qual foto veio.</p>
+        <div class="quality" id="doc-quality"></div>
+        <div class="confirm-box hidden" id="doc-confirm-box"></div>
+        <div class="btnrow" style="margin-bottom:14px">
+          <button type="button" id="btn-doc-sem-beneficios">Conferi a fatura: nenhum benefício impeditivo (Tarifa Social/Branca, reativa, geração)</button>
+        </div>
+        <div class="review-grid" id="doc-review-fields"></div>
+
+        <div class="doc-actions">
+          <button type="button" class="primary" id="btn-doc-apply">Ver veredito</button>
+          <button type="button" class="ghost" id="btn-doc-apply-only">Só preencher o formulário manual</button>
+        </div>
+
+        <div style="margin-top:20px">
+          <button type="button" class="helperbtn" id="btn-doc-text-toggle" aria-expanded="false" style="margin-bottom:0">Mostrar texto extraído (mascarado — fica neste aparelho)</button>
+          <p class="help" style="color:var(--faint);font-size:13.5px;margin:8px 0 0">Aviso: mesmo mascarado, trate como documento de cliente. Este texto nunca entra no resumo da equipe nem na mensagem ao cliente. Documento pessoal (RG/CNH) não aparece aqui.</p>
+          <pre class="doc-text hidden" id="doc-text"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= TRIAGEM ================= -->
-  <section class="view active" id="view-triagem" role="tabpanel" aria-labelledby="tab-triagem">
+  <section class="view" id="view-triagem" role="tabpanel" aria-labelledby="tab-triagem">
     <div class="grid">
       <div class="card">
         <h2>Dados da conta</h2>
-        <p class="hint">Sem dados sensíveis: não peça nem digite nome completo, CPF, endereço, código de instalação, código de barras ou foto de documento. Só o que decide a elegibilidade.</p>
+        <p class="hint">Preencha manualmente ou use a aba <b>Pelas fotos</b> para o sistema preencher a partir da fatura. Sem dados sensíveis: não digite nome completo, CPF, endereço, código de instalação ou código de barras. Só o que decide a elegibilidade.</p>
 
         <div class="examples">
           <span class="lbl">Exemplos de teste — toque para preencher e ver o veredito</span>
@@ -444,14 +636,14 @@
           <button type="button" class="helperbtn" id="btn-padrao-ok">Já conferi na fatura e está tudo ok nos itens 3 e 4 — marcar padrão</button>
           <button type="submit" class="identify" id="btn-identificar">Identificar conta</button>
           <button type="button" class="clearbtn" id="btn-limpar">Limpar para a próxima triagem</button>
-          <p class="privacy">Nada do que você digita aqui sai do aparelho ou fica salvo. O registro da equipe é o resumo copiado.</p>
+          <p class="privacy">Nada do que você digita ou envia aqui sai do aparelho ou fica salvo. O registro da equipe é o resumo copiado (sem dados do documento).</p>
         </form>
       </div>
 
       <div class="card result" id="result-card" aria-live="polite">
         <div class="placeholder" id="result-placeholder">
           <p class="big">O veredito aparece aqui</p>
-          <p>Preencha os dados e toque em <b>Identificar conta</b> — ou teste um dos exemplos acima. Você recebe:</p>
+          <p>Fotografe a conta na aba <b>Pelas fotos</b>, revise os campos e toque em <b>Usar na triagem</b> — ou preencha manualmente e toque em <b>Identificar conta</b>. Você recebe:</p>
           <ul class="reflist">
             <li><b>PASSA</b>, <b>NÃO PASSA</b>, <b>PENDÊNCIA</b> ou <b>INCERTO</b>, com a conta da média líquida;</li>
             <li>a conferência item a item, mesmo quando um item já decide;</li>
@@ -566,6 +758,26 @@
           <li>Peça a conta completa em PDF antes de pedir documento: primeiro confira se a conta entra.</li>
           <li>Se não passar no consumo, explique a conta (média − mínimo da ligação) e deixe a porta aberta se o consumo subir.</li>
         </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3>Pelas fotos: foto difícil e PDF</h3>
+        <ul class="reflist">
+          <li><b>Melhor entrada:</b> o PDF da fatura baixado do app/site da distribuidora — o texto já vem embutido e a leitura é exata.</li>
+          <li>PDF escaneado e foto passam por OCR em português aqui no aparelho, com ampliação, contraste e mais de uma tentativa quando a confiança fica baixa.</li>
+          <li>Foto tremida, escura ou cortada: aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
+          <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
+          <li>RG/CNH enviado junto só marca “documento enviado” — nome e número não são lidos, exibidos nem copiados.</li>
+        </ul>
+      </div>
+
+      <div class="card refcard">
+        <h3>Testar o extrator de texto (conta sintética)</h3>
+        <p class="hint">Roda o identificador de campos sobre um texto de conta fictícia (trifásica com média de 180 kWh e um CPF de teste) e confere extração, mascaramento e a frase do motivo — sem nenhum dado real.</p>
+        <div class="btnrow">
+          <button type="button" class="primary" id="btn-parsertest">Rodar teste do extrator</button>
+        </div>
+        <div class="testout" id="parsertestout" aria-live="polite"></div>
       </div>
 
       <div class="card refcard">
@@ -935,7 +1147,7 @@ function evaluate(s){
   }
 
   return {verdict:verdict, items:items, calc:calc, nextStep:nextStep,
-          dist:dist, cfg:cfg, minimo:minimo};
+          dist:dist, cfg:cfg, minimo:minimo, connection:s.connection, group:s.group};
 }
 
 var VEREDITO = {
@@ -1137,8 +1349,9 @@ function textoResumoInterno(r){
     "Ligação: "+(LIGACAO_NOME[state.connection]||"não informada"),
     "Conta: "+linhaConta(r),
     "Grupo/classe: "+(state.group||"não informado"),
+    "Motivo: "+fraseVeredito(r),
     "Itens travados: "+(travados.length
-      ? travados.map(function(i){return i.nome+" ("+STATUS_TAG[i.status]+")";}).join("; ")
+      ? travados.map(function(i){return i.nome+" ("+STATUS_TAG[i.status]+") — porque "+porqueDoItem(i,r);}).join("; ")
       : "nenhum — todos os itens ok"),
     "Próximo passo: "+r.nextStep,
     "Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora."
@@ -1149,23 +1362,24 @@ function textoMensagemCliente(r){
   var travados = r.items.filter(function(i){return i.status!=="ok";});
   var frases = travados.filter(function(i){return i.cliente;}).map(function(i){return i.cliente;});
   if(r.verdict==="pass"){
-    return "Conferi sua conta e ela passou na pré-análise: distribuidora atendida, média de consumo dentro do mínimo da sua região e documentos completos. "+
+    return "Conferi sua conta e ela passa na pré-validação, porque a distribuidora é atendida, a média de consumo está dentro do mínimo da sua região e os documentos estão completos. "+
       "Vou seguir com o cadastro. Só reforçando: a aprovação final quem confirma é a análise da iGreen com a distribuidora — assim que sair o retorno, te aviso por aqui.";
   }
   if(r.verdict==="fail"){
-    var motivos = travados.filter(function(i){return i.status==="fail" && i.cliente;})
-      .map(function(i){return i.cliente;});
-    return "Conferi sua conta com calma: "+(motivos.length?motivos.join("; e "):"ela não atende aos critérios no momento")+
+    var motivos = travados.filter(function(i){return i.status==="fail";})
+      .map(function(i){return porqueDoItem(i,r);});
+    return "Conferi sua conta com calma. Não passa, porque "+(motivos.length?motivos.join("; e "):"ela não atende aos critérios no momento")+
       ". Por isso, no momento, sua conta não entra no desconto. Se alguma dessas condições mudar (por exemplo, seu consumo médio subir), me chama que a gente reavalia.";
   }
   if(r.verdict==="pend"){
     var faltas = travados.filter(function(i){return i.status==="pend" && i.cliente;})
       .map(function(i){return i.cliente;});
-    return "Sua conta passou na conferência inicial. Pra concluir, falta: "+faltas.join("; ")+
+    return "Sua conta passou na conferência inicial, mas ficou uma pendência, porque falta: "+faltas.join("; ")+
       ". Assim que você enviar, eu concluo o cadastro. A aprovação final quem confirma é a análise da iGreen com a distribuidora.";
   }
   /* incerto */
-  return "Já comecei a conferência da sua conta. Antes de fechar, "+(frases.length?frases.join("; e "):"preciso confirmar uma regra da sua região")+
+  return "Já comecei a conferência da sua conta. Por enquanto está incerto, porque "+
+    (frases.length?frases.join("; e "):"é preciso confirmar uma regra da sua região")+
     ". Estou confirmando e já te retorno com o resultado — não precisa enviar documento por enquanto.";
 }
 function textoChecklist(r){
@@ -1175,8 +1389,8 @@ function textoChecklist(r){
     return cab+"\n☐ Nada faltando: cobertura, consumo, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura conferidos.\n"+
       "☐ Seguir para o cadastro dizendo “passou na pré-análise” (nunca “aprovado”).";
   }
-  return cab+"\n"+travados.map(function(i){
-    return "☐ ["+STATUS_TAG[i.status]+"] "+i.nome+": "+i.motivo;
+  return cab+"\nMotivo: "+fraseVeredito(r)+"\n"+travados.map(function(i){
+    return "☐ ["+STATUS_TAG[i.status]+"] "+i.nome+" — porque "+porqueDoItem(i,r)+". "+i.motivo;
   }).join("\n")+"\nPróximo passo: "+r.nextStep;
 }
 
@@ -1195,6 +1409,102 @@ var ICONE_ITEM = {
 };
 var ICONE_COPIAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
+/* ---------- veredito com motivo: "Não passa, porque..." ---------- */
+function minusculaInicial(t){
+  t = String(t||"").trim();
+  return t ? t.charAt(0).toLowerCase()+t.slice(1) : t;
+}
+function porqueDoItem(i, r){
+  var c = r.calc;
+  if(i.nome==="Consumo (média líquida)"){
+    if(i.status==="fail" && c.cenarios){
+      return "a média bruta é "+fmt1(c.mediaBruta)+" kWh/mês e, mesmo na ligação de menor desconto, a média líquida fica abaixo dos "+
+        fmtInt(r.minimo)+" kWh exigidos ("+c.cenarios.map(function(x){
+          return LIGACAO_NOME[x.ligacao].toLowerCase()+" "+fmt1(x.liquida); }).join(" · ")+")";
+    }
+    if(i.status==="fail"){
+      return "a média líquida é "+fmt1(c.mediaLiquida)+" kWh ("+fmt1(c.mediaBruta)+" − "+c.desconto+
+        " da "+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+"), abaixo dos "+fmtInt(r.minimo)+
+        " kWh exigidos — o bruto mínimo é "+fmtInt(c.brutoMinimo)+" kWh/mês";
+    }
+    if(i.status==="inc" && c.cenarios){
+      return "o resultado depende do tipo de ligação ("+c.cenarios.map(function(x){
+        return LIGACAO_NOME[x.ligacao].toLowerCase()+" "+fmt1(x.liquida)+" líquidos ("+(x.passa?"passa":"não passa")+")";
+      }).join(" · ")+") e a ligação ainda não foi identificada na fatura";
+    }
+    if(i.status==="inc") return "ainda não há histórico de consumo em kWh para calcular a média líquida";
+    if(c.cenarios) return "a média bruta de "+fmt1(c.mediaBruta)+" kWh passa nos 3 cenários de ligação (mínimo de "+fmtInt(r.minimo)+" líquidos)";
+    return "a média líquida é "+fmt1(c.mediaLiquida)+" kWh ("+fmt1(c.mediaBruta)+" − "+c.desconto+
+      " da "+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+"), acima dos "+fmtInt(r.minimo)+" kWh exigidos";
+  }
+  if(i.nome==="Cobertura"){
+    if(i.status==="fail" && r.dist) return "a distribuidora "+distLabel(r.dist)+" não está atendendo/cota fechada no momento (regra de cobertura vigente)";
+    if(i.status==="inc") return "a cobertura/cota desta distribuidora ainda precisa ser confirmada";
+    return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.nome==="Grupo / classe"){
+    if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar\.?$/,"").replace(/\.$/,""));
+    if(i.status==="inc") return "o grupo/classe da conta ainda precisa ser confirmado na fatura";
+    return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.nome==="ICMS"){
+    if(i.status==="fail") return "o ICMS da fatura está abaixo de 17% e não há exceção registrada para esta distribuidora";
+    if(i.status==="inc") return "o ICMS da fatura e a regra local ainda precisam ser confirmados (abaixo de 17% reprova em geral, com exceções por usina/distribuidora)";
+    return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.nome==="Titular / CNPJ"){
+    if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar.*$/,"").replace(/\.$/,""));
+    if(i.status==="inc") return "o titular (e a situação do CNPJ, se empresa) ainda precisa ser confirmado";
+    return minusculaInicial(i.motivo.replace(/\.$/,""));
+  }
+  if(i.status==="pend"){
+    var falta = {
+      "Fatura":"falta a fatura completa, legível e recente (prefira o PDF do app/site da distribuidora)",
+      "Documento":"falta o documento frente e verso (e complementares, se PJ/procuração)",
+      "Assinatura / token":"falta o cliente concluir a assinatura/token",
+      "Débito aberto":"falta o comprovante de pagamento do débito em aberto",
+      "Histórico exigido":"faltam meses de histórico de consumo exigidos nesta distribuidora"
+    }[i.nome];
+    if(falta) return falta;
+  }
+  if(i.status==="inc") return "é preciso confirmar: "+minusculaInicial(i.motivo.replace(/\.$/,""));
+  if(i.status==="fail"){
+    /* benefícios impeditivos e demais reprovações */
+    if(i.cliente) return i.cliente.replace(/^sua conta /,"a conta ").replace(/^o CNPJ/,"o CNPJ");
+    return minusculaInicial(i.motivo.replace(/ — não cadastrar\.?$/,"").replace(/\.$/,""));
+  }
+  return minusculaInicial(i.motivo.replace(/\.$/,""));
+}
+function fraseVeredito(r){
+  var travados = r.items.filter(function(i){return i.status!=="ok";});
+  function lista(status){
+    return travados.filter(function(i){return i.status===status;})
+      .map(function(i){ return porqueDoItem(i,r); });
+  }
+  if(r.verdict==="pass"){
+    return "Passa na pré-validação, porque todos os itens conferidos atendem às regras (cobertura, média líquida, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura). "+
+      "Quem aprova é a análise da iGreen com a distribuidora — diga “passou na pré-análise”, nunca “aprovado”.";
+  }
+  if(r.verdict==="fail"){
+    var frase = "Não passa, porque "+lista("fail").join("; e ")+".";
+    var inc = lista("inc").map(function(t){
+      return t.replace(/^é preciso confirmar:\s*/,"");
+    }), pend = lista("pend");
+    if(inc.length) frase += " Além disso, é preciso confirmar: "+inc.join("; ")+".";
+    if(pend.length) frase += " Também está pendente: "+pend.join("; ")+".";
+    return frase;
+  }
+  if(r.verdict==="pend"){
+    return "Pendência, porque "+lista("pend").join("; e ")+
+      ". Corrija tudo de uma vez antes de enviar — cada devolutiva pode reiniciar o prazo.";
+  }
+  var fraseInc = "Incerto, porque "+lista("inc").join("; e ")+".";
+  var pendInc = lista("pend");
+  if(pendInc.length) fraseInc += " Também está pendente: "+pendInc.join("; ")+".";
+  fraseInc += " Pause e confirme antes de enviar — não chute no cadastro.";
+  return fraseInc;
+}
+
 function renderResultado(r){
   var v = VEREDITO[r.verdict];
   var c = r.calc;
@@ -1202,6 +1512,7 @@ function renderResultado(r){
   html += '<div class="verdict '+r.verdict+'">'+
     '<div class="vlabel">Veredito da pré-validação</div>'+
     '<div class="vname">'+ICONES[r.verdict]+esc(v.nome)+'</div>'+
+    '<p class="vporque">'+esc(fraseVeredito(r))+'</p>'+
     '<p class="vsub">'+esc(v.sub)+'</p></div>';
 
   /* conta */
@@ -1218,7 +1529,7 @@ function renderResultado(r){
       }).join("")+"</div>";
       html += '<div class="line" style="margin-top:8px"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
     } else {
-      html += '<div class="line"><span>Desconto do padrão ('+LIGACAO_NOME[state.connection].toLowerCase()+')</span><b>− '+c.desconto+' kWh</b></div>';
+      html += '<div class="line"><span>Desconto do padrão ('+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+')</span><b>− '+c.desconto+' kWh</b></div>';
       html += '<div class="line total"><span>Média líquida</span><b style="color:'+(c.mediaLiquida>=r.minimo?"var(--green-ink)":"#ffb3ac")+'">'+fmt1(c.mediaLiquida)+' kWh/mês</b></div>';
       html += '<div class="line"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
       html += '<div class="line"><span>Bruto mínimo necessário</span><b>'+fmtInt(c.brutoMinimo)+' kWh/mês</b></div>';
@@ -1230,6 +1541,7 @@ function renderResultado(r){
   html += '<ul class="items">'+r.items.map(function(i){
     return '<li><span class="ic '+i.status+'">'+ICONE_ITEM[i.status]+'</span>'+
       '<div><div class="iname">'+esc(i.nome)+' <span class="tag '+i.status+'">'+STATUS_TAG[i.status]+'</span></div>'+
+      '<div class="iporque"><b>Porque:</b> '+esc(porqueDoItem(i,r))+'.</div>'+
       '<div class="imotivo">'+esc(i.motivo)+'</div></div></li>';
   }).join("")+"</ul>";
 
@@ -1353,8 +1665,9 @@ $("btn-limpar").addEventListener("click", function(){
   $("result-body").classList.add("hidden");
   $("result-body").innerHTML = "";
   $("result-placeholder").classList.remove("hidden");
+  if(typeof limparDocumentos==="function") limparDocumentos(true);
   window.scrollTo({top:0, behavior:"smooth"});
-  toast("Pronto para a próxima triagem.");
+  toast("Pronto para a próxima triagem — documentos e texto apagados.");
 });
 </script>
 <script>
@@ -1558,6 +1871,2057 @@ montarBeneficios();
 ligarSegs();
 montarConfig();
 escreverFormulario();
+</script>
+<script>
+"use strict";
+/* ============================================================
+   Leitura de documentos — extrator de campos (100% local)
+   Parser tolerante a erro de OCR sobre o texto extraído da
+   fatura. Não extrai nem devolve dado pessoal: CPF/CNPJ/códigos
+   são mascarados e documento pessoal só marca presença.
+   ============================================================ */
+function normalizarTexto(t){
+  return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[‐-―]/g,"-");
+}
+function mascararTexto(t){
+  var s = String(t||"");
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail mascarado]");
+  s = s.replace(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, "[CNPJ mascarado]");
+  s = s.replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, "[CPF mascarado]");
+  s = s.replace(/\(\d{2}\)\s?9?\d{4}[-\s]\d{4}\b/g, "[telefone mascarado]");
+  s = s.replace(/\b\d{5}-\d{3}\b/g, "[CEP mascarado]");
+  /* código de barras / linha digitável em grupos */
+  s = s.replace(/(?:\b\d{4,}[ .-]){3,}\d{2,}\b/g, "[código mascarado]");
+  /* campos rotulados: instalação, unidade consumidora, medidor, RG... */
+  s = s.replace(/\b(cpf|cnpj|rg|instala[cç][aã]o|unidade consumidora|conta contrato|c[oó]digo do cliente|c[oó]digo de instala[cç][aã]o|medidor|n[uú]mero do cliente|cliente n[uú]mero)\b(\s*[:nºo.]*\s*)[0-9][0-9.\-/ ]{2,}[0-9]/gi,
+    "$1$2[mascarado]");
+  /* sequências longas de dígitos (instalação/conta/código) */
+  s = s.replace(/\b\d{7,}\b/g, "[número mascarado]");
+  return s;
+}
+function parseNumeroBR(token){
+  if(token===null||token===undefined) return NaN;
+  var s = String(token).trim().replace(/\s/g,"");
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g,"").replace(",",".");
+  else s = s.replace(",",".");
+  return parseFloat(s);
+}
+function campoDoc(valor, confianca, fonte, nota){
+  return {valor:valor, confianca:confianca||"nao-encontrado",
+          fonte:fonte?mascararTexto(fonte).slice(0,180):"", nota:nota||""};
+}
+var CONFIANCA_PESO = {"alto":3,"medio":2,"baixo":1,"nao-encontrado":0};
+
+function distanciaEdicao(a, b){
+  var m = a.length, n = b.length, i, j;
+  var d = [];
+  for(i=0;i<=m;i++){ d.push([i]); }
+  for(j=1;j<=n;j++) d[0][j] = j;
+  for(i=1;i<=m;i++){
+    for(j=1;j<=n;j++){
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1,
+        d[i-1][j-1] + (a[i-1]===b[j-1] ? 0 : 1));
+    }
+  }
+  return d[m][n];
+}
+function parseDocumento(textoBruto, opcoes){
+  opcoes = opcoes || {};
+  var texto = String(textoBruto||"");
+  var norm = normalizarTexto(texto);
+  var linhas = texto.split(/\r?\n/);
+  var linhasNorm = linhas.map(normalizarTexto);
+  var palavras = (norm.match(/[a-z]{2,}/g)||[]).length;
+
+  function linhaCom(regex){
+    for(var i=0;i<linhasNorm.length;i++){
+      if(regex.test(linhasNorm[i])) return {indice:i, original:linhas[i].trim(), norm:linhasNorm[i]};
+    }
+    return null;
+  }
+  function trecho(regex){
+    var l = linhaCom(regex);
+    return l ? l.original : "";
+  }
+
+  /* ----- classificação: conta de luz x documento pessoal ----- */
+  var contaScore = 0, pessoalScore = 0;
+  if(/kwh/.test(norm)) contaScore += 3;
+  if(/historico de consumo/.test(norm)) contaScore += 3;
+  if(/distribuidora|concessionaria/.test(norm)) contaScore += 2;
+  if(/vencimento/.test(norm)) contaScore += 2;
+  if(/energia eletrica|conta de luz|fatura/.test(norm)) contaScore += 2;
+  if(/icms/.test(norm)) contaScore += 1;
+  if(/leitura (anterior|atual)|bandeira tarifaria|iluminacao publica/.test(norm)) contaScore += 1;
+  if(/carteira nacional de habilitacao|permissao para dirigir/.test(norm)) pessoalScore += 4;
+  if(/registro geral|carteira de identidade|documento de identidade/.test(norm)) pessoalScore += 4;
+  if(/filiacao/.test(norm)) pessoalScore += 2;
+  if(/data de nascimento/.test(norm)) pessoalScore += 2;
+  if(/orgao (emissor|expedidor)/.test(norm)) pessoalScore += 2;
+  if(/republica federativa/.test(norm)) pessoalScore += 1;
+  var tipo = "incerto";
+  if(pessoalScore>=4 && contaScore<4) tipo = "documento-pessoal";
+  else if(contaScore>=3) tipo = "conta";
+
+  var campos = {};
+  var legibilidade = {caracteres:texto.trim().length, palavras:palavras,
+                      confiancaOCR:(opcoes.confiancaOCR===undefined?null:opcoes.confiancaOCR)};
+
+  if(tipo==="documento-pessoal"){
+    /* Gate de privacidade: nada de nome/CPF/número — só presença. */
+    ["distribuidora","ligacao","grupo","tarifaSocial","tarifaBranca","energiaReativa",
+     "geracaoPropria","debito","titularTipo","fatura","vencimento","emissao"].forEach(function(k){
+      campos[k] = campoDoc(k==="ligacao"||k==="grupo"?"nao-sei":"", "nao-encontrado", "",
+        "Documento pessoal: dados não extraídos.");
+    });
+    campos.consumos = campoDoc([], "nao-encontrado", "", "Documento pessoal: dados não extraídos.");
+    campos.icms = campoDoc(null, "nao-encontrado", "", "Documento pessoal: dados não extraídos.");
+    campos.documento = campoDoc("sim", "alto", "",
+      "Documento pessoal detectado ("+palavras+" palavras legíveis). Nome e número não foram lidos nem guardados.");
+    return {tipo:tipo, classificacao:"documento-pessoal", campos:campos, textoMascarado:"",
+            legibilidade:legibilidade, score:1};
+  }
+
+  /* ----- distribuidora ----- */
+  var ESTADOS = {pa:"para",to:"tocantins",ma:"maranhao",pi:"piaui",ce:"ceara",rn:"rio grande do norte",
+    pb:"paraiba",pe:"pernambuco",al:"alagoas",se:"sergipe",ba:"bahia",mt:"mato grosso",
+    ms:"mato grosso do sul",go:"goias",mg:"minas gerais",es:"espirito santo",rj:"rio de janeiro",
+    sp:"sao paulo",pr:"parana",sc:"santa catarina",rs:"rio grande do sul",df:"distrito federal",
+    ap:"amapa",am:"amazonas"};
+  function ufsPresentes(){
+    var achadas = {};
+    Object.keys(ESTADOS).forEach(function(uf){
+      var reUF = new RegExp("[-/ ]"+uf+"\\b");
+      if(reUF.test(norm) || norm.indexOf(ESTADOS[uf])>=0) achadas[uf] = true;
+    });
+    return achadas;
+  }
+  var ufs = ufsPresentes();
+  function distCampo(id, confianca, regexFonte, nota){
+    return campoDoc(id, confianca, trecho(regexFonte), nota);
+  }
+  var dist = null;
+  var especificas = [
+    [/cpfl\s+piratininga/, "cpfl-piratininga-sp", "CPFL Piratininga (não atendida no APN dez/2026)."],
+    [/cpfl\s+paulista/, "cpfl-paulista-sp", ""],
+    [/cpfl\s+santa\s+cruz/, "cpfl-santa-cruz-sp", ""],
+    [/energisa\s+minas[-\s]rio/, "energisa-minas-rio-rj", ""],
+    [/neoenergia\s+elektro|\belektro\b/, "elektro-sp", "Elektro (Neoenergia) — confira a UF na fatura."],
+    [/\bcemig\b/, "cemig-mg", ""],
+    [/\bcopel\b/, "copel-pr", ""],
+    [/\bcelesc\b/, "celesc-sc", ""],
+    [/\bcoelba\b/, "coelba-ba", ""],
+    [/\bcosern\b/, "cosern-rn", ""],
+    [/neoenergia\s+pernambuco/, "neoenergia-pe", ""],
+    [/rio grande energia|\brge\b/, "rge-rs", ""],
+    [/\bceee\b/, "ceee-rs", "CEEE (Equatorial CEEE)."]
+  ];
+  for(var ei=0; ei<especificas.length && !dist; ei++){
+    if(especificas[ei][0].test(norm)){
+      dist = distCampo(especificas[ei][1], "alto", especificas[ei][0], especificas[ei][2]);
+    }
+  }
+  function resolverMarca(marcaRegex, mapaUF, ambiguoId, nomeMarca){
+    if(!marcaRegex.test(norm)) return null;
+    /* UF perto do nome da marca (janela de 90 caracteres) */
+    var idx = norm.search(marcaRegex);
+    var janela = norm.slice(Math.max(0,idx-40), idx+110);
+    var candidatas = Object.keys(mapaUF);
+    for(var i=0;i<candidatas.length;i++){
+      var uf = candidatas[i];
+      if(new RegExp("\\b"+uf+"\\b").test(janela) || janela.indexOf(ESTADOS[uf])>=0){
+        return distCampo(mapaUF[uf], "alto", marcaRegex, nomeMarca+" "+uf.toUpperCase()+" identificado junto ao nome.");
+      }
+    }
+    var presentes = candidatas.filter(function(uf){ return ufs[uf]; });
+    if(presentes.length===1){
+      return distCampo(mapaUF[presentes[0]], "medio", marcaRegex,
+        nomeMarca+" com UF "+presentes[0].toUpperCase()+" no documento — confirme na revisão.");
+    }
+    return distCampo(ambiguoId, "baixo", marcaRegex,
+      nomeMarca+" sem UF identificada — confirme a UF: a cobertura muda por estado.");
+  }
+  if(!dist) dist = resolverMarca(/\benel\b/, {sp:"enel-sp",ce:"enel-ce",rj:"enel-rj"}, "enel-sem-uf", "Enel");
+  if(!dist) dist = resolverMarca(/\bedp\b/, {sp:"edp-sp",es:"edp-es"}, "edp-sem-uf", "EDP");
+  if(!dist && /\bcpfl\b/.test(norm)){
+    dist = distCampo("cpfl-sem-uf", "baixo", /\bcpfl\b/,
+      "CPFL sem identificar qual (Paulista, Santa Cruz ou Piratininga) — confirme: Piratininga SP está fora da cobertura.");
+  }
+  if(!dist) dist = resolverMarca(/\benergisa\b/,
+    {to:"energisa-to",pb:"energisa-pb",se:"energisa-se",mt:"energisa-mt",ms:"energisa-ms",mg:"energisa-mg",rj:"energisa-minas-rio-rj"},
+    "energisa-sem-uf", "Energisa");
+  if(!dist){
+    if(/\bequatorial\b/.test(norm) && (ufs.ap || /amapa/.test(norm))){
+      dist = distCampo("outra", "medio", /\bequatorial\b/, "Equatorial AP não consta na lista de cobertura — confirmar.");
+    } else {
+      dist = resolverMarca(/\bequatorial\b/,
+        {pa:"equatorial-pa",ma:"equatorial-ma",pi:"equatorial-pi",al:"equatorial-al",go:"equatorial-go"},
+        "equatorial-sem-uf", "Equatorial");
+    }
+  }
+  if(!dist && /neoenergia\s+brasilia|distrito federal/.test(norm)){
+    dist = distCampo("df", "medio", /neoenergia\s+brasilia|distrito federal/,
+      "Distrito Federal consta como não atendido no APN dez/2026.");
+  }
+  if(!dist && /\bneoenergia\b/.test(norm)){
+    dist = distCampo("outra", "baixo", /\bneoenergia\b/,
+      "Neoenergia sem identificar a distribuidora/UF — confirme na revisão.");
+  }
+  if(!dist && /\blight\b|amazonas energia|boa vista energia/.test(norm)){
+    dist = distCampo("outra", "medio", /\blight\b|amazonas energia|boa vista energia/,
+      "Distribuidora fora da lista conhecida — confirmar cobertura.");
+  }
+  if(!dist){
+    /* autocomplete por semelhança: nome lido com ruído de OCR
+       (ex.: "ENFL" -> Enel, "COPFL" -> CPFL) vira sugestão */
+    var marcasFuzzy = [
+      ["enel", function(re){ return resolverMarca(re, {sp:"enel-sp",ce:"enel-ce",rj:"enel-rj"}, "enel-sem-uf", "Enel"); }],
+      ["cpfl", function(re){ return distCampo("cpfl-sem-uf", "baixo", re,
+        "CPFL sem identificar qual (Paulista, Santa Cruz ou Piratininga) — confirme."); }],
+      ["cemig", function(re){ return distCampo("cemig-mg", "baixo", re, ""); }],
+      ["copel", function(re){ return distCampo("copel-pr", "baixo", re, ""); }],
+      ["celesc", function(re){ return distCampo("celesc-sc", "baixo", re, ""); }],
+      ["coelba", function(re){ return distCampo("coelba-ba", "baixo", re, ""); }],
+      ["cosern", function(re){ return distCampo("cosern-rn", "baixo", re, ""); }],
+      ["elektro", function(re){ return distCampo("elektro-sp", "baixo", re, ""); }],
+      ["energisa", function(re){ return resolverMarca(re,
+        {to:"energisa-to",pb:"energisa-pb",se:"energisa-se",mt:"energisa-mt",ms:"energisa-ms",mg:"energisa-mg",rj:"energisa-minas-rio-rj"},
+        "energisa-sem-uf", "Energisa"); }],
+      ["equatorial", function(re){ return resolverMarca(re,
+        {pa:"equatorial-pa",ma:"equatorial-ma",pi:"equatorial-pi",al:"equatorial-al",go:"equatorial-go"},
+        "equatorial-sem-uf", "Equatorial"); }],
+      ["neoenergia", function(re){ return distCampo("outra", "baixo", re,
+        "Neoenergia sem identificar a distribuidora/UF — confirme."); }]
+    ];
+    var palavrasDoc = {};
+    (norm.match(/[a-z]{4,12}/g)||[]).forEach(function(p){ palavrasDoc[p] = true; });
+    var melhorFuzzy = null;
+    Object.keys(palavrasDoc).forEach(function(palavra){
+      marcasFuzzy.forEach(function(marca){
+        if(Math.abs(palavra.length-marca[0].length)>1) return;
+        var distEd = distanciaEdicao(palavra, marca[0]);
+        var limite = marca[0].length>=7 ? 2 : 1;
+        if(distEd>0 && distEd<=limite && (!melhorFuzzy || distEd<melhorFuzzy.distEd)){
+          melhorFuzzy = {palavra:palavra, marca:marca, distEd:distEd};
+        }
+      });
+    });
+    if(melhorFuzzy){
+      var reFuzzy = new RegExp("\\b"+melhorFuzzy.palavra+"\\b");
+      dist = melhorFuzzy.marca[1](reFuzzy);
+      if(dist){
+        dist.confianca = "baixo";
+        dist.nota = "Lido “"+melhorFuzzy.palavra.toUpperCase()+"” na foto — sugestão de autocomplete: "+
+          melhorFuzzy.marca[0].charAt(0).toUpperCase()+melhorFuzzy.marca[0].slice(1)+
+          ". Confirme com 1 toque se bate com a fatura. "+(dist.nota||"");
+      }
+    }
+  }
+  campos.distribuidora = dist || campoDoc("", "nao-encontrado", "", "Distribuidora não identificada no texto.");
+
+  /* ----- tipo de ligação ----- */
+  var ligPadroes = [
+    ["tri", /tr[il1]fasic[oa]|tri[-\s]fasic[oa]|tres fases|3\s*fases/],
+    ["bi", /b[il1]fasic[oa]|bi[-\s]fasic[oa]|duas fases|2\s*fases/],
+    ["mono", /mon[oa0]fasic[oa]|mono[-\s]fasic[oa]|uma fase|1\s*fase\b/]
+  ];
+  var lig = null;
+  /* prioridade: linha de contexto (ligação/padrão/fases/tipo) */
+  for(var li=0; li<linhasNorm.length && !lig; li++){
+    if(/ligacao|padrao|fases|tipo de fornecimento/.test(linhasNorm[li])){
+      for(var lj=0; lj<ligPadroes.length; lj++){
+        if(ligPadroes[lj][1].test(linhasNorm[li])){
+          lig = campoDoc(ligPadroes[lj][0], "alto", linhas[li].trim(), "");
+          break;
+        }
+      }
+      var mFases = linhasNorm[li].match(/(?:numero de fases|fases)\s*[:=]?\s*([123])\b/);
+      if(!lig && mFases){
+        lig = campoDoc({1:"mono",2:"bi",3:"tri"}[mFases[1]], "alto", linhas[li].trim(), "");
+      }
+    }
+  }
+  if(!lig){
+    var achadas = ligPadroes.filter(function(p){ return p[1].test(norm); });
+    if(achadas.length===1){
+      lig = campoDoc(achadas[0][0], "medio", trecho(achadas[0][1]), "");
+    } else if(achadas.length>1){
+      lig = campoDoc("nao-sei", "baixo", "",
+        "O texto menciona mais de um tipo de ligação (pode ser tabela genérica) — confirme na fatura.");
+    }
+  }
+  campos.ligacao = lig || campoDoc("nao-sei", "nao-encontrado", "", "Tipo de ligação não encontrado.");
+
+  /* ----- histórico de consumo ----- */
+  campos.consumos = extrairConsumos(linhas, linhasNorm, norm);
+
+  /* ----- grupo / classe / tensão ----- */
+  campos.grupo = extrairGrupo(linhas, linhasNorm, norm);
+  var tensao = extrairTensao(norm);
+  campos.tensao = campoDoc(tensao ? tensao.valor : "",
+    tensao ? "medio" : "nao-encontrado", tensao ? trecho(/tensao/) : "",
+    tensao && tensao.volts>2300 ? "Tensão acima de 2.300 V: sinal de Grupo A (alta tensão)." : "");
+
+  /* ----- benefícios impeditivos ----- */
+  campos.tarifaSocial = detectarBeneficio(linhas, linhasNorm,
+    /tarifa social|baixa renda|desconto social|beneficio social|\btsee\b/, "Tarifa Social/desconto social");
+  campos.tarifaBranca = detectarBeneficio(linhas, linhasNorm,
+    /tarifa branca|modalidade tarifaria branca/, "Tarifa Branca");
+  campos.energiaReativa = detectarBeneficio(linhas, linhasNorm,
+    /energia reativa|reativo excedente|demanda reativa|\bufer\b/, "Energia reativa");
+  campos.geracaoPropria = detectarBeneficio(linhas, linhasNorm,
+    /geracao distribuida|microgeracao|minigeracao|\bscee\b|energia injetada|injecao de energia|energia compensada|compensacao de energia|saldo de creditos/,
+    "Geração própria/compensação");
+
+  /* ----- ICMS ----- */
+  campos.icms = extrairIcms(linhas, linhasNorm);
+
+  /* ----- débito ----- */
+  campos.debito = extrairDebito(linhas, linhasNorm, norm);
+
+  /* ----- titular (só o tipo — número nunca sai daqui) ----- */
+  if(/\bcnpj\b/.test(norm)){
+    campos.titularTipo = campoDoc("PJ", "medio", "CNPJ: [mascarado]",
+      "CNPJ presente na fatura (número mascarado). Confira a situação do CNPJ na revisão.");
+  } else if(/\bcpf\b/.test(norm)){
+    campos.titularTipo = campoDoc("PF", "medio", "CPF: [mascarado]",
+      "CPF presente na fatura (número mascarado).");
+  } else {
+    campos.titularTipo = campoDoc("", "nao-encontrado", "", "Tipo de titular não identificado.");
+  }
+
+  /* ----- vencimento / emissão ----- */
+  campos.vencimento = extrairData(linhas, linhasNorm, /vencimento/);
+  campos.emissao = extrairData(linhas, linhasNorm, /emissao|data de leitura/);
+
+  /* ----- fatura em mãos / qualidade ----- */
+  var conf = legibilidade.confiancaOCR;
+  if(tipo==="conta" && texto.trim().length>=250 && (conf===null || conf>=55)){
+    campos.fatura = campoDoc("sim", conf===null?"alto":"medio", "",
+      conf===null ? "Texto embutido do PDF lido por completo." :
+        "Leitura com confiança média de "+Math.round(conf)+"%.");
+  } else if(tipo==="conta"){
+    campos.fatura = campoDoc("incompleta", "baixo", "",
+      "Texto curto ou confiança baixa — pode ser foto cortada/tremida ou PDF escaneado fraco. Confira se a fatura está completa.");
+  } else {
+    campos.fatura = campoDoc("", "nao-encontrado", "",
+      "Não deu para confirmar que é uma fatura completa — confira o documento.");
+  }
+  campos.documento = campoDoc("nao-sei", "nao-encontrado", "",
+    "Documento do titular não enviado junto (ou não detectado).");
+
+  var score = 0;
+  Object.keys(campos).forEach(function(k){
+    var c = campos[k];
+    var temValor = Array.isArray(c.valor) ? c.valor.length>0 :
+      (c.valor!=="" && c.valor!==null && c.valor!=="nao-sei");
+    if(temValor) score += CONFIANCA_PESO[c.confianca] || 0;
+  });
+
+  var classificacao = tipo==="conta" ? "conta" : (score>=4 ? "conta" : "outro");
+  return {tipo:tipo, classificacao:classificacao, campos:campos,
+          textoMascarado:mascararTexto(texto),
+          legibilidade:legibilidade, score:score};
+}
+
+function numerosDaLinha(linhaNorm){
+  /* autocomplete numérico: O/0 e l/1 confundidos pelo OCR só dentro
+     de tokens que já têm dígito (ex.: "18O" -> 180, "l85" -> 185) */
+  var limpa = String(linhaNorm||"").replace(/\b(?=[0-9oolI]*\d)[0-9oolI]{2,}\b/g, function(tok){
+    return tok.replace(/[oO]/g,"0").replace(/[lI]/g,"1");
+  });
+  var out = [], m;
+  var re = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?/g;
+  while((m = re.exec(limpa)) !== null){
+    out.push({token:m[0], valor:parseNumeroBR(m[0]), indice:m.index,
+              fim:m.index+m[0].length});
+  }
+  return out;
+}
+var MESES_DOC = {jan:1,janeiro:1,fev:2,fevereiro:2,mar:3,marco:3,abr:4,abril:4,mai:5,maio:5,
+  jun:6,junho:6,jul:7,julho:7,ago:8,agosto:8,set:9,setembro:9,out:10,outubro:10,
+  nov:11,novembro:11,dez:12,dezembro:12};
+var RE_MES = /\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/;
+
+function extrairConsumos(linhas, linhasNorm, norm){
+  var entradas = []; /* {chave, valor, fonte} */
+  function jaTem(chave){
+    for(var i=0;i<entradas.length;i++) if(entradas[i].chave===chave) return i;
+    return -1;
+  }
+  function adicionar(chave, valor, fonte){
+    if(!(valor>=5 && valor<=20000)) return;
+    var existente = jaTem(chave);
+    if(existente>=0 && entradas.length-existente<10) return; /* repetição da mesma fatura */
+    if(existente>=0) chave = chave+"#"+entradas.length;      /* mesmo mês, ano seguinte */
+    entradas.push({chave:chave, valor:Math.round(valor*10)/10, fonte:fonte});
+  }
+  function candidatoDaLinha(ln, posMes){
+    var nums = numerosDaLinha(ln);
+    var i, n;
+    /* número colado em "kwh" tem prioridade */
+    for(i=0;i<nums.length;i++){
+      n = nums[i];
+      var depois = ln.slice(n.fim, n.fim+8);
+      if(/^\s*kwh/.test(depois) && n.valor>=5 && n.valor<=20000) return n.valor;
+    }
+    var plausiveis = nums.filter(function(x){
+      if(x.indice < posMes) return false;
+      if(!(x.valor>=10 && x.valor<=20000)) return false;
+      if(x.valor>=2015 && x.valor<=2035 && /^\d{4}$/.test(x.token)) return false; /* ano */
+      var antes = ln.slice(Math.max(0,x.indice-4), x.indice);
+      var depois2 = ln.slice(x.fim, x.fim+3);
+      if(/r\$\s*$/.test(antes)) return false;                 /* valor em R$ */
+      if(/^\s*%/.test(depois2)) return false;                 /* percentual */
+      if(/^\//.test(depois2) || /\/\s*$/.test(antes)) return false; /* data mm/aaaa */
+      return true;
+    });
+    if(!plausiveis.length) return null;
+    /* "JAN 30 dias 180": 28–31 seguido de valor maior tende a ser dias */
+    if(plausiveis.length>1 && plausiveis[0].valor>=28 && plausiveis[0].valor<=31 &&
+       plausiveis[1].valor>40 && /dias|periodo/.test(ln)){
+      return plausiveis[1].valor;
+    }
+    return plausiveis[0].valor;
+  }
+
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(!ln.trim()) continue;
+    if(/vencimento|emissao|leitura anterior|leitura atual|total a pagar|valor total/.test(ln) &&
+       !/historico/.test(ln)) continue;
+
+    /* linha só com meses + linha seguinte só com valores (tabela em colunas) */
+    var mesesNaLinha = ln.match(new RegExp(RE_MES.source, "g")) || [];
+    if(mesesNaLinha.length>=3 && i+1<linhasNorm.length){
+      var valores = numerosDaLinha(linhasNorm[i+1])
+        .filter(function(x){ return x.valor>=10 && x.valor<=20000 && !/^\d{4}$/.test(x.token); });
+      if(valores.length>=3){
+        for(var z=0; z<Math.min(mesesNaLinha.length, valores.length); z++){
+          adicionar("mes-"+MESES_DOC[mesesNaLinha[z]], valores[z].valor, linhas[i].trim());
+        }
+        i++; continue;
+      }
+    }
+
+    var mMes = ln.match(RE_MES);
+    var mData = ln.match(/\b(0?[1-9]|1[0-2])\/(20\d{2}|\d{2})\b/);
+    if(mMes || mData){
+      var chave, pos;
+      if(mData && (!mMes || ln.indexOf(mData[0]) < ln.indexOf(mMes[0]))){
+        var ano = mData[2].length===2 ? "20"+mData[2] : mData[2];
+        chave = ano+"-"+mData[1]; pos = ln.indexOf(mData[0])+mData[0].length;
+      } else {
+        var anoMes = ln.match(/\b(20\d{2})\b/) || ln.match(/[\/\- ](\d{2})\b/);
+        chave = (anoMes?anoMes[1]:"")+"-mes-"+MESES_DOC[mMes[1]];
+        pos = ln.indexOf(mMes[0])+mMes[0].length;
+      }
+      var valor = candidatoDaLinha(ln, pos);
+      if(valor===null && i+1<linhasNorm.length && !RE_MES.test(linhasNorm[i+1])){
+        /* mês numa linha, valor na seguinte (colunas separadas pelo OCR) */
+        valor = candidatoDaLinha(linhasNorm[i+1], 0);
+      }
+      if(valor!==null) adicionar(chave, valor, linhas[i].trim());
+    }
+  }
+
+  if(entradas.length>=3){
+    var recorte = entradas.slice(0,24);
+    var vals = recorte.map(function(e){return e.valor;});
+    var soma = vals.reduce(function(a,b){return a+b;},0);
+    var campo = campoDoc(vals, vals.length>=6?"alto":"medio", entradas[0].fonte,
+      vals.length+" meses do histórico · soma "+fmtInt(soma)+" kWh · média bruta "+fmt1(soma/vals.length)+" kWh/mês.");
+    campo.entradas = recorte.map(function(e){ return {chave:e.chave, valor:e.valor}; });
+    return campo;
+  }
+
+  /* seção de histórico sem meses legíveis: sequência de números */
+  var idxHist = -1;
+  for(var h=0;h<linhasNorm.length;h++){
+    if(/historico de consumo|consumo dos ultimos|ultimos meses/.test(linhasNorm[h])){ idxHist=h; break; }
+  }
+  if(idxHist>=0){
+    var seq = [];
+    for(var s=idxHist; s<Math.min(linhasNorm.length, idxHist+16) && seq.length<24; s++){
+      if(/r\$|vencimento|total/.test(linhasNorm[s]) && s>idxHist) continue;
+      numerosDaLinha(linhasNorm[s]).forEach(function(x){
+        if(x.valor>=10 && x.valor<=20000 && !/^\d{4}$/.test(x.token) && seq.length<24){
+          seq.push(Math.round(x.valor*10)/10);
+        }
+      });
+    }
+    if(seq.length>=3){
+      var soma2 = seq.reduce(function(a,b){return a+b;},0);
+      return campoDoc(seq, "baixo", linhas[idxHist].trim(),
+        seq.length+" valores lidos na seção de histórico (meses não identificados) · soma "+fmtInt(soma2)+
+        " kWh. Confira a sequência na fatura.");
+    }
+  }
+
+  /* último recurso: linhas "consumo ... NNN kwh" */
+  var avulsos = [], fonteAvulso = "";
+  for(var a=0;a<linhasNorm.length;a++){
+    if(/consumo/.test(linhasNorm[a]) && /kwh/.test(linhasNorm[a]) &&
+       !/media|disponibilidade|minimo/.test(linhasNorm[a])){
+      var v = candidatoDaLinha(linhasNorm[a], 0);
+      if(v!==null && avulsos.indexOf(v)<0){ avulsos.push(v); fonteAvulso = fonteAvulso||linhas[a].trim(); }
+    }
+  }
+  if(avulsos.length){
+    return campoDoc(avulsos.slice(0,24), "baixo", fonteAvulso,
+      avulsos.length===1
+        ? "Só o consumo do mês atual foi identificado — confira o histórico completo na fatura."
+        : avulsos.length+" valores de consumo identificados fora da tabela de histórico — confira na fatura.");
+  }
+  return campoDoc([], "nao-encontrado", "",
+    "Histórico de consumo em kWh não identificado — digite os valores na revisão ou peça o PDF da fatura.");
+}
+
+function extrairTensao(norm){
+  var m = norm.match(/tensao[^0-9]{0,30}([0-9][0-9.,]*)\s*(kv|v)\b/);
+  if(!m) return null;
+  var v = parseNumeroBR(m[1]);
+  if(isNaN(v)) return null;
+  var volts = m[2]==="kv" ? v*1000 : v;
+  return {valor:fmtInt(volts)+" V", volts:volts};
+}
+function extrairGrupo(linhas, linhasNorm, norm){
+  function trechoG(re){
+    for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
+    return "";
+  }
+  if(/b\s*optante|optante do grupo b|transformador proprio/.test(norm)){
+    return campoDoc("B-optante", "alto", trechoG(/optante|transformador proprio/), "");
+  }
+  var tensao = extrairTensao(norm);
+  if(/grupo\s*a\b|classe\s*a[1-4]\b|alta tensao/.test(norm) || (tensao && tensao.volts>2300)){
+    return campoDoc("A", tensao&&tensao.volts>2300?"medio":"alto",
+      trechoG(/grupo\s*a|alta tensao|tensao/),
+      tensao&&tensao.volts>2300 ? "Tensão nominal de "+tensao.valor+" (acima de 2.300 V)." : "");
+  }
+  var codigos = [["B1",/\bb\s?1\b/],["B2",/\bb\s?2\b/],["B3",/\bb\s?3\b/]];
+  for(var i=0;i<linhasNorm.length;i++){
+    if(/classe|grupo|subclasse|classificacao/.test(linhasNorm[i])){
+      for(var j=0;j<codigos.length;j++){
+        if(codigos[j][1].test(linhasNorm[i])){
+          return campoDoc(codigos[j][0], "alto", linhas[i].trim(), "");
+        }
+      }
+    }
+  }
+  if(/classe[^a-z]{0,10}residencial|residencial/.test(norm) && /classe|subclasse/.test(norm)){
+    return campoDoc("B1", "medio", trechoG(/residencial/), "Classe residencial → B1. Confirme na revisão.");
+  }
+  if(/classe[^a-z]{0,10}rural|\brural\b/.test(norm) && /classe|subclasse/.test(norm)){
+    return campoDoc("B2", "medio", trechoG(/rural/), "Classe rural → B2. Confirme na revisão.");
+  }
+  if(/classe[^a-z]{0,10}comercial|comercial/.test(norm) && /classe|subclasse/.test(norm)){
+    return campoDoc("B3", "medio", trechoG(/comercial/), "Classe comercial → B3. Confirme na revisão.");
+  }
+  if(/industrial/.test(norm) && /classe|subclasse/.test(norm)){
+    return campoDoc("B3", "baixo", trechoG(/industrial/),
+      "Classe industrial: pode ser B3 ou Grupo A — confira a tensão/grupo na fatura.");
+  }
+  return campoDoc("nao-sei", "nao-encontrado", "", "Grupo/classe não identificado.");
+}
+
+function detectarBeneficio(linhas, linhasNorm, regex, nome){
+  var generico = null;
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(!regex.test(ln)) continue;
+    var original = linhas[i].trim();
+    if(/nao possui|nao tem|sem |ausencia|nao se aplica|:\s*nao\b|-\s*nao\b/.test(ln)){
+      return campoDoc("nao", "alto", original, nome+": consta explicitamente como não na fatura.");
+    }
+    if(/informac|saiba|tem direito|para solicitar|como solicitar|beneficiarios d|pode solicitar|requisitos/.test(ln)){
+      generico = generico || original;
+      continue;
+    }
+    var comValor = /r\$|desconto|-\s*\d|kwh|%/.test(ln);
+    return campoDoc("sim", comValor?"alto":"medio", original,
+      nome+" identificado na fatura — reprova o perfil.");
+  }
+  if(generico){
+    return campoDoc("nao-sei", "baixo", generico,
+      "Só menção genérica a "+nome.toLowerCase()+" (texto informativo) — confirme se está ativo nesta conta.");
+  }
+  return campoDoc("nao-sei", "nao-encontrado", "",
+    nome+" não encontrado no texto — confirme na fatura (não encontrado não é “não”).");
+}
+
+function extrairIcms(linhas, linhasNorm){
+  var candidatos = [];
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(!/icms/.test(ln)) continue;
+    var posIcms = ln.indexOf("icms");
+    numerosDaLinha(ln).forEach(function(x){
+      var depois = ln.slice(x.fim, x.fim+3);
+      var ehPercent = /^\s*%/.test(depois);
+      var pertoAliquota = /aliquota/.test(ln);
+      if(x.valor>0 && x.valor<=35 && (ehPercent || pertoAliquota)){
+        candidatos.push({valor:x.valor, linha:linhas[i].trim(),
+          distancia:Math.abs(x.indice-posIcms), aliquota:pertoAliquota});
+      }
+    });
+  }
+  if(!candidatos.length){
+    return campoDoc(null, "nao-encontrado", "", "ICMS não identificado no texto.");
+  }
+  candidatos.sort(function(a,b){
+    if(a.aliquota!==b.aliquota) return a.aliquota?-1:1;
+    return a.distancia-b.distancia;
+  });
+  var c = candidatos[0];
+  return campoDoc(c.valor, c.aliquota?"alto":"medio", c.linha,
+    "ICMS de "+fmt1(c.valor)+"% lido da fatura.");
+}
+
+function extrairDebito(linhas, linhasNorm, norm){
+  function trechoD(re){
+    for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
+    return "";
+  }
+  if(/nada consta|sem debitos|sem pendencias|nao possui debitos|nao ha debitos/.test(norm)){
+    return campoDoc("nao", "medio", trechoD(/nada consta|sem debitos|sem pendencias|nao possui debitos/),
+      "Fatura indica ausência de débitos.");
+  }
+  var forte = /debito em aberto|debitos em aberto|possui debito|faturas? em atraso|conta vencida|pendencia financeira|valor em atraso|debitos anteriores|aviso de corte|suspensao do fornecimento por falta de pagamento/;
+  if(forte.test(norm)){
+    return campoDoc("sim-sem", "medio", trechoD(forte),
+      "Sinal de débito/atraso na fatura — trate como débito sem comprovante até confirmar o pagamento.");
+  }
+  if(/\bdebito\b|\batraso\b|pendencia/.test(norm)){
+    return campoDoc("nao-sei", "baixo", trechoD(/debito|atraso|pendencia/),
+      "Menção ambígua a débito/atraso (pode ser texto padrão da fatura) — confirme com o cliente/distribuidora.");
+  }
+  return campoDoc("nao-sei", "nao-encontrado", "",
+    "Débito não identificado no texto — confirme se há débito aberto.");
+}
+
+function extrairData(linhas, linhasNorm, regexRotulo){
+  for(var i=0;i<linhasNorm.length;i++){
+    if(regexRotulo.test(linhasNorm[i])){
+      var m = linhasNorm[i].match(/\b(\d{2})\/(\d{2})\/(20\d{2})\b/);
+      if(m) return campoDoc(m[1]+"/"+m[2]+"/"+m[3], "alto", linhas[i].trim(), "");
+    }
+  }
+  return campoDoc("", "nao-encontrado", "", "Data não identificada.");
+}
+
+/* junta a leitura de vários arquivos (fatura + documento pessoal) */
+function mesclarParse(resultados){
+  var contas = resultados.filter(function(r){
+    return r.classificacao==="conta" || (r.tipo!=="documento-pessoal" && r.classificacao!=="outro");
+  });
+  var pessoais = resultados.filter(function(r){ return r.tipo==="documento-pessoal"; });
+  var outros = resultados.filter(function(r){ return r.classificacao==="outro"; });
+  var base = contas.slice().sort(function(a,b){ return b.score-a.score; })[0] || null;
+  if(!base && pessoais.length){
+    var so = pessoais[0];
+    return {tipo:"documento-pessoal", classificacao:"documento-pessoal", campos:so.campos,
+            textoMascarado:"", legibilidade:so.legibilidade, score:so.score,
+            temDocumentoPessoal:true, outros:outros.length};
+  }
+  if(!base) return null;
+  function comOrigem(campo, resultado){
+    var copia = {};
+    Object.keys(campo).forEach(function(k){ copia[k] = campo[k]; });
+    if(resultado && resultado.origem) copia.origem = resultado.origem;
+    return copia;
+  }
+  var campos = {};
+  Object.keys(base.campos).forEach(function(k){ campos[k] = comOrigem(base.campos[k], base); });
+
+  /* histórico: funde os meses de todas as fotos sem duplicar */
+  var entradasPorChave = {};
+  var ordemEntradas = [];
+  contas.forEach(function(r){
+    var c = r.campos.consumos;
+    (c.entradas||[]).forEach(function(e){
+      if(!entradasPorChave[e.chave]){
+        entradasPorChave[e.chave] = {chave:e.chave, valor:e.valor, origem:r.origem||""};
+        ordemEntradas.push(e.chave);
+      }
+    });
+  });
+  if(ordemEntradas.length>=3){
+    var chaves = ordemEntradas.slice().sort(function(a,b){
+      var da = /^\d{4}-\d{1,2}$/.test(a), db = /^\d{4}-\d{1,2}$/.test(b);
+      if(da && db){
+        var pa = a.split("-"), pb = b.split("-");
+        return (Number(pa[0])*12+Number(pa[1])) - (Number(pb[0])*12+Number(pb[1]));
+      }
+      return ordemEntradas.indexOf(a) - ordemEntradas.indexOf(b);
+    }).slice(-24);
+    var vals = chaves.map(function(k){ return entradasPorChave[k].valor; });
+    var soma = vals.reduce(function(a,b){return a+b;},0);
+    var origens = [];
+    chaves.forEach(function(k){
+      var o = entradasPorChave[k].origem;
+      if(o && origens.indexOf(o)<0) origens.push(o);
+    });
+    var campoConsumos = campoDoc(vals, vals.length>=6?"alto":"medio",
+      campos.consumos.fonte,
+      vals.length+" meses fundidos das fotos (sem duplicar) · soma "+fmtInt(soma)+
+      " kWh · média bruta "+fmt1(soma/vals.length)+" kWh/mês.");
+    campoConsumos.entradas = chaves.map(function(k){
+      return {chave:k, valor:entradasPorChave[k].valor};
+    });
+    if(origens.length) campoConsumos.origem = origens.join(" + ");
+    campos.consumos = campoConsumos;
+  }
+
+  contas.forEach(function(r){
+    if(r===base) return;
+    Object.keys(r.campos).forEach(function(k){
+      if(k==="consumos" && ordemEntradas.length>=3) return;
+      var atual = campos[k], novo = r.campos[k];
+      if(k==="consumos"){
+        if((novo.valor||[]).length > (atual.valor||[]).length) campos[k] = comOrigem(novo, r);
+        return;
+      }
+      var pesoAtual = CONFIANCA_PESO[atual.confianca]||0;
+      var pesoNovo = CONFIANCA_PESO[novo.confianca]||0;
+      var atualVazio = atual.valor===""||atual.valor===null||atual.valor==="nao-sei";
+      if(atualVazio && pesoNovo>0) campos[k] = comOrigem(novo, r);
+      else if(pesoNovo>pesoAtual && novo.valor!=="" && novo.valor!==null) campos[k] = comOrigem(novo, r);
+    });
+  });
+  if(pessoais.length){
+    campos.documento = campoDoc("sim", "alto", "",
+      "Documento pessoal enviado junto ("+pessoais[0].legibilidade.palavras+
+      " palavras legíveis). Nome e número não foram lidos nem guardados.");
+    if(pessoais[0].origem) campos.documento.origem = pessoais[0].origem;
+  }
+  var texto = contas.map(function(r){ return r.textoMascarado; })
+    .filter(Boolean).join("\n\n--- outra foto/arquivo ---\n\n");
+  return {tipo:base.tipo, classificacao:"conta", campos:campos, textoMascarado:texto,
+          legibilidade:base.legibilidade, score:base.score,
+          temDocumentoPessoal:pessoais.length>0, outros:outros.length};
+}
+</script>
+<script>
+"use strict";
+/* ============================================================
+   Leitura de documentos — PDF.js + Tesseract.js (CDN, local)
+   Nenhum arquivo sai do aparelho: só as bibliotecas públicas
+   são baixadas. Sem internet/CDN, a página avisa e o
+   formulário manual continua funcionando.
+   ============================================================ */
+var CDN_PDF = [
+  {script:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+   worker:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"},
+  {script:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js",
+   worker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"},
+  {script:"https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js",
+   worker:"https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}
+];
+var CDN_TESSERACT = [
+  {script:"https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js",
+   worker:"https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/worker.min.js"},
+  {script:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+   worker:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js"},
+  {script:"https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js",
+   worker:"https://unpkg.com/tesseract.js@5.1.1/dist/worker.min.js"}
+];
+var TESSERACT_CORE = "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1";
+var TESSERACT_LANG = "https://tessdata.projectnaptha.com/4.0.0";
+
+function carregarScript(url){
+  return new Promise(function(resolve, reject){
+    var s = document.createElement("script");
+    var timer = setTimeout(function(){
+      s.remove();
+      reject(new Error("tempo esgotado ao baixar "+url));
+    }, 25000);
+    s.src = url;
+    s.onload = function(){ clearTimeout(timer); resolve(url); };
+    s.onerror = function(){ clearTimeout(timer); s.remove(); reject(new Error("falha ao baixar "+url)); };
+    document.head.appendChild(s);
+  });
+}
+function erroCDN(qual){
+  var e = new Error("Não consegui baixar a biblioteca de leitura ("+qual+") por CDN. "+
+    "Confira a internet e tente de novo — ou preencha a triagem manualmente, que continua funcionando.");
+  e.codigo = "cdn";
+  return e;
+}
+var pdfJsPromise = null;
+function garantirPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfJsPromise) return pdfJsPromise;
+  pdfJsPromise = (function(){
+    var tentativa = function(i){
+      if(i>=CDN_PDF.length) throw erroCDN("PDF.js");
+      return carregarScript(CDN_PDF[i].script).then(function(){
+        if(!window.pdfjsLib) throw new Error("PDF.js não inicializou");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN_PDF[i].worker;
+        return window.pdfjsLib;
+      }).catch(function(){ return tentativa(i+1); });
+    };
+    return tentativa(0);
+  })();
+  pdfJsPromise.catch(function(){ pdfJsPromise = null; });
+  return pdfJsPromise;
+}
+
+var ocrWorker = null, ocrWorkerPromise = null, ocrProgressoAtual = null;
+function garantirTesseract(onStatus){
+  if(ocrWorker) return Promise.resolve(ocrWorker);
+  if(ocrWorkerPromise) return ocrWorkerPromise;
+  ocrWorkerPromise = (function(){
+    var carregarLib = function(i){
+      if(window.Tesseract) return Promise.resolve(CDN_TESSERACT[Math.min(i, CDN_TESSERACT.length-1)]);
+      if(i>=CDN_TESSERACT.length) throw erroCDN("Tesseract.js");
+      return carregarScript(CDN_TESSERACT[i].script)
+        .then(function(){ return CDN_TESSERACT[i]; })
+        .catch(function(){ return carregarLib(i+1); });
+    };
+    return carregarLib(0).then(function(fonte){
+      if(onStatus) onStatus("Preparando o leitor de texto em português (primeira vez baixa o dicionário)…");
+      return window.Tesseract.createWorker("por", 1, {
+        workerPath: fonte.worker,
+        corePath: TESSERACT_CORE,
+        langPath: TESSERACT_LANG,
+        logger: function(m){
+          if(ocrProgressoAtual && m && typeof m.progress==="number"){
+            ocrProgressoAtual(m.status||"", m.progress);
+          }
+        }
+      });
+    }).then(function(worker){
+      ocrWorker = worker;
+      return worker;
+    });
+  })();
+  ocrWorkerPromise.catch(function(){ ocrWorkerPromise = null; });
+  return ocrWorkerPromise;
+}
+function encerrarOcr(){
+  var w = ocrWorker;
+  ocrWorker = null; ocrWorkerPromise = null; ocrProgressoAtual = null;
+  if(w && w.terminate){
+    try { w.terminate(); } catch(e){ /* já encerrado */ }
+  }
+}
+
+/* ---------- pré-processamento de imagem ---------- */
+function canvasEscalado(origem, largura, altura){
+  var maior = Math.max(largura, altura);
+  var escala = 1;
+  if(maior < 2000) escala = Math.min(2000/maior, 4);       /* amplia foto pequena */
+  else if(maior > 3400) escala = 3400/maior;               /* limita p/ OCR viável */
+  var c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(largura*escala));
+  c.height = Math.max(1, Math.round(altura*escala));
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(origem, 0, 0, c.width, c.height);
+  return c;
+}
+function canvasCinzaContraste(origem){
+  var c = document.createElement("canvas");
+  c.width = origem.width; c.height = origem.height;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origem, 0, 0);
+  var img = ctx.getImageData(0,0,c.width,c.height);
+  var d = img.data, i, cinza;
+  var hist = new Array(256).fill(0);
+  var total = c.width*c.height;
+  for(i=0;i<d.length;i+=4){
+    cinza = (d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114)|0;
+    d[i] = d[i+1] = d[i+2] = cinza;
+    hist[cinza]++;
+  }
+  /* normalização: estica entre os percentis 2% e 98% */
+  var corteBaixo = total*0.02, corteAlto = total*0.98, acumulado = 0, min = 0, max = 255;
+  for(i=0;i<256;i++){ acumulado += hist[i]; if(acumulado>=corteBaixo){ min=i; break; } }
+  acumulado = 0;
+  for(i=0;i<256;i++){ acumulado += hist[i]; if(acumulado>=corteAlto){ max=i; break; } }
+  if(max-min < 30){ min = Math.max(0,min-15); max = Math.min(255,max+15); }
+  var faixa = Math.max(1, max-min);
+  for(i=0;i<d.length;i+=4){
+    var v = ((d[i]-min)*255/faixa);
+    v = v<0?0:(v>255?255:v);
+    d[i] = d[i+1] = d[i+2] = v;
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+function canvasBinarizado(origemCinza){
+  var c = document.createElement("canvas");
+  c.width = origemCinza.width; c.height = origemCinza.height;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origemCinza,0,0);
+  var img = ctx.getImageData(0,0,c.width,c.height);
+  var d = img.data, i;
+  var hist = new Array(256).fill(0);
+  for(i=0;i<d.length;i+=4) hist[d[i]]++;
+  var total = c.width*c.height, soma = 0;
+  for(i=0;i<256;i++) soma += i*hist[i];
+  var somaFundo = 0, pesoFundo = 0, melhor = 0, limiar = 160;
+  for(i=0;i<256;i++){
+    pesoFundo += hist[i];
+    if(!pesoFundo) continue;
+    var pesoFrente = total-pesoFundo;
+    if(!pesoFrente) break;
+    somaFundo += i*hist[i];
+    var mediaFundo = somaFundo/pesoFundo;
+    var mediaFrente = (soma-somaFundo)/pesoFrente;
+    var entre = pesoFundo*pesoFrente*(mediaFundo-mediaFrente)*(mediaFundo-mediaFrente);
+    if(entre>melhor){ melhor=entre; limiar=i; }
+  }
+  for(i=0;i<d.length;i+=4){
+    var v = d[i] > limiar ? 255 : 0;
+    d[i] = d[i+1] = d[i+2] = v;
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+
+function canvasRotacionado(origem, graus){
+  var c = document.createElement("canvas");
+  if(graus===90 || graus===270){ c.width = origem.height; c.height = origem.width; }
+  else { c.width = origem.width; c.height = origem.height; }
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.translate(c.width/2, c.height/2);
+  ctx.rotate(graus*Math.PI/180);
+  ctx.drawImage(origem, -origem.width/2, -origem.height/2);
+  return c;
+}
+function canvasRecorteUtil(origem){
+  var mx = Math.round(origem.width*0.04), my = Math.round(origem.height*0.04);
+  var c = document.createElement("canvas");
+  c.width = origem.width-2*mx; c.height = origem.height-2*my;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(origem, mx, my, c.width, c.height, 0, 0, c.width, c.height);
+  return canvasCinzaContraste(c);
+}
+function brilhoMedioCanvas(canvas){
+  try {
+    var amostra = document.createElement("canvas");
+    amostra.width = 80; amostra.height = 80;
+    var ctx = amostra.getContext("2d");
+    ctx.drawImage(canvas, 0, 0, 80, 80);
+    var d = ctx.getImageData(0,0,80,80).data;
+    var soma = 0, n = 0;
+    for(var i=0;i<d.length;i+=16){
+      soma += d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+      n++;
+    }
+    return n ? soma/n : null;
+  } catch(e){ return null; }
+}
+
+/* ---------- OCR com tentativas (original + pré-processada + PSM) ---------- */
+function pontuarOcr(texto, confianca){
+  var parse = parseDocumento(texto, {confiancaOCR:confianca});
+  return {parse:parse, pontos:(parse.score*22) + (confianca||0)*0.7 +
+          Math.min(30, texto.trim().length/60)};
+}
+function ocrCanvas(canvas, callbacks){
+  callbacks = callbacks || {};
+  var cancelado = callbacks.cancelado || function(){ return false; };
+  var onProgresso = callbacks.onProgresso || function(){};
+  var onStatus = callbacks.onStatus || function(){};
+  return garantirTesseract(onStatus).then(function(worker){
+    var cinza = null, binario = null;
+    var tentativas = [
+      {nome:"imagem original", psm:"3", obter:function(){ return canvas; }},
+      {nome:"contraste reforçado", psm:"6", obter:function(){
+        if(!cinza) cinza = canvasCinzaContraste(canvas);
+        return cinza;
+      }}
+    ];
+    var resultados = [];
+    var extrasAdicionados = false;
+    var executar = function(indice){
+      if(cancelado()){
+        var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
+      }
+      if(indice >= tentativas.length){
+        var melhor = resultados.slice().sort(function(a,b){ return b.pontos-a.pontos; })[0];
+        var precisaMais = !melhor || melhor.confianca < 75 || melhor.parse.score < 10;
+        if(precisaMais && !extrasAdicionados){
+          extrasAdicionados = true;
+          tentativas.push({nome:"preto e branco (binarizada)", psm:"4", obter:function(){
+            if(!cinza) cinza = canvasCinzaContraste(canvas);
+            if(!binario) binario = canvasBinarizado(cinza);
+            return binario;
+          }});
+          if(melhor && melhor.confianca < 60){
+            /* foto pode estar deitada/de cabeça para baixo ou com borda */
+            [180,90,270].forEach(function(graus){
+              tentativas.push({nome:"rotação "+graus+"°", psm:"6", obter:function(){
+                return canvasCinzaContraste(canvasRotacionado(canvas, graus));
+              }});
+            });
+            tentativas.push({nome:"recorte útil + contraste", psm:"6", obter:function(){
+              return canvasRecorteUtil(canvas);
+            }});
+          }
+          return executar(indice);
+        }
+        return melhor;
+      }
+      var t = tentativas[indice];
+      onStatus("Lendo o texto ("+t.nome+", tentativa "+(indice+1)+")…");
+      ocrProgressoAtual = function(status, progresso){
+        if(status==="recognizing text"){
+          onProgresso((indice + progresso) / Math.max(2, tentativas.length));
+        }
+      };
+      return worker.setParameters({
+        tessedit_pageseg_mode: t.psm,
+        preserve_interword_spaces: "1"
+      }).then(function(){
+        return worker.recognize(t.obter());
+      }).then(function(res){
+        var texto = (res && res.data && res.data.text) || "";
+        var confianca = (res && res.data && typeof res.data.confidence==="number")
+          ? res.data.confidence : 0;
+        var avaliado = pontuarOcr(texto, confianca);
+        resultados.push({texto:texto, confianca:confianca, tentativa:t.nome,
+                         parse:avaliado.parse, pontos:avaliado.pontos});
+        onProgresso((indice+1) / Math.max(2, tentativas.length));
+        return executar(indice+1);
+      });
+    };
+    return executar(0).then(function(melhor){
+      ocrProgressoAtual = null;
+      return {texto:melhor.texto, confianca:melhor.confianca,
+              tentativa:melhor.tentativa, tentativas:resultados.length};
+    }).catch(function(err){
+      ocrProgressoAtual = null;
+      throw err;
+    });
+  });
+}
+
+/* ---------- imagem (JPEG/PNG/WebP/BMP/GIF...) ---------- */
+function decodificarImagem(file){
+  if(window.createImageBitmap){
+    return createImageBitmap(file).then(function(bmp){
+      return {origem:bmp, largura:bmp.width, altura:bmp.height,
+              liberar:function(){ if(bmp.close) bmp.close(); }};
+    }).catch(function(){ return decodificarViaImg(file); });
+  }
+  return decodificarViaImg(file);
+}
+function decodificarViaImg(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      resolve({origem:img, largura:img.naturalWidth, altura:img.naturalHeight,
+               liberar:function(){ URL.revokeObjectURL(url); }});
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      reject(new Error("Não consegui abrir esta imagem no navegador. Se for foto HEIC do iPhone, "+
+        "exporte como JPEG/PNG ou peça o PDF da fatura — o preenchimento manual continua disponível."));
+    };
+    img.src = url;
+  });
+}
+function lerArquivoImagem(file, callbacks){
+  return decodificarImagem(file).then(function(dec){
+    var canvas = canvasEscalado(dec.origem, dec.largura, dec.altura);
+    dec.liberar();
+    var brilho = brilhoMedioCanvas(canvas);
+    return ocrCanvas(canvas, callbacks).then(function(r){
+      r.brilho = brilho;
+      r.fonte = "ocr-imagem";
+      r.largura = canvas.width; r.altura = canvas.height;
+      canvas.width = canvas.height = 0;
+      return r;
+    });
+  });
+}
+
+/* ---------- PDF: texto embutido primeiro, senão OCR da página ---------- */
+function textoDaPaginaPdf(pagina){
+  return pagina.getTextContent().then(function(conteudo){
+    var linhas = [], linhaAtual = "", ultimoY = null;
+    conteudo.items.forEach(function(item){
+      var y = item.transform ? Math.round(item.transform[5]) : null;
+      if(ultimoY!==null && y!==null && Math.abs(y-ultimoY)>2){
+        linhas.push(linhaAtual);
+        linhaAtual = "";
+      }
+      linhaAtual += (linhaAtual && !/\s$/.test(linhaAtual) ? " " : "") + item.str;
+      ultimoY = y;
+      if(item.hasEOL){ linhas.push(linhaAtual); linhaAtual=""; ultimoY=null; }
+    });
+    if(linhaAtual) linhas.push(linhaAtual);
+    return linhas.join("\n");
+  });
+}
+function textoPdfSuficiente(texto){
+  var limpo = texto.trim();
+  if(limpo.length < 200) return false;
+  var norm = normalizarTexto(limpo);
+  var palavras = (norm.match(/[a-z]{2,}/g)||[]).length;
+  return palavras>=40 && (/kwh/.test(norm) || /fatura|vencimento|consumo/.test(norm) || palavras>=120);
+}
+function lerArquivoPdf(file, callbacks){
+  callbacks = callbacks || {};
+  var cancelado = callbacks.cancelado || function(){ return false; };
+  var onProgresso = callbacks.onProgresso || function(){};
+  var onStatus = callbacks.onStatus || function(){};
+  return garantirPdfJs().then(function(pdfjs){
+    return file.arrayBuffer().then(function(buffer){
+      return pdfjs.getDocument({data:buffer}).promise;
+    }).then(function(pdf){
+      var totalPaginas = Math.min(pdf.numPages, 12);
+      var textos = [], confiancas = [], usouOcr = false, usouTexto = false;
+      var processarPagina = function(n){
+        if(cancelado()){
+          var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
+        }
+        if(n > totalPaginas){
+          var media = confiancas.length
+            ? confiancas.reduce(function(a,b){return a+b;},0)/confiancas.length : null;
+          var resultado = {
+            texto:textos.join("\n\n"),
+            confianca:media,
+            fonte:usouOcr ? (usouTexto ? "pdf-misto" : "pdf-ocr") : "pdf-texto",
+            paginas:totalPaginas
+          };
+          if(pdf.destroy) pdf.destroy();
+          return resultado;
+        }
+        onStatus("PDF: página "+n+" de "+totalPaginas+"…");
+        return pdf.getPage(n).then(function(pagina){
+          return textoDaPaginaPdf(pagina).then(function(textoEmbutido){
+            if(textoPdfSuficiente(textoEmbutido) || textoEmbutido.trim().length>=400){
+              usouTexto = true;
+              textos.push("--- Página "+n+" ---\n"+textoEmbutido);
+              onProgresso(n/totalPaginas);
+              return processarPagina(n+1);
+            }
+            /* PDF escaneado: renderiza em alta resolução e roda OCR */
+            usouOcr = true;
+            var base = pagina.getViewport({scale:1});
+            var escala = Math.min(3, Math.max(2.5, 2200/Math.max(base.width,1)));
+            if(base.width*escala > 3400) escala = 3400/base.width;
+            var viewport = pagina.getViewport({scale:escala});
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0,0,canvas.width,canvas.height);
+            onStatus("PDF escaneado: lendo a página "+n+" de "+totalPaginas+" com OCR…");
+            return pagina.render({canvasContext:ctx, viewport:viewport}).promise
+              .then(function(){
+                return ocrCanvas(canvas, {
+                  cancelado:cancelado, onStatus:onStatus,
+                  onProgresso:function(p){ onProgresso(((n-1)+p)/totalPaginas); }
+                });
+              }).then(function(r){
+                confiancas.push(r.confianca);
+                textos.push("--- Página "+n+" ---\n"+r.texto);
+                canvas.width = canvas.height = 0;
+                onProgresso(n/totalPaginas);
+                return processarPagina(n+1);
+              });
+          });
+        });
+      };
+      return processarPagina(1);
+    });
+  }).catch(function(err){
+    if(err && (err.codigo==="cdn" || err.codigo==="cancelado")) throw err;
+    throw new Error("Não consegui ler este PDF ("+((err&&err.message)||"erro desconhecido")+
+      "). Se ele tiver senha ou estiver corrompido, peça outro arquivo — ou preencha manualmente.");
+  });
+}
+
+function lerArquivoDocumento(file, callbacks){
+  var nome = (file.name||"").toLowerCase();
+  var ehPdf = file.type==="application/pdf" || /\.pdf$/.test(nome);
+  var ehImagem = /^image\//.test(file.type||"") ||
+    /\.(jpe?g|png|webp|bmp|gif|tiff?)$/.test(nome);
+  if(ehPdf) return lerArquivoPdf(file, callbacks);
+  if(ehImagem) return lerArquivoImagem(file, callbacks);
+  return Promise.reject(new Error("Formato não suportado: "+(file.name||"arquivo")+
+    ". Envie PDF, JPEG, PNG, WebP, BMP ou GIF — ou preencha manualmente."));
+}
+</script>
+<script>
+"use strict";
+/* ============================================================
+   Leitura de documentos — interface (upload, revisão, aplicar)
+   ============================================================ */
+var docArquivos = [];        /* {id, file, url, status, progresso, leitura, parse, erro} */
+var docResultado = null;     /* parse mesclado */
+var docResumoLeitura = "";
+var docConfiancaMedia = null;
+var docLendo = false;
+var docCancelado = false;
+var docLeituraId = 0;
+var docProximoId = 1;
+
+var CONFIANCA_ROTULO = {"alto":"confiança alta","medio":"confiança média",
+  "baixo":"confiança baixa","nao-encontrado":"não encontrado"};
+var DIST_AMBIGUAS = [
+  ["enel-sem-uf","Enel — confirmar UF (SP fora; CE/RJ dentro)"],
+  ["cpfl-sem-uf","CPFL — confirmar qual (Piratininga SP fora)"],
+  ["edp-sem-uf","EDP — confirmar UF (SP ou ES)"],
+  ["energisa-sem-uf","Energisa — confirmar UF"],
+  ["equatorial-sem-uf","Equatorial — confirmar UF"]
+];
+var CAMPOS_REVISAO = [
+  {key:"distribuidora", label:"Distribuidora / UF", tipo:"distribuidora"},
+  {key:"ligacao", label:"Tipo de ligação", tipo:"segmentado", opcoes:[
+    ["mono","Monofásica (abate 30)"],["bi","Bifásica (abate 50)"],
+    ["tri","Trifásica (abate 100)"],["nao-sei","Não sei"]]},
+  {key:"consumos", label:"Histórico de consumo (kWh por mês)", tipo:"consumos", wide:true},
+  {key:"grupo", label:"Grupo / classe", tipo:"segmentado", opcoes:[
+    ["B1","B1 — residencial"],["B2","B2 — rural"],["B3","B3 — comercial / outros"],
+    ["A","Grupo A — alta tensão"],["B-optante","B optante / transformador próprio"],
+    ["nao-sei","Não sei"]]},
+  {key:"tarifaSocial", label:"Tarifa Social / desconto social", tipo:"simnao"},
+  {key:"tarifaBranca", label:"Tarifa Branca", tipo:"simnao"},
+  {key:"energiaReativa", label:"Energia reativa", tipo:"simnao"},
+  {key:"geracaoPropria", label:"Geração própria / compensação", tipo:"simnao"},
+  {key:"icms", label:"ICMS na fatura (%)", tipo:"icms"},
+  {key:"debito", label:"Débito aberto", tipo:"segmentado", opcoes:[
+    ["nao","Não"],["sim-com","Sim, com comprovante"],["sim-sem","Sim, sem comprovante"],
+    ["nao-sei","Não sei / confirmar"]]},
+  {key:"titularTipo", label:"Tipo de titular", tipo:"select", opcoes:[
+    ["","Não sei"],["PF","Pessoa física"],["PJ","Pessoa jurídica (empresa)"],
+    ["procurador","Procurador"],["condominio","Condomínio"],["igreja","Igreja / associação"]]},
+  {key:"cnpjSituacao", label:"Situação do CNPJ (se empresa)", tipo:"select", extra:true, opcoes:[
+    ["nao-sei","Não sei / confirmar"],["ativo","Ativo"],["baixado","Baixado"],
+    ["inativo","Inativo"],["inapto","Inapto"]]},
+  {key:"titularProblema", label:"Titular falecido ou sem assinatura digital?", tipo:"segmentado", extra:true, opcoes:[
+    ["nao-sei","Não sei / confirmar"],["nao","Não"],["falecido","Sim — falecido"],
+    ["sem-assinatura","Sim — sem assinatura digital"]]},
+  {key:"fatura", label:"Fatura completa e legível em mãos?", tipo:"select", opcoes:[
+    ["sim","Sim"],["incompleta","Incompleta / ilegível"],["desatualizada","Desatualizada"],
+    ["nao","Não tenho"],["","Não sei / confirmar"]]},
+  {key:"documento", label:"Documento do titular (frente e verso)?", tipo:"segmentado", opcoes:[
+    ["sim","Sim, completo"],["so-frente","Só a frente"],["falta-complementar","Falta complementar"],
+    ["nao","Não tenho"],["nao-sei","Não sei / confirmar"]]},
+  {key:"assinatura", label:"Assinatura / token concluído?", tipo:"segmentado", extra:true, opcoes:[
+    ["nao-sei","Não sei / confirmar"],["sim","Sim"],["nao","Não concluído"]]},
+  {key:"vencimento", label:"Vencimento (informativo)", tipo:"texto"},
+  {key:"emissao", label:"Emissão / leitura (informativo)", tipo:"texto"},
+  {key:"tensao", label:"Tensão nominal (informativo)", tipo:"texto"}
+];
+var OPCOES_SIMNAO = [["sim","Sim"],["nao","Não"],["nao-sei","Não sei / não encontrado"]];
+
+function formatarTamanho(bytes){
+  if(bytes<1024) return bytes+" B";
+  if(bytes<1024*1024) return Math.round(bytes/1024)+" KB";
+  return (bytes/(1024*1024)).toFixed(1).replace(".",",")+" MB";
+}
+function docStatus(html, ehErro){
+  var el = $("doc-status");
+  el.innerHTML = html || "";
+  el.classList.toggle("show", !!html);
+  el.classList.toggle("error", !!ehErro);
+}
+function docProgresso(fracao, rotulo){
+  var wrap = $("doc-progress-wrap");
+  if(fracao===null){ wrap.classList.remove("show"); return; }
+  wrap.classList.add("show");
+  $("doc-progress-bar").style.width = Math.round(Math.max(0,Math.min(1,fracao))*100)+"%";
+  $("doc-progress-label").textContent = rotulo || "";
+}
+function invalidarRevisao(){
+  docResultado = null;
+  $("doc-review").classList.add("hidden");
+  $("doc-text").textContent = "";
+  $("doc-text").classList.add("hidden");
+  $("btn-doc-text-toggle").setAttribute("aria-expanded","false");
+  $("btn-doc-text-toggle").textContent = "Mostrar texto extraído (mascarado — fica neste aparelho)";
+}
+function renderArquivos(){
+  var wrap = $("doc-files");
+  wrap.innerHTML = docArquivos.map(function(a){
+    var ehPdf = a.file.type==="application/pdf" || /\.pdf$/i.test(a.file.name||"");
+    var thumb = (!ehPdf && a.url)
+      ? '<img src="'+a.url+'" alt="">'
+      : '<div class="pdf-thumb" aria-hidden="true">PDF</div>';
+    return '<div class="file-card" id="file-card-'+a.id+'">'+thumb+
+      '<div class="fmeta"><div class="fname">'+esc(a.file.name||"arquivo")+'</div>'+
+      '<div class="fsub">'+formatarTamanho(a.file.size)+' · <span class="fstatus">'+esc(a.status)+'</span></div>'+
+      (a.qualidade ? '<div class="fsub"><b>'+esc(a.qualidade)+'</b></div>' : '')+
+      '<div class="fprog'+(a.progresso!==null&&a.progresso!==undefined?" show":"")+'">'+
+      '<div style="width:'+Math.round((a.progresso||0)*100)+'%"></div></div></div>'+
+      '<button type="button" class="fremove" data-remove-file="'+a.id+'" '+(docLendo?"disabled":"")+'>Remover</button></div>';
+  }).join("");
+  wrap.querySelectorAll("[data-remove-file]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      removerArquivo(Number(btn.getAttribute("data-remove-file")));
+    });
+  });
+  var pendentes = docArquivos.filter(function(a){ return !a.parse; }).length;
+  $("btn-doc-read").disabled = docLendo || !pendentes;
+  $("btn-doc-read").textContent = docLendo ? "Lendo as fotos…" :
+    (!docArquivos.length ? "Ler documento" :
+     (!pendentes ? "Fotos já lidas" :
+      (pendentes>1 ? "Ler "+pendentes+" fotos" : "Ler foto")));
+  $("btn-doc-cancel").classList.toggle("hidden", !docLendo);
+}
+function atualizarArquivo(a){
+  var card = $("file-card-"+a.id);
+  if(!card){ renderArquivos(); return; }
+  var st = card.querySelector(".fstatus");
+  if(st) st.textContent = a.status;
+  var prog = card.querySelector(".fprog");
+  if(prog){
+    prog.classList.toggle("show", a.progresso!==null && a.progresso!==undefined);
+    prog.firstElementChild.style.width = Math.round((a.progresso||0)*100)+"%";
+  }
+}
+function adicionarArquivos(lista){
+  if(docLendo){ toast("Aguarde a leitura terminar ou cancele para adicionar outras fotos."); return; }
+  var recusados = [];
+  var adicionados = 0;
+  Array.prototype.forEach.call(lista||[], function(file){
+    var nome = (file.name||"").toLowerCase();
+    var aceito = file.type==="application/pdf" || /^image\//.test(file.type||"") ||
+      /\.(pdf|jpe?g|png|webp|bmp|gif|tiff?|heic|heif)$/.test(nome);
+    if(!aceito){ recusados.push(file.name||"arquivo"); return; }
+    if(file.size > 30*1024*1024){ recusados.push((file.name||"arquivo")+" (maior que 30 MB)"); return; }
+    var ehPdf = file.type==="application/pdf" || /\.pdf$/.test(nome);
+    adicionados++;
+    docArquivos.push({
+      id:docProximoId++, file:file,
+      url:ehPdf ? null : URL.createObjectURL(file),
+      status:"aguardando leitura", progresso:null, leitura:null, parse:null, erro:""
+    });
+  });
+  renderArquivos();
+  if(recusados.length){
+    docStatus("<b>Não entrou:</b> "+esc(recusados.join(", "))+
+      ". Formatos aceitos: PDF, JPEG, PNG, WebP, BMP e GIF.", true);
+  }
+  if(adicionados){
+    /* foto primeiro: a leitura e o autocomplete comecam sozinhos */
+    setTimeout(lerDocumentos, 60);
+  }
+}
+function removerArquivo(id){
+  var idx = docArquivos.findIndex(function(a){ return a.id===id; });
+  if(idx<0) return;
+  if(docArquivos[idx].url) URL.revokeObjectURL(docArquivos[idx].url);
+  docArquivos.splice(idx,1);
+  renderArquivos();
+  if(docArquivos.some(function(a){ return a.parse; })){
+    atualizarResultadoParcial(true);
+    docStatus("Foto removida — autocomplete recalculado com as fotos restantes.");
+  } else {
+    invalidarRevisao();
+    docStatus(docArquivos.length ? "Foto removida."
+      : "Nenhuma foto selecionada. Fotografe a conta para identificar.");
+  }
+}
+function limparDocumentos(silencioso){
+  docLeituraId++;
+  docCancelado = true;
+  docLendo = false;
+  encerrarOcr();
+  docArquivos.forEach(function(a){ if(a.url) URL.revokeObjectURL(a.url); });
+  docArquivos = [];
+  docResumoLeitura = "";
+  docConfiancaMedia = null;
+  docConfirmados = {};
+  invalidarRevisao();
+  var input = $("doc-input");
+  if(input) input.value = "";
+  docProgresso(null);
+  renderArquivos();
+  if(!silencioso){
+    docStatus("Documentos, imagens e texto extraído <b>apagados da memória desta página</b>. Nada ficou salvo.");
+    toast("Documentos e texto apagados.");
+  } else {
+    docStatus("");
+  }
+}
+
+function qualidadeFoto(a){
+  if(!a.parse) return "";
+  var p = a.parse, c = p.campos;
+  if(p.classificacao==="outro"){
+    return "Classificado como outro documento — ignorado. Se era a conta, a foto está borrada/cortada: "+
+      "refotografe a fatura inteira, focando no histórico de consumo (tabela de meses) e no topo com a distribuidora.";
+  }
+  if(p.classificacao==="documento-pessoal"){
+    return "Documento pessoal — presença registrada, dados não lidos.";
+  }
+  var conf = a.leitura ? a.leitura.confianca : null;
+  var brilho = a.leitura ? a.leitura.brilho : null;
+  var faltam = [];
+  if(!(c.consumos.valor && c.consumos.valor.length>=3)) faltam.push("histórico de consumo");
+  if(c.ligacao.valor==="nao-sei") faltam.push("tipo de ligação");
+  if(c.icms.valor===null) faltam.push("ICMS");
+  if(conf===null) return "Conta de luz · nítida (texto embutido do PDF).";
+  if(brilho!==null && brilho!==undefined && brilho<105){
+    return "Conta de luz · foto escura — refotografe com mais luz, sem sombra sobre a fatura.";
+  }
+  if(conf<60){
+    return "Conta de luz · foto borrada/qualidade baixa ("+Math.round(conf)+
+      "%) — aproxime, foque no texto e refotografe"+
+      (faltam.length ? " (falta: "+faltam.join(", ")+")" : "")+".";
+  }
+  if(faltam.length){
+    return "Conta de luz · foto cortada/incompleta — falta "+faltam.join(", ")+
+      "; fotografe esse bloco da fatura.";
+  }
+  return "Conta de luz · foto "+(conf>=80?"nítida":"legível")+" ("+Math.round(conf)+"%).";
+}
+function descreverLeitura(a){
+  var l = a.leitura;
+  if(!l) return a.status;
+  if(l.fonte==="pdf-texto") return "texto embutido do PDF lido ("+(l.paginas||1)+" pág.)";
+  if(l.fonte==="pdf-ocr") return "PDF escaneado lido com OCR · confiança "+Math.round(l.confianca||0)+"%";
+  if(l.fonte==="pdf-misto") return "PDF lido (texto embutido + OCR) · confiança "+Math.round(l.confianca||0)+"%";
+  return "foto lida com OCR · confiança "+Math.round(l.confianca||0)+"% · melhor tentativa: "+(l.tentativa||"—");
+}
+
+function atualizarResultadoParcial(final){
+  var lidos = docArquivos.filter(function(a){ return a.parse; });
+  if(!lidos.length) return null;
+  docResultado = mesclarParse(lidos.map(function(a){ return a.parse; }));
+  var confs = lidos.map(function(a){ return a.leitura.confianca; })
+    .filter(function(c){ return c!==null && c!==undefined; });
+  docConfiancaMedia = confs.length
+    ? confs.reduce(function(x,y){return x+y;},0)/confs.length : null;
+  docResumoLeitura = lidos.map(function(a){ return descreverLeitura(a); }).join(" · ");
+  if(docResultado) renderRevisao();
+  return docResultado;
+}
+function camposEncontrados(){
+  if(!docResultado) return 0;
+  var c = docResultado.campos;
+  return CAMPOS_CRITICOS.filter(function(k){
+    var campo = c[k];
+    if(!campo) return false;
+    return Array.isArray(campo.valor) ? campo.valor.length>0 :
+      (campo.valor!=="" && campo.valor!==null && campo.valor!=="nao-sei");
+  }).length;
+}
+function lerDocumentos(){
+  if(docLendo) return;
+  var fila = docArquivos.filter(function(a){ return !a.parse; });
+  if(!fila.length){
+    if(docArquivos.length) toast("Estas fotos já foram lidas — adicione outra foto ou veja o autocomplete abaixo.");
+    return;
+  }
+  docLendo = true;
+  docCancelado = false;
+  var leituraId = ++docLeituraId;
+  renderArquivos();
+  docStatus("Lendo as fotos neste aparelho… os campos se preenchem sozinhos conforme cada foto termina.");
+  docProgresso(0, "Começando…");
+
+  var total = fila.length;
+  var indice = 0;
+  var falhas = [];
+
+  function proximo(){
+    if(leituraId !== docLeituraId) return; /* cancelado/limpo */
+    if(docCancelado || indice >= total){
+      finalizar();
+      return;
+    }
+    var a = fila[indice];
+    a.status = "lendo foto "+(indice+1)+" de "+total+"…"; a.progresso = 0; a.erro = "";
+    atualizarArquivo(a);
+    lerArquivoDocumento(a.file, {
+      cancelado:function(){ return docCancelado || leituraId!==docLeituraId; },
+      onStatus:function(msg){
+        if(leituraId!==docLeituraId) return;
+        a.status = "foto "+(indice+1)+" de "+total+": "+msg; atualizarArquivo(a);
+        docProgresso((indice + (a.progresso||0))/total,
+          "Lendo foto "+(indice+1)+" de "+total+" — "+msg);
+      },
+      onProgresso:function(p){
+        if(leituraId!==docLeituraId) return;
+        a.progresso = p; atualizarArquivo(a);
+        docProgresso((indice+p)/total,
+          "Lendo foto "+(indice+1)+" de "+total+" · "+Math.round(((indice+p)/total)*100)+"%");
+      }
+    }).then(function(leitura){
+      if(leituraId!==docLeituraId) return;
+      a.leitura = leitura;
+      a.parse = parseDocumento(leitura.texto, {confiancaOCR:leitura.confianca});
+      a.parse.origem = a.file.name || "foto";
+      a.qualidade = qualidadeFoto(a);
+      a.progresso = 1;
+      a.status = descreverLeitura(a);
+      atualizarResultadoParcial(false);
+      renderArquivos();
+      docStatus("Foto "+(indice+1)+" de "+total+" lida — <b>"+camposEncontrados()+
+        " de "+CAMPOS_CRITICOS.length+" campos críticos</b> preenchidos pela imagem até agora.");
+      indice++;
+      proximo();
+    }).catch(function(err){
+      if(leituraId!==docLeituraId) return;
+      if(err && err.codigo==="cancelado"){ finalizar(); return; }
+      a.erro = (err && err.message) || "Falha ao ler o arquivo.";
+      a.status = "não foi possível ler esta foto";
+      a.qualidade = "Foto ignorada — o restante continua aproveitável. Tente refotografar ou preencher manualmente.";
+      a.progresso = null;
+      renderArquivos();
+      falhas.push(a.erro);
+      indice++;
+      proximo();
+    });
+  }
+
+  function finalizar(){
+    if(leituraId!==docLeituraId) return;
+    docLendo = false;
+    docProgresso(null);
+    renderArquivos();
+    if(docCancelado){
+      docCancelado = false;
+      docStatus("Leitura cancelada. O que já foi lido continua aproveitável abaixo; você pode adicionar fotos ou preencher manualmente.");
+      return;
+    }
+    var resultado = atualizarResultadoParcial(true);
+    if(!resultado){
+      var soOutros = docArquivos.some(function(a){
+        return a.parse && a.parse.classificacao==="outro";
+      });
+      docStatus(soOutros
+        ? "<b>Isso não parece uma conta de luz</b> (classificado como outro documento e ignorado). Fotografe a fatura — frente e histórico de consumo."
+        : "<b>Não consegui ler o(s) documento(s).</b> "+esc(falhas.join(" "))+
+          " Você pode tentar outra foto/PDF ou preencher a triagem manualmente — nada foi travado.", true);
+      return;
+    }
+    if(talvezVereditoAutomatico()) return;
+    var pend = pendentesConfirmacao();
+    var msg = "<b>Autocomplete pronto.</b> "+
+      (pend.criticos.length || pend.extras.length
+        ? "Confirme só os itens destacados abaixo (1 toque) e toque em <b>Ver veredito</b>."
+        : "Toque em <b>Ver veredito</b>.");
+    if(falhas.length) msg += " Uma foto não pôde ser lida e foi ignorada: "+esc(falhas.join(" "));
+    docStatus(msg, !!falhas.length);
+    $("doc-review").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  proximo();
+}
+
+/* ---------- revisão editável ---------- */
+function opcoesDistribuidoraRevisao(selecionado){
+  var html = '<option value="">Não sei / confirmar</option>';
+  DIST_AMBIGUAS.forEach(function(o){
+    html += '<option value="'+o[0]+'"'+(selecionado===o[0]?" selected":"")+'>'+esc(o[1])+"</option>";
+  });
+  var regioes = [];
+  DISTRIBUIDORAS.forEach(function(d){ if(regioes.indexOf(d.regiao)<0) regioes.push(d.regiao); });
+  regioes.forEach(function(r){
+    html += '<optgroup label="Atendidas — '+esc(r)+'">';
+    DISTRIBUIDORAS.filter(function(d){return d.regiao===r;}).forEach(function(d){
+      html += '<option value="'+d.id+'"'+(selecionado===d.id?" selected":"")+'>'+esc(distLabel(d))+"</option>";
+    });
+    html += "</optgroup>";
+  });
+  html += '<optgroup label="Não atendidas (APN dez/2026)">';
+  NAO_ATENDIDAS.forEach(function(d){
+    html += '<option value="'+d.id+'"'+(selecionado===d.id?" selected":"")+'>'+esc(distLabel(d))+" — não atendida</option>";
+  });
+  html += '</optgroup><option value="outra"'+(selecionado==="outra"?" selected":"")+'>Outra / não sei</option>';
+  return html;
+}
+function valorRevisao(def){
+  if(def.extra) return {valor:def.opcoes[0][0], confianca:"nao-encontrado", fonte:"",
+    nota:"Não vem do documento — confirme aqui ou no formulário."};
+  var c = docResultado.campos[def.key];
+  return c || {valor:"", confianca:"nao-encontrado", fonte:"", nota:""};
+}
+var docConfirmados = {};
+var CAMPOS_CRITICOS = ["distribuidora","ligacao","consumos","grupo",
+  "tarifaSocial","tarifaBranca","energiaReativa","geracaoPropria"];
+function rotuloCampo(key){
+  for(var i=0;i<CAMPOS_REVISAO.length;i++){
+    if(CAMPOS_REVISAO[i].key===key) return CAMPOS_REVISAO[i].label;
+  }
+  return key;
+}
+function blocosFaltantes(){
+  if(!docResultado) return [];
+  var c = docResultado.campos, pedidos = [];
+  var consumos = c.consumos && c.consumos.valor ? c.consumos.valor : [];
+  if(consumos.length<3){
+    pedidos.push("falta o histórico de consumo — fotografe a parte da tabela de meses (kWh por mês) da fatura");
+  }
+  if(!c.distribuidora || !c.distribuidora.valor || /sem-uf/.test(c.distribuidora.valor)){
+    pedidos.push("falta confirmar a distribuidora/UF — fotografe o topo da fatura, onde fica o nome da distribuidora");
+  }
+  if(!c.ligacao || c.ligacao.valor==="nao-sei"){
+    pedidos.push("falta o tipo de ligação — fotografe o bloco de dados da conta (mono/bi/trifásica)");
+  }
+  if(!c.grupo || c.grupo.valor==="nao-sei"){
+    pedidos.push("falta a classe/grupo — fotografe o bloco de classificação tarifária (B1/B2/B3)");
+  }
+  if(!c.icms || c.icms.valor===null){
+    pedidos.push("falta o ICMS — fotografe o bloco de tributos/alíquotas da fatura");
+  }
+  return pedidos;
+}
+function pendentesConfirmacao(){
+  if(!docResultado) return {criticos:[], extras:[]};
+  var c = docResultado.campos;
+  var criticos = CAMPOS_CRITICOS.filter(function(k){
+    if(docConfirmados[k]) return false;
+    var campo = c[k];
+    if(!campo) return true;
+    if(k==="consumos") return !(campo.valor && campo.valor.length>=6) || campo.confianca!=="alto";
+    if(k==="distribuidora") return campo.confianca!=="alto" || !campo.valor || /sem-uf/.test(campo.valor);
+    return campo.confianca!=="alto";
+  });
+  var extras = [];
+  function valorAtual(id){
+    var el = document.getElementById(id);
+    return el ? el.value : "";
+  }
+  if(valorAtual("rev-debito")==="nao-sei" && !docConfirmados.debito) extras.push("debito");
+  if(["nao-sei",""].indexOf(valorAtual("rev-documento"))>=0 && !docConfirmados.documento) extras.push("documento");
+  if(valorAtual("rev-assinatura")==="nao-sei" && !docConfirmados.assinatura) extras.push("assinatura");
+  if(valorAtual("rev-titularProblema")==="nao-sei" && !docConfirmados.titularProblema) extras.push("titularProblema");
+  if(valorAtual("rev-titularTipo")==="PJ" && valorAtual("rev-cnpjSituacao")==="nao-sei") extras.push("cnpjSituacao");
+  return {criticos:criticos, extras:extras};
+}
+function atualizarCaixaConfirmacao(vereditoAutomatico){
+  var box = $("doc-confirm-box");
+  if(!box || !docResultado) return;
+  var pend = pendentesConfirmacao();
+  var pedidos = blocosFaltantes();
+  box.classList.remove("hidden","ok");
+  if(vereditoAutomatico){
+    box.classList.add("ok");
+    box.innerHTML = "<b>Veredito gerado direto pelas fotos</b> — os campos críticos estavam em confiança alta. "+
+      "Ele está na aba Triagem; aqui embaixo fica o que foi lido, para corrigir se precisar."+
+      (pedidos.length ? "<ul>"+pedidos.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>" : "");
+    return;
+  }
+  if(!pend.criticos.length && !pend.extras.length){
+    box.classList.add("ok");
+    box.innerHTML = "<b>Tudo confirmado.</b> Toque em <b>Ver veredito</b> — nenhum campo crítico ficou em confiança baixa.";
+    return;
+  }
+  var itens = pend.criticos.map(function(k){
+    return "<li><b>"+esc(rotuloCampo(k))+"</b> — confira a sugestão da foto e confirme com 1 toque.</li>";
+  }).concat(pend.extras.map(function(k){
+    return "<li><b>"+esc(rotuloCampo(k))+"</b> — a foto não decide isto; escolha tocando.</li>";
+  })).concat(pedidos.map(function(p){
+    return "<li>Refoto: "+esc(p)+".</li>";
+  }));
+  box.innerHTML = "<b>Confirme só isto ("+(pend.criticos.length+pend.extras.length)+" item(ns))</b> — "+
+    "o resto já foi aceito automaticamente pela foto. Nunca aprovamos com campo crítico em confiança baixa sem a sua confirmação."+
+    "<ul>"+itens.join("")+"</ul>";
+}
+function renderRevisao(){
+  if(!docResultado) return;
+  var campos = docResultado.campos;
+  var encontrados = CAMPOS_REVISAO.filter(function(def){
+    if(def.extra) return false;
+    var c = campos[def.key];
+    if(!c) return false;
+    return Array.isArray(c.valor) ? c.valor.length>0 :
+      (c.valor!=="" && c.valor!==null && c.valor!=="nao-sei");
+  }).length;
+
+  var qualidade = $("doc-quality");
+  var tipoTexto = docResultado.tipo==="conta" ? "conta de luz identificada" :
+    docResultado.tipo==="documento-pessoal" ? "documento pessoal identificado (dados não extraídos)" :
+    "documento não classificado com certeza — confira os campos";
+  var confTexto = docConfiancaMedia===null
+    ? "texto embutido do PDF (sem OCR)"
+    : "confiança média do OCR: <b>"+Math.round(docConfiancaMedia)+"%</b>";
+  var pedidos = blocosFaltantes();
+  var baixa = (docConfiancaMedia!==null && docConfiancaMedia<70) || pedidos.length>0;
+  qualidade.className = "quality"+(baixa?" low":"");
+  qualidade.innerHTML = "<b>"+esc(tipoTexto)+"</b> · "+confTexto+" · "+
+    encontrados+" campo(s) preenchidos pela imagem."+
+    (docResultado.outros ? "<br>"+docResultado.outros+" arquivo(s) classificados como “outro” foram ignorados." : "")+
+    "<br>"+esc(docResumoLeitura)+
+    (pedidos.length ? "<br><b>Para completar pelas fotos:</b> "+pedidos.map(esc).join("; ")+
+      ". Aproxime, foque no bloco que falta, evite sombra/reflexo — ou peça o PDF do app da distribuidora. "+
+      "Você também pode confirmar/corrigir tocando nos campos abaixo." : "");
+
+  $("doc-review-fields").innerHTML = CAMPOS_REVISAO.map(function(def){
+    var c = valorRevisao(def);
+    var controle = "";
+    if(def.tipo==="distribuidora"){
+      controle = '<input type="text" class="dist-search" id="rev-dist-busca" placeholder="Buscar distribuidora…" aria-label="Buscar distribuidora">'+
+        '<select id="rev-'+def.key+'" aria-label="'+esc(def.label)+'">'+
+        opcoesDistribuidoraRevisao(c.valor)+"</select>";
+    } else if(def.tipo==="segmentado" || def.tipo==="simnao"){
+      var opcoesSeg = def.tipo==="simnao" ? OPCOES_SIMNAO : def.opcoes;
+      controle = '<input type="hidden" id="rev-'+def.key+'" value="'+esc(c.valor||"")+'">'+
+        '<div class="seg" role="group" aria-label="'+esc(def.label)+'">'+
+        opcoesSeg.map(function(o){
+          var classe = (o[0]==="sim" && def.tipo==="simnao") ? "bad" :
+            (o[0]==="nao-sei" ? "warn" : "");
+          return '<button type="button" class="'+classe+'" data-rev-seg="'+def.key+
+            '" data-rev-valor="'+o[0]+'" aria-pressed="'+(String(c.valor)===o[0]?"true":"false")+'">'+
+            esc(o[1])+"</button>";
+        }).join("")+"</div>";
+    } else if(def.tipo==="select"){
+      controle = '<select id="rev-'+def.key+'" aria-label="'+esc(def.label)+'">'+
+        def.opcoes.map(function(o){
+          return '<option value="'+o[0]+'"'+(String(c.valor)===o[0]?" selected":"")+'>'+esc(o[1])+"</option>";
+        }).join("")+"</select>";
+    } else if(def.tipo==="consumos"){
+      var vals = Array.isArray(c.valor) ? c.valor : [];
+      controle = '<div class="chips" id="rev-consumos-chips"></div>'+
+        '<textarea id="rev-consumos" aria-label="'+esc(def.label)+
+        '" placeholder="Ex.: 150, 160, 170, 145, 155, 165">'+esc(vals.join(", "))+"</textarea>"+
+        '<p class="rsource" id="rev-consumos-resumo"></p>';
+    } else if(def.tipo==="icms"){
+      controle = '<input type="number" id="rev-icms" inputmode="decimal" min="0" max="100" step="0.1" '+
+        'aria-label="'+esc(def.label)+'" placeholder="Ex.: 18" value="'+
+        (c.valor===null||c.valor===undefined?"":esc(c.valor))+'">'+
+        '<label class="checkline" for="rev-icms-unknown">'+
+        '<input type="checkbox" id="rev-icms-unknown" '+(c.valor===null||c.valor===undefined?"checked":"")+
+        '> Não sei / não consta</label>';
+    } else {
+      controle = '<input type="text" id="rev-'+def.key+'" aria-label="'+esc(def.label)+
+        '" value="'+esc(c.valor||"")+'" placeholder="não identificado">';
+    }
+    var fonte = c.fonte ? '<p class="rsource"><b>Trecho de origem (mascarado):</b> “'+esc(c.fonte)+'”</p>' : "";
+    var origem = c.origem ? '<p class="rsource"><b>Veio de:</b> '+esc(c.origem)+"</p>" : "";
+    var nota = c.nota ? '<p class="rsource">'+esc(c.nota)+"</p>" : "";
+    var selo = c.confianca==="alto"
+      ? '<span class="aceito">✓ aceito automaticamente</span>'
+      : '<span class="conf '+c.confianca+'">'+CONFIANCA_ROTULO[c.confianca]+'</span>';
+    var confirmar = (c.confianca==="medio" && !docConfirmados[def.key])
+      ? '<button type="button" class="confirm-btn" data-confirm-field="'+def.key+'">Confirmar sugestão</button>'
+      : "";
+    return '<div class="review-field conf-'+c.confianca+(docConfirmados[def.key]?" confirmado":"")+
+      (def.wide?" wide":"")+'" id="rev-field-'+def.key+'">'+
+      '<div class="rhead"><span class="rlabel">'+esc(def.label)+'</span>'+selo+'</div>'+
+      controle+fonte+origem+nota+confirmar+"</div>";
+  }).join("");
+
+  /* segmentados de 1 toque */
+  $("doc-review-fields").querySelectorAll("[data-rev-seg]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-rev-seg");
+      var valor = btn.getAttribute("data-rev-valor");
+      $("rev-"+key).value = valor;
+      $("doc-review-fields").querySelectorAll('[data-rev-seg="'+key+'"]').forEach(function(b){
+        b.setAttribute("aria-pressed", b===btn ? "true" : "false");
+      });
+      if(valor!=="nao-sei") docConfirmados[key] = true;
+      var campoEl = $("rev-field-"+key);
+      if(campoEl) campoEl.classList.add("confirmado");
+      atualizarCaixaConfirmacao(false);
+    });
+  });
+  $("doc-review-fields").querySelectorAll("[data-confirm-field]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-confirm-field");
+      docConfirmados[key] = true;
+      btn.remove();
+      var campoEl = $("rev-field-"+key);
+      if(campoEl) campoEl.classList.add("confirmado");
+      atualizarCaixaConfirmacao(false);
+      toast(rotuloCampo(key)+" confirmado.");
+    });
+  });
+  /* busca de distribuidora */
+  var buscaDist = $("rev-dist-busca");
+  if(buscaDist){
+    buscaDist.addEventListener("input", function(){
+      var q = normalizarTexto(this.value.trim());
+      var sel = $("rev-distribuidora");
+      Array.prototype.forEach.call(sel.options, function(opt){
+        opt.hidden = !!q && normalizarTexto(opt.textContent).indexOf(q)<0;
+      });
+    });
+    $("rev-distribuidora").addEventListener("change", function(){
+      if(this.value && !/sem-uf/.test(this.value)) docConfirmados.distribuidora = true;
+      atualizarCaixaConfirmacao(false);
+    });
+  }
+  /* chips do histórico */
+  function renderChips(){
+    var vals = parseConsumos($("rev-consumos").value);
+    $("rev-consumos-chips").innerHTML = vals.length ? vals.map(function(v,i){
+      return '<span class="chip"><input type="number" inputmode="decimal" value="'+v+
+        '" data-chip-index="'+i+'" aria-label="Consumo do mês '+(i+1)+' em kWh"> kWh'+
+        '<button type="button" data-chip-remove="'+i+'" aria-label="Remover mês '+(i+1)+'">×</button></span>';
+    }).join("") : '<span class="rsource">Nenhum mês lido ainda — fotografe a tabela de histórico ou digite os valores.</span>';
+    $("rev-consumos-chips").querySelectorAll("[data-chip-remove]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var idx = Number(btn.getAttribute("data-chip-remove"));
+        var atuais = parseConsumos($("rev-consumos").value);
+        atuais.splice(idx,1);
+        $("rev-consumos").value = atuais.join(", ");
+        docConfirmados.consumos = true;
+        atualizarResumoConsumos();
+      });
+    });
+    $("rev-consumos-chips").querySelectorAll("[data-chip-index]").forEach(function(inp){
+      inp.addEventListener("change", function(){
+        var idx = Number(inp.getAttribute("data-chip-index"));
+        var atuais = parseConsumos($("rev-consumos").value);
+        var novo = parseFloat(inp.value);
+        if(!isNaN(novo) && novo>=0) atuais[idx] = novo;
+        $("rev-consumos").value = atuais.join(", ");
+        docConfirmados.consumos = true;
+        atualizarResumoConsumos();
+      });
+    });
+  }
+  function atualizarResumoConsumos(){
+    var vals = parseConsumos($("rev-consumos").value);
+    var el = $("rev-consumos-resumo");
+    renderChips();
+    if(!vals.length){ el.textContent = "Nenhum mês informado — a média não pode ser calculada."; return; }
+    var soma = vals.reduce(function(a,b){return a+b;},0);
+    el.innerHTML = vals.length+" mês(es) · soma <b>"+fmtInt(soma)+" kWh</b> · média bruta <b>"+
+      fmt1(soma/vals.length)+" kWh/mês</b>. Toque num chip para corrigir/remover um mês.";
+  }
+  $("rev-consumos").addEventListener("input", atualizarResumoConsumos);
+  atualizarResumoConsumos();
+  $("doc-text").textContent = docResultado.textoMascarado ||
+    "(Documento pessoal: o texto não é exibido para proteger os dados. Só a presença e a legibilidade foram registradas.)";
+  $("doc-review").classList.remove("hidden");
+  atualizarCaixaConfirmacao(false);
+}
+
+function estadoDaRevisao(){
+  lerFormulario();
+  var operador = state.operator, codigo = state.code;
+  var dist = $("rev-distribuidora").value;
+  var ambigua = DIST_AMBIGUAS.some(function(o){ return o[0]===dist; });
+  var novo = {};
+  Object.keys(state).forEach(function(k){ novo[k] = state[k]; });
+  novo.distributor = ambigua ? "outra" : dist;
+  novo.connection = $("rev-ligacao").value;
+  novo.consumos = $("rev-consumos").value;
+  novo.group = $("rev-grupo").value;
+  novo.tarifaSocial = $("rev-tarifaSocial").value;
+  novo.tarifaBranca = $("rev-tarifaBranca").value;
+  novo.energiaReativa = $("rev-energiaReativa").value;
+  novo.geracaoPropria = $("rev-geracaoPropria").value;
+  novo.icmsUnknown = $("rev-icms-unknown").checked;
+  novo.icms = novo.icmsUnknown ? "" : $("rev-icms").value;
+  novo.debito = $("rev-debito").value;
+  novo.titularTipo = $("rev-titularTipo").value;
+  novo.cnpjSituacao = novo.titularTipo==="PJ" ? $("rev-cnpjSituacao").value : "";
+  var problema = $("rev-titularProblema").value;
+  novo.titularProblema = problema==="nao-sei" ? "" : problema;
+  novo.fatura = $("rev-fatura").value;
+  var documento = $("rev-documento").value;
+  novo.documento = documento==="nao-sei" ? "" : documento;
+  var assinatura = $("rev-assinatura").value;
+  novo.assinatura = assinatura==="nao-sei" ? "" : assinatura;
+  novo.operator = operador;
+  novo.code = codigo;
+  novo._distAmbigua = ambigua;
+  return novo;
+}
+function aplicarRevisao(identificarAgora){
+  if(!docResultado) return;
+  var novo = estadoDaRevisao();
+  var ambigua = novo._distAmbigua;
+  delete novo._distAmbigua;
+  Object.keys(novo).forEach(function(k){ state[k] = novo[k]; });
+  escreverFormulario();
+  $("tab-triagem").click();
+  if(ambigua){
+    toast("Distribuidora sem UF confirmada — entrou como “outra/não sei” (incerto). Confirme a UF.");
+  }
+  if(identificarAgora){
+    setTimeout(function(){ identificar(true); }, 60);
+  } else {
+    toast("Formulário preenchido a partir das fotos — confira e toque em Identificar conta.");
+  }
+}
+/* caminho só-foto: críticos em confiança alta vão direto ao veredito
+   (reprovação clara sai na hora; aprovação exige os extras confirmados) */
+function talvezVereditoAutomatico(){
+  if(!docResultado || docResultado.tipo==="documento-pessoal") return false;
+  var pend = pendentesConfirmacao();
+  var preview = evaluate(estadoDaRevisao());
+  /* reprovação fundamentada em campo de confiança alta sai direto,
+     mesmo que outro item ainda precise de confirmação */
+  var c = docResultado.campos;
+  var failFundamentado = preview.items.some(function(i){
+    if(i.status!=="fail") return false;
+    if(i.nome==="Consumo (média líquida)"){
+      return c.consumos.confianca==="alto" && c.ligacao.confianca==="alto";
+    }
+    if(i.nome==="Cobertura") return c.distribuidora.confianca==="alto";
+    if(i.nome==="Grupo / classe") return c.grupo.confianca==="alto";
+    var beneficio = BENEFICIOS.filter(function(b){ return b.nome===i.nome; })[0];
+    if(beneficio) return c[beneficio.field] && c[beneficio.field].confianca==="alto";
+    return false;
+  });
+  if(pend.criticos.length && !failFundamentado) return false;
+  if(preview.verdict==="fail" || !pend.extras.length){
+    atualizarCaixaConfirmacao(true);
+    docStatus("<b>Identificado só pelas fotos.</b> Veredito gerado direto — veja na aba Triagem. "+
+      "O que foi lido continua aqui embaixo para corrigir se precisar.");
+    aplicarRevisao(true);
+    return true;
+  }
+  return false;
+}
+
+/* ---------- teste sintético do extrator ---------- */
+function rodarTesteExtrator(){
+  var texto = [
+    "CEMIG DISTRIBUICAO S.A. - Conta de Energia Eletrica",
+    "Titular: CLIENTE DE TESTE   CPF: 123.456.789-09",
+    "Instalacao: 1234567890   Vencimento: 20/01/2027   Emissao: 05/01/2027",
+    "Classe: B1 Residencial   Tipo de ligacao: Trifasica   Tensao nominal: 220 V",
+    "Historico de consumo (kWh)",
+    "JUL/2026 180 kWh", "AGO/2026 180 kWh", "SET/2026 180 kWh",
+    "OUT/2026 180 kWh", "NOV/2026 180 kWh", "DEZ/2026 180 kWh",
+    "ICMS aliquota 18 %   PIS 1,65 %",
+    "Total a pagar R$ 210,00"
+  ].join("\n");
+  var parse = parseDocumento(texto, {});
+  var mascaradoOk = parse.textoMascarado.indexOf("123.456")<0 &&
+    parse.textoMascarado.indexOf("1234567890")<0;
+  var estadoTeste = casoBase({
+    distributor:parse.campos.distribuidora.valor,
+    connection:parse.campos.ligacao.valor,
+    consumos:(parse.campos.consumos.valor||[]).join(", "),
+    group:parse.campos.grupo.valor,
+    icms:String(parse.campos.icms.valor)
+  });
+  var resultado = evaluate(estadoTeste);
+  var frase = fraseVeredito(resultado);
+  var checagens = [
+    ["Distribuidora Cemig-MG", parse.campos.distribuidora.valor==="cemig-mg"],
+    ["Ligação trifásica", parse.campos.ligacao.valor==="tri"],
+    ["Histórico 6 × 180 kWh", (parse.campos.consumos.valor||[]).length===6],
+    ["Grupo B1", parse.campos.grupo.valor==="B1"],
+    ["ICMS 18%", parse.campos.icms.valor===18],
+    ["CPF e instalação mascarados", mascaradoOk],
+    ["Veredito NÃO PASSA (80 líquidos)", resultado.verdict==="fail"],
+    ["Frase “Não passa, porque a média líquida é 80…”",
+      frase.indexOf("Não passa, porque a média líquida é 80")===0]
+  ];
+  var acertos = checagens.filter(function(c){return c[1];}).length;
+  var box = $("parsertestout");
+  box.classList.add("show");
+  box.innerHTML = "<p style='font-weight:900;margin:0 0 8px'>"+acertos+"/"+checagens.length+
+    " conferências do extrator</p><ul>"+
+    checagens.map(function(c){
+      return "<li>"+esc(c[0])+" "+(c[1]?'<span class="pass-t">✓</span>':'<span class="fail-t">✗ DIVERGE</span>')+"</li>";
+    }).join("")+"</ul><p style='color:var(--muted);font-size:14px'>"+esc(frase)+"</p>";
+  toast(acertos+"/"+checagens.length+" conferências do extrator.");
+  return {acertos:acertos, total:checagens.length, frase:frase, parse:parse};
+}
+
+/* ---------- eventos ---------- */
+function iniciarLeituraDocumentos(){
+  var input = $("doc-input");
+  if(!input) return;
+  $("btn-doc-pick").addEventListener("click", function(){ input.click(); });
+  var camera = $("doc-camera");
+  if(camera){
+    $("btn-doc-camera").addEventListener("click", function(){ camera.click(); });
+    camera.addEventListener("change", function(){
+      adicionarArquivos(camera.files);
+      camera.value = "";
+    });
+  }
+  input.addEventListener("change", function(){
+    adicionarArquivos(input.files);
+    input.value = "";
+  });
+  var dz = $("dropzone");
+  ["dragenter","dragover"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){
+      e.preventDefault(); dz.classList.add("drag");
+    });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){
+      e.preventDefault(); dz.classList.remove("drag");
+    });
+  });
+  dz.addEventListener("drop", function(e){
+    if(e.dataTransfer && e.dataTransfer.files.length){
+      adicionarArquivos(e.dataTransfer.files);
+    }
+  });
+  document.addEventListener("paste", function(e){
+    if(!$("view-doc").classList.contains("active")) return;
+    var arquivos = e.clipboardData && e.clipboardData.files;
+    if(arquivos && arquivos.length) adicionarArquivos(arquivos);
+  });
+  $("btn-doc-read").addEventListener("click", lerDocumentos);
+  $("btn-doc-cancel").addEventListener("click", function(){
+    /* invalida a leitura atual e destrava a interface na hora;
+       o worker de OCR é encerrado e recriado na próxima leitura */
+    docLeituraId++;
+    docCancelado = false;
+    docLendo = false;
+    encerrarOcr();
+    docArquivos.forEach(function(a){
+      if(!a.parse){ a.status = "leitura cancelada"; a.progresso = null; }
+    });
+    docProgresso(null);
+    renderArquivos();
+    docStatus("Leitura cancelada. Os arquivos continuam aqui — você pode ler de novo, remover ou preencher manualmente.");
+  });
+  $("btn-doc-clear").addEventListener("click", function(){ limparDocumentos(false); });
+  $("btn-doc-apply").addEventListener("click", function(){ aplicarRevisao(true); });
+  $("btn-doc-apply-only").addEventListener("click", function(){ aplicarRevisao(false); });
+  $("btn-doc-sem-beneficios").addEventListener("click", function(){
+    ["tarifaSocial","tarifaBranca","energiaReativa","geracaoPropria"].forEach(function(k){
+      var el = $("rev-"+k);
+      if(el) el.value = "nao";
+      docConfirmados[k] = true;
+      document.querySelectorAll('[data-rev-seg="'+k+'"]').forEach(function(b){
+        b.setAttribute("aria-pressed",
+          b.getAttribute("data-rev-valor")==="nao" ? "true" : "false");
+      });
+      var campoEl = $("rev-field-"+k);
+      if(campoEl) campoEl.classList.add("confirmado");
+    });
+    atualizarCaixaConfirmacao(false);
+    toast("Benefícios confirmados como “não” — vale a sua conferência na fatura.");
+  });
+  $("btn-doc-text-toggle").addEventListener("click", function(){
+    var pre = $("doc-text");
+    var mostrar = pre.classList.contains("hidden");
+    pre.classList.toggle("hidden", !mostrar);
+    this.setAttribute("aria-expanded", mostrar?"true":"false");
+    this.textContent = mostrar
+      ? "Ocultar texto extraído"
+      : "Mostrar texto extraído (mascarado — fica neste aparelho)";
+  });
+  var btnTeste = $("btn-parsertest");
+  if(btnTeste) btnTeste.addEventListener("click", rodarTesteExtrator);
+  renderArquivos();
+}
+if(typeof document!=="undefined" && document.getElementById("doc-input")){
+  iniciarLeituraDocumentos();
+}
+if(typeof window!=="undefined" && window.__igreen){
+  window.__igreen.parseDocumento = parseDocumento;
+  window.__igreen.mascararTexto = mascararTexto;
+  window.__igreen.fraseVeredito = fraseVeredito;
+  window.__igreen.rodarTesteExtrator = rodarTesteExtrator;
+}
 </script>
 </body>
 </html>
