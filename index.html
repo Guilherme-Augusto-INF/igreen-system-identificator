@@ -381,6 +381,34 @@
     border:1px solid var(--line);border-radius:14px;background:#050705;color:#c9d8c6;
     padding:16px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.55;margin-top:12px;
   }
+  /* ---------- painel do cliente (só durante a validação) ---------- */
+  .cliente-panel{
+    border:1.5px solid var(--orange);background:linear-gradient(180deg,#1d1408,#171106);
+    border-radius:16px;padding:16px;margin:0 0 16px;min-width:0;
+  }
+  .cliente-panel h3{margin:0 0 4px;font-size:17px;font-weight:900;color:#ffd9b3}
+  .cliente-panel .aviso{color:#f3ddba;font-size:14px;margin:0 0 14px}
+  .cliente-panel .aviso b{color:var(--orange)}
+  .cliente-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:700px){.cliente-grid{grid-template-columns:1fr 1fr}}
+  .cliente-field{min-width:0}
+  .cliente-field.wide{grid-column:1/-1}
+  .cliente-field .rhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  .cliente-field .rlabel{font-weight:800;font-size:14px}
+  .cliente-field input{min-height:50px;overflow-wrap:anywhere}
+  .cliente-field .rsource{color:#c9a87a;font-size:13px;margin:6px 0 0;overflow-wrap:anywhere}
+  .concluir-btn{
+    width:100%;min-height:64px;border:0;border-radius:16px;background:var(--green);
+    color:#04150a;font-size:18px;font-weight:900;padding:16px;margin-top:16px;
+  }
+  .concluir-nota{color:var(--muted);font-size:13.5px;text-align:center;margin:8px 0 0}
+  .concluido{
+    border:1.5px solid var(--green);background:linear-gradient(180deg,#0d2013,#0a180e);
+    border-radius:16px;padding:18px;margin-bottom:16px;
+  }
+  .concluido h3{margin:0 0 6px;font-size:19px;font-weight:900;color:var(--green-ink)}
+  .concluido p{color:#cdeed4;margin:0 0 14px;font-size:15px}
+  .concluido .copygrid{margin-bottom:12px}
   @media(max-width:560px){
     .file-card{align-items:flex-start}
     .file-card img,.file-card .pdf-thumb{width:46px;height:46px}
@@ -400,7 +428,7 @@
     </div>
     <div class="notice" role="note">
       <p><b>Como a equipe compartilha:</b> cada pessoa abre a sua cópia desta página no celular, sem login. Não existe histórico central compartilhado — o registro da equipe é o <b>resumo da triagem copiado para o WhatsApp</b> (botão no resultado).</p>
-      <p><b>Documento do cliente não sai deste aparelho:</b> a leitura (PDF e OCR da foto) acontece 100% no navegador. CPF, CNPJ, código de instalação e outros números longos são mascarados na tela e nunca entram nos textos copiáveis.</p>
+      <p><b>Documento do cliente não sai deste aparelho:</b> a leitura (PDF e OCR da foto) acontece 100% no navegador. Os dados do cliente (nome, endereço, código de instalação) aparecem <b>só durante a validação</b>, no painel próprio, e são <b>apagados ao concluir</b> — nunca entram nos textos copiáveis. CPF/CNPJ ficam sempre mascarados.</p>
       <p>A configuração por distribuidora vale só nesta sessão e neste aparelho; para a equipe usar a mesma, copie o texto de exportação na aba <b>Configuração</b> e cada um importa no seu aparelho.</p>
     </div>
   </header>
@@ -414,13 +442,14 @@
 
   <!-- ================= LER DOCUMENTO ================= -->
   <section class="view active" id="view-doc" role="tabpanel" aria-labelledby="tab-doc">
+    <div class="concluido hidden" id="concluido-box" aria-live="polite"></div>
     <div class="card">
       <h2>Identificar só pelas fotos</h2>
       <p class="hint">Fotografe a conta (pode ser em várias fotos: frente, histórico de consumo, verso) ou envie PDF/print. Os campos se preenchem sozinhos pela imagem — distribuidora, ligação, histórico em kWh, classe, benefícios, ICMS e débito — e, se os campos críticos estiverem nítidos, o veredito sai direto, com o motivo. O formulário manual vira só correção/fallback.</p>
 
       <div class="privacy-local" role="note">
         <p><b>O documento não sai deste aparelho.</b> PDF e foto são lidos só no navegador (nenhum arquivo é enviado para servidor). Só as bibliotecas públicas de leitura são baixadas por CDN, na primeira leitura.</p>
-        <p>CPF, CNPJ, código de instalação/conta, código de barras, e-mail e telefone são <b>mascarados automaticamente</b>. Se enviar RG/CNH, os dados pessoais <b>não são extraídos nem exibidos</b> — o sistema só marca “documento enviado” e estima a legibilidade.</p>
+        <p>Nome do titular, endereço/cidade, código de instalação e número da fatura aparecem no painel <b>“Dados do cliente — só durante a validação”</b>, para você conferir quem é o cliente, e são <b>apagados ao concluir a validação</b> (ou ao limpar / iniciar nova triagem). Eles <b>não entram</b> no resumo da equipe, na mensagem ao cliente nem no checklist. CPF/CNPJ ficam sempre mascarados e o código de barras aparece só com os últimos 4 dígitos. Se enviar RG/CNH, os dados pessoais <b>não são extraídos nem exibidos</b> — o sistema só marca “documento enviado” e estima a legibilidade.</p>
       </div>
 
       <div class="dropzone" id="dropzone">
@@ -440,7 +469,7 @@
       <div class="doc-actions">
         <button type="button" class="primary" id="btn-doc-read" disabled>Ler documentos</button>
         <button type="button" class="ghost hidden" id="btn-doc-cancel">Cancelar leitura</button>
-        <button type="button" class="danger" id="btn-doc-clear">Limpar documentos e texto</button>
+        <button type="button" class="danger" id="btn-doc-clear">Apagar documentos, texto e dados do cliente</button>
       </div>
       <div class="progress-wrap" id="doc-progress-wrap">
         <div class="progress-track"><div class="progress-bar" id="doc-progress-bar"></div></div>
@@ -450,8 +479,9 @@
 
       <div class="review hidden" id="doc-review">
         <h3>Autocomplete pela imagem — o que foi lido</h3>
-        <p class="hint">Campo com <b>confiança alta</b> já está aceito automaticamente. Confiança média é sugestão: confirme com 1 toque. Baixa/não encontrado fica em destaque para você escolher tocando, sem digitar. Cada campo mostra o trecho de origem (mascarado) e de qual foto veio.</p>
+        <p class="hint">Campo com <b>confiança alta</b> já está aceito automaticamente. Confiança média é sugestão: confirme com 1 toque. Baixa/não encontrado fica em destaque para você escolher tocando, sem digitar. Cada campo mostra o trecho de origem (mascarado) e de qual foto veio. Os dados pessoais legíveis ficam só no painel do cliente, abaixo.</p>
         <div class="quality" id="doc-quality"></div>
+        <div id="doc-cliente"></div>
         <div class="confirm-box hidden" id="doc-confirm-box"></div>
         <div class="btnrow" style="margin-bottom:14px">
           <button type="button" id="btn-doc-sem-beneficios">Conferi a fatura: nenhum benefício impeditivo (Tarifa Social/Branca, reativa, geração)</button>
@@ -465,7 +495,7 @@
 
         <div style="margin-top:20px">
           <button type="button" class="helperbtn" id="btn-doc-text-toggle" aria-expanded="false" style="margin-bottom:0">Mostrar texto extraído (mascarado — fica neste aparelho)</button>
-          <p class="help" style="color:var(--faint);font-size:13.5px;margin:8px 0 0">Aviso: mesmo mascarado, trate como documento de cliente. Este texto nunca entra no resumo da equipe nem na mensagem ao cliente. Documento pessoal (RG/CNH) não aparece aqui.</p>
+          <p class="help" style="color:var(--faint);font-size:13.5px;margin:8px 0 0">Aviso: nome, endereço, CPF/CNPJ e códigos estão mascarados aqui — os dados legíveis ficam só no painel do cliente, durante a validação. Este texto nunca entra no resumo da equipe nem na mensagem ao cliente. Documento pessoal (RG/CNH) não aparece aqui.</p>
           <pre class="doc-text hidden" id="doc-text"></pre>
         </div>
       </div>
@@ -477,7 +507,7 @@
     <div class="grid">
       <div class="card">
         <h2>Dados da conta</h2>
-        <p class="hint">Preencha manualmente ou use a aba <b>Pelas fotos</b> para o sistema preencher a partir da fatura. Sem dados sensíveis: não digite nome completo, CPF, endereço, código de instalação ou código de barras. Só o que decide a elegibilidade.</p>
+        <p class="hint">Preencha manualmente ou use a aba <b>Pelas fotos</b> para o sistema preencher a partir da fatura. Neste formulário manual, só o que decide a elegibilidade — nome, endereço e código de instalação aparecem apenas no painel do cliente da leitura pelas fotos, durante a validação, e são apagados ao concluir.</p>
 
         <div class="examples">
           <span class="lbl">Exemplos de teste — toque para preencher e ver o veredito</span>
@@ -635,8 +665,8 @@
 
           <button type="button" class="helperbtn" id="btn-padrao-ok">Já conferi na fatura e está tudo ok nos itens 3 e 4 — marcar padrão</button>
           <button type="submit" class="identify" id="btn-identificar">Identificar conta</button>
-          <button type="button" class="clearbtn" id="btn-limpar">Limpar para a próxima triagem</button>
-          <p class="privacy">Nada do que você digita ou envia aqui sai do aparelho ou fica salvo. O registro da equipe é o resumo copiado (sem dados do documento).</p>
+          <button type="button" class="clearbtn" id="btn-limpar">Nova triagem — apagar dados do cliente e limpar</button>
+          <p class="privacy">Nada do que você digita ou envia aqui sai do aparelho ou fica salvo. Ao concluir a validação, documentos, imagens, texto OCR, painel do cliente e campos são apagados; restam só os textos anonimizados para copiar. O registro da equipe é o resumo copiado (sem nome, endereço nem código de instalação).</p>
         </form>
       </div>
 
@@ -768,12 +798,13 @@
           <li>Foto tremida, escura ou cortada: aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
           <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
           <li>RG/CNH enviado junto só marca “documento enviado” — nome e número não são lidos, exibidos nem copiados.</li>
+          <li>Da conta, nome do titular, endereço/cidade, código de instalação e número da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
         </ul>
       </div>
 
       <div class="card refcard">
         <h3>Testar o extrator de texto (conta sintética)</h3>
-        <p class="hint">Roda o identificador de campos sobre um texto de conta fictícia (trifásica com média de 180 kWh e um CPF de teste) e confere extração, mascaramento e a frase do motivo — sem nenhum dado real.</p>
+        <p class="hint">Roda o identificador sobre uma conta fictícia (nome e código de instalação de teste, trifásica com média de 180 kWh) e confere extração do painel do cliente, mascaramento do texto OCR, resumos sem dados pessoais e a frase do motivo — sem nenhum dado real.</p>
         <div class="btnrow">
           <button type="button" class="primary" id="btn-parsertest">Rodar teste do extrator</button>
         </div>
@@ -1214,6 +1245,106 @@ var state = {
 var jaIdentificou = false;
 var ultimoResultado = null;
 
+/* ---------- dados do cliente: só durante a validação ----------
+   Vivem apenas nesta sessão, na memória da página.
+   Aparecem no painel próprio e são apagados ao concluir a
+   validação, limpar ou iniciar nova triagem. Nunca entram nos
+   textos copiáveis (ver sanitizarTextoCopiavel). */
+var CAMPOS_CLIENTE = [
+  {key:"nomeTitular", label:"Nome do titular", wide:true, placeholder:"não identificado na conta"},
+  {key:"endereco", label:"Endereço", wide:true, placeholder:"não identificado na conta"},
+  {key:"cidadeUf", label:"Cidade / UF", placeholder:"Ex.: Campinas - SP"},
+  {key:"codigoInstalacao", label:"Código de instalação / UC", placeholder:"não identificado"},
+  {key:"numeroFatura", label:"Número da fatura", placeholder:"não identificado"},
+  {key:"codigoBarras", label:"Código de barras (só últimos 4)", placeholder:"não identificado", readonly:true},
+  {key:"documentoMascarado", label:"CPF / CNPJ (sempre mascarado)", placeholder:"não identificado", readonly:true}
+];
+var clienteAtual = {};       /* key -> {valor, confianca, nota} */
+var clienteEditados = {};    /* key -> true (edição do operador) */
+var textosConcluidos = null; /* textos anonimizados pós-conclusão */
+var CONFIANCA_ROTULO_CLIENTE = {"alto":"confiança alta","medio":"confiança média",
+  "baixo":"confiança baixa","nao-encontrado":"não encontrado"};
+function clienteTemDados(){
+  return CAMPOS_CLIENTE.some(function(def){
+    var c = clienteAtual[def.key];
+    return c && c.valor;
+  });
+}
+function limparClienteAtual(){
+  clienteAtual = {};
+  clienteEditados = {};
+  ["doc-cliente","result-cliente"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.innerHTML = "";
+  });
+}
+function escaparRegex(t){ return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+/* Garantia dos textos copiáveis: nenhum dado pessoal do painel
+   (nome, endereço, cidade, instalação, fatura) nem CPF/CNPJ/
+   código de barras entra no resumo, na mensagem ou no checklist. */
+function sanitizarTextoCopiavel(texto){
+  var s = String(texto||"");
+  CAMPOS_CLIENTE.forEach(function(def){
+    var c = clienteAtual[def.key];
+    if(!c || !c.valor) return;
+    var valor = String(c.valor).trim();
+    if(valor.length>=3){
+      s = s.replace(new RegExp(escaparRegex(valor), "gi"), "[dado do cliente removido]");
+    }
+    /* variante só de dígitos (código com/sem pontuação) */
+    var digitos = valor.replace(/\D/g,"");
+    if(digitos.length>=6){
+      s = s.replace(new RegExp(escaparRegex(digitos), "g"), "[dado do cliente removido]");
+    }
+  });
+  s = s.replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, "[CPF mascarado]");
+  s = s.replace(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, "[CNPJ mascarado]");
+  s = s.replace(/(?:\b\d{4,}[ .-]){3,}\d{2,}\b/g, "[código de barras mascarado]");
+  s = s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail mascarado]");
+  return s;
+}
+function painelClienteHTML(){
+  if(!clienteTemDados()) return "";
+  var campos = CAMPOS_CLIENTE.map(function(def){
+    var c = clienteAtual[def.key] || {valor:"", confianca:"nao-encontrado", nota:""};
+    return '<div class="cliente-field'+(def.wide?" wide":"")+'">'+
+      '<div class="rhead"><span class="rlabel">'+esc(def.label)+'</span>'+
+      '<span class="conf '+esc(c.confianca||"nao-encontrado")+'">'+
+      esc(CONFIANCA_ROTULO_CLIENTE[c.confianca]||"não encontrado")+'</span></div>'+
+      '<input type="text" data-cliente-field="'+def.key+'" value="'+esc(c.valor||"")+
+      '" placeholder="'+esc(def.placeholder)+'" aria-label="'+esc(def.label)+'"'+
+      (def.readonly?' readonly':'')+' autocomplete="off">'+
+      (c.nota ? '<p class="rsource">'+esc(c.nota)+'</p>' : '')+
+      '</div>';
+  }).join("");
+  return '<div class="cliente-panel" role="group" aria-label="Dados do cliente, só durante a validação">'+
+    '<h3>Dados do cliente — só durante a validação</h3>'+
+    '<p class="aviso"><b>Estes dados aparecem só nesta validação e são apagados ao concluir. Não entram nos resumos.</b> '+
+    'Confira se é o cliente certo e corrija tocando no campo, se a leitura errou. CPF/CNPJ ficam sempre mascarados.</p>'+
+    '<div class="cliente-grid">'+campos+'</div></div>';
+}
+function ligarPainelCliente(raiz){
+  if(!raiz) return;
+  raiz.querySelectorAll("[data-cliente-field]").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var key = inp.getAttribute("data-cliente-field");
+      if(!clienteAtual[key]) clienteAtual[key] = {valor:"", confianca:"medio", nota:""};
+      clienteAtual[key].valor = inp.value;
+      clienteEditados[key] = true;
+      /* sincroniza o mesmo painel na outra aba */
+      document.querySelectorAll('[data-cliente-field="'+key+'"]').forEach(function(outro){
+        if(outro!==inp) outro.value = inp.value;
+      });
+    });
+  });
+}
+function renderPainelCliente(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = painelClienteHTML();
+  ligarPainelCliente(el);
+}
+
 function montarDistribuidoras(){
   var sel = $("f-dist");
   var html = '<option value="">Selecione a distribuidora</option>';
@@ -1356,42 +1487,42 @@ function textoResumoInterno(r){
     "Próximo passo: "+r.nextStep,
     "Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora."
   ];
-  return linhas.join("\n");
+  return sanitizarTextoCopiavel(linhas.join("\n"));
 }
 function textoMensagemCliente(r){
   var travados = r.items.filter(function(i){return i.status!=="ok";});
   var frases = travados.filter(function(i){return i.cliente;}).map(function(i){return i.cliente;});
   if(r.verdict==="pass"){
-    return "Conferi sua conta e ela passa na pré-validação, porque a distribuidora é atendida, a média de consumo está dentro do mínimo da sua região e os documentos estão completos. "+
-      "Vou seguir com o cadastro. Só reforçando: a aprovação final quem confirma é a análise da iGreen com a distribuidora — assim que sair o retorno, te aviso por aqui.";
+    return sanitizarTextoCopiavel("Conferi sua conta e ela passa na pré-validação, porque a distribuidora é atendida, a média de consumo está dentro do mínimo da sua região e os documentos estão completos. "+
+      "Vou seguir com o cadastro. Só reforçando: a aprovação final quem confirma é a análise da iGreen com a distribuidora — assim que sair o retorno, te aviso por aqui.");
   }
   if(r.verdict==="fail"){
     var motivos = travados.filter(function(i){return i.status==="fail";})
       .map(function(i){return porqueDoItem(i,r);});
-    return "Conferi sua conta com calma. Não passa, porque "+(motivos.length?motivos.join("; e "):"ela não atende aos critérios no momento")+
-      ". Por isso, no momento, sua conta não entra no desconto. Se alguma dessas condições mudar (por exemplo, seu consumo médio subir), me chama que a gente reavalia.";
+    return sanitizarTextoCopiavel("Conferi sua conta com calma. Não passa, porque "+(motivos.length?motivos.join("; e "):"ela não atende aos critérios no momento")+
+      ". Por isso, no momento, sua conta não entra no desconto. Se alguma dessas condições mudar (por exemplo, seu consumo médio subir), me chama que a gente reavalia.");
   }
   if(r.verdict==="pend"){
     var faltas = travados.filter(function(i){return i.status==="pend" && i.cliente;})
       .map(function(i){return i.cliente;});
-    return "Sua conta passou na conferência inicial, mas ficou uma pendência, porque falta: "+faltas.join("; ")+
-      ". Assim que você enviar, eu concluo o cadastro. A aprovação final quem confirma é a análise da iGreen com a distribuidora.";
+    return sanitizarTextoCopiavel("Sua conta passou na conferência inicial, mas ficou uma pendência, porque falta: "+faltas.join("; ")+
+      ". Assim que você enviar, eu concluo o cadastro. A aprovação final quem confirma é a análise da iGreen com a distribuidora.");
   }
   /* incerto */
-  return "Já comecei a conferência da sua conta. Por enquanto está incerto, porque "+
+  return sanitizarTextoCopiavel("Já comecei a conferência da sua conta. Por enquanto está incerto, porque "+
     (frases.length?frases.join("; e "):"é preciso confirmar uma regra da sua região")+
-    ". Estou confirmando e já te retorno com o resultado — não precisa enviar documento por enquanto.";
+    ". Estou confirmando e já te retorno com o resultado — não precisa enviar documento por enquanto.");
 }
 function textoChecklist(r){
   var travados = r.items.filter(function(i){return i.status!=="ok";});
   var cab = "CHECKLIST — "+codigoTriagem()+" ("+(state.operator||"operador não informado")+") — "+VEREDITO[r.verdict].nome;
   if(!travados.length){
-    return cab+"\n☐ Nada faltando: cobertura, consumo, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura conferidos.\n"+
-      "☐ Seguir para o cadastro dizendo “passou na pré-análise” (nunca “aprovado”).";
+    return sanitizarTextoCopiavel(cab+"\n☐ Nada faltando: cobertura, consumo, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura conferidos.\n"+
+      "☐ Seguir para o cadastro dizendo “passou na pré-análise” (nunca “aprovado”).");
   }
-  return cab+"\nMotivo: "+fraseVeredito(r)+"\n"+travados.map(function(i){
+  return sanitizarTextoCopiavel(cab+"\nMotivo: "+fraseVeredito(r)+"\n"+travados.map(function(i){
     return "☐ ["+STATUS_TAG[i.status]+"] "+i.nome+" — porque "+porqueDoItem(i,r)+". "+i.motivo;
-  }).join("\n")+"\nPróximo passo: "+r.nextStep;
+  }).join("\n")+"\nPróximo passo: "+r.nextStep);
 }
 
 /* ---------- render do resultado ---------- */
@@ -1509,6 +1640,7 @@ function renderResultado(r){
   var v = VEREDITO[r.verdict];
   var c = r.calc;
   var html = "";
+  html += '<div id="result-cliente">'+painelClienteHTML()+'</div>';
   html += '<div class="verdict '+r.verdict+'">'+
     '<div class="vlabel">Veredito da pré-validação</div>'+
     '<div class="vname">'+ICONES[r.verdict]+esc(v.nome)+'</div>'+
@@ -1556,6 +1688,10 @@ function renderResultado(r){
       '<span>Copiar checklist do que falta<small>Só os itens travados, para corrigir tudo de uma vez</small></span></button>'+
     "</div>";
 
+  html += '<button type="button" class="concluir-btn" id="btn-concluir">Concluir validação e apagar dados</button>'+
+    '<p class="concluir-nota">Ao concluir: documentos, imagens, texto OCR, painel do cliente e campos da triagem são apagados. '+
+    'Os 3 textos acima continuam disponíveis para copiar, já anonimizados (sem nome, endereço nem código de instalação).</p>';
+
   html += '<p class="disclaimer">Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora. '+
     'Código '+esc(codigoTriagem())+' · operador '+(esc(state.operator)||"não informado")+' · '+esc(dataHora())+'.</p>';
 
@@ -1573,6 +1709,79 @@ function renderResultado(r){
   $("copy-checklist").addEventListener("click", function(){
     copiarTexto(textoChecklist(ultimoResultado), "Checklist copiado.");
   });
+  ligarPainelCliente(body);
+  $("btn-concluir").addEventListener("click", concluirValidacao);
+}
+
+/* ---------- exclusão total / concluir validação ---------- */
+function exclusaoTotal(){
+  var operador = state.operator;
+  Object.keys(state).forEach(function(k){ state[k] = ""; });
+  state.icmsUnknown = false;
+  state.operator = operador;
+  jaIdentificou = false;
+  ultimoResultado = null;
+  textosConcluidos = null;
+  var box = $("concluido-box");
+  if(box){ box.innerHTML = ""; box.classList.add("hidden"); }
+  escreverFormulario();
+  $("result-body").classList.add("hidden");
+  $("result-body").innerHTML = "";
+  $("result-placeholder").classList.remove("hidden");
+  limparClienteAtual();
+  if(typeof limparDocumentos==="function") limparDocumentos(true);
+}
+function mostrarConcluido(){
+  var box = $("concluido-box");
+  if(!box || !textosConcluidos) return;
+  box.innerHTML =
+    '<h3>Dados do cliente apagados</h3>'+
+    '<p>Validação concluída ('+esc(textosConcluidos.veredito)+' · código '+esc(textosConcluidos.codigo)+
+    '). Documentos, imagens, texto OCR, painel do cliente e campos da triagem foram apagados desta página. '+
+    'Restam só os textos anonimizados abaixo, para copiar — nenhum contém nome, endereço ou código de instalação.</p>'+
+    '<div class="copygrid">'+
+    '<button type="button" class="copybtn primary" id="copy-resumo-concluido">'+ICONE_COPIAR+
+      '<span>Copiar resumo da equipe<small>Anonimizado — para o WhatsApp da equipe</small></span></button>'+
+    '<button type="button" class="copybtn" id="copy-cliente-concluido">'+ICONE_COPIAR+
+      '<span>Copiar mensagem ao cliente<small>Anonimizada — texto pronto do veredito</small></span></button>'+
+    '<button type="button" class="copybtn" id="copy-checklist-concluido">'+ICONE_COPIAR+
+      '<span>Copiar checklist do que falta<small>Anonimizado — só os itens travados</small></span></button>'+
+    '</div>'+
+    '<div class="btnrow"><button type="button" class="primary" id="btn-nova-triagem">Nova triagem</button></div>';
+  box.classList.remove("hidden");
+  $("copy-resumo-concluido").addEventListener("click", function(){
+    copiarTexto(textosConcluidos.resumo, "Resumo da equipe copiado — cole no WhatsApp.");
+  });
+  $("copy-cliente-concluido").addEventListener("click", function(){
+    copiarTexto(textosConcluidos.mensagem, "Mensagem ao cliente copiada.");
+  });
+  $("copy-checklist-concluido").addEventListener("click", function(){
+    copiarTexto(textosConcluidos.checklist, "Checklist copiado.");
+  });
+  $("btn-nova-triagem").addEventListener("click", function(){
+    exclusaoTotal();
+    toast("Nova triagem — tela limpa, sem dados do cliente anterior.");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+}
+function concluirValidacao(){
+  if(!ultimoResultado) return;
+  /* snapshot anonimizado ANTES de apagar (sanitizado na geração) */
+  var snapshot = {
+    veredito: VEREDITO[ultimoResultado.verdict].nome,
+    codigo: codigoTriagem(),
+    resumo: textoResumoInterno(ultimoResultado),
+    mensagem: textoMensagemCliente(ultimoResultado),
+    checklist: textoChecklist(ultimoResultado)
+  };
+  exclusaoTotal();
+  textosConcluidos = snapshot;
+  $("tab-doc").click();
+  mostrarConcluido();
+  setTimeout(function(){
+    $("concluido-box").scrollIntoView({behavior:"smooth", block:"start"});
+  }, 500);
+  toast("Dados do cliente apagados.");
 }
 
 function identificar(rolar){
@@ -1623,6 +1832,7 @@ var EXEMPLOS = {
 };
 document.querySelectorAll("[data-example]").forEach(function(btn){
   btn.addEventListener("click", function(){
+    if(clienteTemDados() || textosConcluidos) exclusaoTotal();
     var s = EXEMPLOS[btn.getAttribute("data-example")]();
     Object.keys(s).forEach(function(k){ state[k] = s[k]; });
     escreverFormulario();
@@ -1655,19 +1865,10 @@ $("btn-padrao-ok").addEventListener("click", function(){
   toast("Padrão ok marcado — confira se bate com a fatura.");
 });
 $("btn-limpar").addEventListener("click", function(){
-  var operador = state.operator;
-  Object.keys(state).forEach(function(k){ state[k] = ""; });
-  state.icmsUnknown = false;
-  state.operator = operador;
-  jaIdentificou = false;
-  ultimoResultado = null;
-  escreverFormulario();
-  $("result-body").classList.add("hidden");
-  $("result-body").innerHTML = "";
-  $("result-placeholder").classList.remove("hidden");
-  if(typeof limparDocumentos==="function") limparDocumentos(true);
+  exclusaoTotal();
+  $("tab-doc").click();
   window.scrollTo({top:0, behavior:"smooth"});
-  toast("Pronto para a próxima triagem — documentos e texto apagados.");
+  toast("Dados do cliente apagados — pronto para a nova triagem.");
 });
 </script>
 <script>
@@ -1877,8 +2078,10 @@ escreverFormulario();
 /* ============================================================
    Leitura de documentos — extrator de campos (100% local)
    Parser tolerante a erro de OCR sobre o texto extraído da
-   fatura. Não extrai nem devolve dado pessoal: CPF/CNPJ/códigos
-   são mascarados e documento pessoal só marca presença.
+   fatura. Os dados do cliente (nome, endereço, instalação) vão
+   só para o painel "durante a validação" e são mascarados em
+   qualquer outro texto; CPF/CNPJ nunca saem legíveis e
+   documento pessoal só marca presença.
    ============================================================ */
 function normalizarTexto(t){
   return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -1898,7 +2101,192 @@ function mascararTexto(t){
     "$1$2[mascarado]");
   /* sequências longas de dígitos (instalação/conta/código) */
   s = s.replace(/\b\d{7,}\b/g, "[número mascarado]");
+  /* dados pessoais rotulados: legíveis só no painel do cliente */
+  s = s.replace(/^(\s*(?:titular|cliente|nome do titular|nome do cliente|consumidor|endere[cç]o(?: de instala[cç][aã]o| do cliente)?|logradouro|local de consumo)\s*[:\-]\s*).+$/gim,
+    "$1[dado do cliente mascarado]");
+  s = s.replace(/^\s*(?:rua|avenida|av\.|travessa|alameda|estrada|rodovia|pra[cç]a|largo|viela)\b.*$/gim,
+    "[endereço mascarado]");
   return s;
+}
+/* mascara também os valores lidos para o painel (nome, endereço,
+   cidade, instalação, fatura) em qualquer texto fora do painel */
+function mascararDadosCliente(t, cliente){
+  var s = mascararTexto(t);
+  if(!cliente) return s;
+  Object.keys(cliente).forEach(function(k){
+    var c = cliente[k];
+    if(!c || !c.valor) return;
+    var valor = String(c.valor).trim();
+    if(valor.length>=3 && valor.indexOf("[")<0 && valor.indexOf("•")<0){
+      s = s.replace(new RegExp(escaparRegex(valor), "gi"), "[dado do cliente mascarado]");
+    }
+    var digitos = valor.replace(/\D/g,"");
+    if(digitos.length>=6){
+      s = s.replace(new RegExp(escaparRegex(digitos), "g"), "[mascarado]");
+    }
+  });
+  return s;
+}
+function campoCliente(valor, confianca, nota){
+  return {valor:valor||"", confianca:valor?(confianca||"medio"):"nao-encontrado", nota:nota||""};
+}
+function clienteVazio(nota){
+  var c = {};
+  ["nomeTitular","endereco","cidadeUf","codigoInstalacao","numeroFatura",
+   "codigoBarras","documentoMascarado"].forEach(function(k){
+    c[k] = campoCliente("", "nao-encontrado", nota||"");
+  });
+  return c;
+}
+/* Extrai os dados de identificação do cliente da conta, para o
+   painel "só durante a validação". CPF/CNPJ nunca são devolvidos
+   legíveis e o código de barras sai só com os últimos 4 dígitos. */
+function extrairCliente(linhas, linhasNorm, norm){
+  var cliente = clienteVazio("");
+  function limparValor(v){
+    var s = String(v||"").replace(/\s+/g," ").trim();
+    s = s.split(/\b(?:cpf|cnpj|rg|instala[cç][aã]o|unidade consumidora|c[oó]digo|vencimento|emiss[aã]o|classe|tipo de liga[cç][aã]o)\b\s*[:\-]/i)[0];
+    s = s.replace(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g,"")
+      .replace(/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g,"")
+      .replace(/\b\d{5}-\d{3}\b/g,"")
+      .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"")
+      .replace(/\*+/g,"").replace(/[\s,;|\-]+$/,"").trim();
+    return s;
+  }
+  function palavrasDe(v){ return (String(v).match(/[A-Za-zÀ-ú]{2,}/g)||[]).length; }
+
+  /* ----- nome do titular ----- */
+  var idxNome = -1;
+  for(var i=0;i<linhas.length && !cliente.nomeTitular.valor;i++){
+    var mNome = linhas[i].match(/^\s*(titular|nome do titular|cliente|nome do cliente|consumidor|nome)\s*[:\-]\s*(.+)$/i);
+    if(!mNome) continue;
+    var nome = limparValor(mNome[2]);
+    if(palavrasDe(nome)>=2 && !/energia|distribuidora|fatura|conta de luz/i.test(nome)){
+      cliente.nomeTitular = campoCliente(nome,
+        /titular|cliente/i.test(mNome[1]) ? "alto" : "medio", "");
+      idxNome = i;
+    }
+  }
+  if(!cliente.nomeTitular.valor){
+    for(var j=0;j<linhas.length;j++){
+      var mCpf = linhas[j].match(/^\s*([A-Za-zÀ-ú][A-Za-zÀ-ú' ]{5,60}?)\s+(?:cpf|cnpj)\b/i);
+      if(mCpf && palavrasDe(mCpf[1])>=2 && !/energia|distribuidora|fatura/i.test(mCpf[1])){
+        cliente.nomeTitular = campoCliente(limparValor(mCpf[1]), "medio",
+          "Lido junto ao CPF/CNPJ da conta — confira.");
+        idxNome = j;
+        break;
+      }
+    }
+  }
+
+  /* ----- endereço ----- */
+  for(var e=0;e<linhas.length && !cliente.endereco.valor;e++){
+    var mEnd = linhas[e].match(/^\s*(endere[cç]o(?: de instala[cç][aã]o| do cliente)?|logradouro|local de consumo)\s*[:\-]\s*(.+)$/i);
+    if(mEnd){
+      var end = limparValor(mEnd[2]);
+      if(end.length>=6) cliente.endereco = campoCliente(end, "alto", "");
+    }
+  }
+  if(!cliente.endereco.valor){
+    var candidatas = [];
+    for(var r=0;r<linhas.length;r++){
+      if(/^\s*(rua|avenida|av\.|travessa|alameda|estrada|rodovia|pra[cç]a|largo|viela)\b/i.test(linhas[r])){
+        candidatas.push(r);
+      }
+    }
+    if(candidatas.length){
+      var pertoNome = candidatas.filter(function(idx){
+        return idxNome>=0 && idx>idxNome && idx-idxNome<=4;
+      })[0];
+      var idxEnd = pertoNome!==undefined ? pertoNome : candidatas[0];
+      var end2 = limparValor(linhas[idxEnd]);
+      if(end2.length>=6){
+        cliente.endereco = campoCliente(end2, pertoNome!==undefined?"medio":"baixo",
+          pertoNome!==undefined ? "" :
+            "Pode ser o endereço da distribuidora — confira se é o do cliente.");
+      }
+    }
+  }
+
+  /* ----- cidade / UF ----- */
+  var UFS = "AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO";
+  var reCidade = new RegExp("([A-Za-zÀ-ú][A-Za-zÀ-ú' ]{2,40}?)\\s*[-/]\\s*("+UFS+")\\b");
+  for(var c=0;c<linhas.length && !cliente.cidadeUf.valor;c++){
+    var mRot = linhas[c].match(/^\s*(cidade|munic[ií]pio)\s*[:\-]\s*(.+)$/i);
+    if(mRot){
+      var vRot = limparValor(mRot[2]);
+      var mRotCidade = vRot.match(reCidade);
+      cliente.cidadeUf = campoCliente(
+        mRotCidade ? (mRotCidade[1].trim()+" - "+mRotCidade[2]) : vRot, "alto", "");
+      break;
+    }
+  }
+  if(!cliente.cidadeUf.valor){
+    var melhor = null;
+    for(var c2=0;c2<linhas.length;c2++){
+      var ln = linhasNorm[c2];
+      if(/distribuidora|fatura|vencimento|classe|ligacao|historico|icms|total a pagar/.test(ln)) continue;
+      var mCidade = linhas[c2].match(reCidade);
+      if(!mCidade) continue;
+      var cidade = mCidade[1].replace(/^.*?(?:bairro|centro)\s*[-,]?\s*/i,"").trim();
+      if(palavrasDe(cidade)<1 || /energia|conta|rua|avenida/i.test(cidade)) continue;
+      var temCep = /\b\d{5}-\d{3}\b/.test(linhas[c2]);
+      var perto = idxNome>=0 && Math.abs(c2-idxNome)<=5;
+      var peso = temCep ? 3 : (perto ? 2 : 1);
+      if(!melhor || peso>melhor.peso){
+        melhor = {valor:cidade+" - "+mCidade[2], peso:peso,
+          confianca:temCep?"alto":(perto?"medio":"baixo")};
+      }
+    }
+    if(melhor){
+      cliente.cidadeUf = campoCliente(melhor.valor, melhor.confianca,
+        melhor.confianca==="baixo" ? "Confira se é a cidade do cliente." : "");
+    }
+  }
+
+  /* ----- código de instalação / UC ----- */
+  var reInst = /(c[oó]digo de instala[cç][aã]o|instala[cç][aã]o|unidade consumidora|conta contrato|c[oó]digo do cliente|n[uú]mero do cliente|cliente n[uú]mero|\buc\b)\s*[:nºo.]*\s*([0-9][0-9.\-/ ]{3,}[0-9]|[A-Za-z0-9][A-Za-z0-9.\-/]{4,})/i;
+  for(var k=0;k<linhas.length && !cliente.codigoInstalacao.valor;k++){
+    var mInst = linhas[k].match(reInst);
+    if(mInst){
+      var codigo = mInst[2].replace(/\s+/g,"").trim();
+      if(codigo.replace(/\D/g,"").length>=5){
+        cliente.codigoInstalacao = campoCliente(codigo, "alto", "");
+      }
+    }
+  }
+
+  /* ----- número da fatura ----- */
+  var reFatura = /(n[uú]mero da fatura|fatura\s*n[ºo.]?|nota fiscal(?: eletr[oô]nica)?|nf-?e|n[uú]mero do documento|documento\s*n[ºo.])\s*[:\-]?\s*([0-9][0-9.\-/]{2,}[0-9])/i;
+  for(var f=0;f<linhas.length && !cliente.numeroFatura.valor;f++){
+    var mFat = linhas[f].match(reFatura);
+    if(mFat && !/^\d{2}\/\d{2}\/\d{4}$/.test(mFat[2])){
+      cliente.numeroFatura = campoCliente(mFat[2].trim(), "alto", "");
+    }
+  }
+
+  /* ----- código de barras: só últimos 4 ----- */
+  var mBarras = String(linhas.join("\n")).match(/(?:\b\d{4,}[ .]){3,}\d{4,}\b/) ||
+    String(linhas.join("\n")).match(/\b\d{30,}\b/);
+  if(mBarras){
+    var digitosBarras = mBarras[0].replace(/\D/g,"");
+    if(digitosBarras.length>=30){
+      cliente.codigoBarras = campoCliente("•••• •••• "+digitosBarras.slice(-4), "medio",
+        "Só os últimos 4 dígitos — o código completo não é necessário para validar.");
+    }
+  }
+
+  /* ----- CPF/CNPJ: sempre mascarado ----- */
+  var docs = [];
+  if(/\bcpf\b/.test(norm)){
+    docs.push(/cpf[^\n]{0,20}\*{2,}/.test(norm) ? "CPF: oculto na conta [mascarado]" : "CPF: [mascarado]");
+  }
+  if(/\bcnpj\b/.test(norm)) docs.push("CNPJ: [mascarado]");
+  if(docs.length){
+    cliente.documentoMascarado = campoCliente(docs.join(" · "), "alto",
+      "Nunca exibido legível nem copiado.");
+  }
+  return cliente;
 }
 function parseNumeroBR(token){
   if(token===null||token===undefined) return NaN;
@@ -1980,6 +2368,7 @@ function parseDocumento(textoBruto, opcoes){
     campos.documento = campoDoc("sim", "alto", "",
       "Documento pessoal detectado ("+palavras+" palavras legíveis). Nome e número não foram lidos nem guardados.");
     return {tipo:tipo, classificacao:"documento-pessoal", campos:campos, textoMascarado:"",
+            cliente:clienteVazio("Documento pessoal: dados não extraídos."),
             legibilidade:legibilidade, score:1};
   }
 
@@ -2220,8 +2609,10 @@ function parseDocumento(textoBruto, opcoes){
   });
 
   var classificacao = tipo==="conta" ? "conta" : (score>=4 ? "conta" : "outro");
-  return {tipo:tipo, classificacao:classificacao, campos:campos,
-          textoMascarado:mascararTexto(texto),
+  var cliente = classificacao==="conta" ? extrairCliente(linhas, linhasNorm, norm)
+    : clienteVazio("");
+  return {tipo:tipo, classificacao:classificacao, campos:campos, cliente:cliente,
+          textoMascarado:mascararDadosCliente(texto, cliente),
           legibilidade:legibilidade, score:score};
 }
 
@@ -2522,7 +2913,8 @@ function mesclarParse(resultados){
   if(!base && pessoais.length){
     var so = pessoais[0];
     return {tipo:"documento-pessoal", classificacao:"documento-pessoal", campos:so.campos,
-            textoMascarado:"", legibilidade:so.legibilidade, score:so.score,
+            textoMascarado:"", cliente:clienteVazio("Documento pessoal: dados não extraídos."),
+            legibilidade:so.legibilidade, score:so.score,
             temDocumentoPessoal:true, outros:outros.length};
   }
   if(!base) return null;
@@ -2596,9 +2988,22 @@ function mesclarParse(resultados){
       " palavras legíveis). Nome e número não foram lidos nem guardados.");
     if(pessoais[0].origem) campos.documento.origem = pessoais[0].origem;
   }
+  /* cliente: melhor confiança entre as fotos da mesma conta */
+  var cliente = clienteVazio("");
+  contas.forEach(function(r){
+    if(!r.cliente) return;
+    Object.keys(cliente).forEach(function(k){
+      var atual = cliente[k], novo = r.cliente[k];
+      if(!novo || !novo.valor) return;
+      if(!atual.valor || (CONFIANCA_PESO[novo.confianca]||0)>(CONFIANCA_PESO[atual.confianca]||0)){
+        cliente[k] = novo;
+      }
+    });
+  });
   var texto = contas.map(function(r){ return r.textoMascarado; })
     .filter(Boolean).join("\n\n--- outra foto/arquivo ---\n\n");
-  return {tipo:base.tipo, classificacao:"conta", campos:campos, textoMascarado:texto,
+  texto = mascararDadosCliente(texto, cliente);
+  return {tipo:base.tipo, classificacao:"conta", campos:campos, cliente:cliente, textoMascarado:texto,
           legibilidade:base.legibilidade, score:base.score,
           temDocumentoPessoal:pessoais.length>0, outros:outros.length};
 }
@@ -3143,6 +3548,8 @@ function docProgresso(fracao, rotulo){
 }
 function invalidarRevisao(){
   docResultado = null;
+  var painel = document.getElementById("doc-cliente");
+  if(painel) painel.innerHTML = "";
   $("doc-review").classList.add("hidden");
   $("doc-text").textContent = "";
   $("doc-text").classList.add("hidden");
@@ -3190,6 +3597,14 @@ function atualizarArquivo(a){
 }
 function adicionarArquivos(lista){
   if(docLendo){ toast("Aguarde a leitura terminar ou cancele para adicionar outras fotos."); return; }
+  /* Nova foto com a validação anterior ainda na tela (veredito gerado
+     ou textos concluídos): apaga os dados anteriores antes, para não
+     misturar clientes. Sem veredito, fotos extras são da mesma conta
+     (frente + histórico) e entram na mesma triagem. */
+  if(ultimoResultado || textosConcluidos){
+    exclusaoTotal();
+    toast("Dados da validação anterior apagados — nova triagem pelas fotos.");
+  }
   var recusados = [];
   var adicionados = 0;
   Array.prototype.forEach.call(lista||[], function(file){
@@ -3227,6 +3642,7 @@ function removerArquivo(id){
     docStatus("Foto removida — autocomplete recalculado com as fotos restantes.");
   } else {
     invalidarRevisao();
+    if(!docArquivos.length) limparClienteAtual();
     docStatus(docArquivos.length ? "Foto removida."
       : "Nenhuma foto selecionada. Fotografe a conta para identificar.");
   }
@@ -3241,14 +3657,15 @@ function limparDocumentos(silencioso){
   docResumoLeitura = "";
   docConfiancaMedia = null;
   docConfirmados = {};
+  limparClienteAtual();
   invalidarRevisao();
   var input = $("doc-input");
   if(input) input.value = "";
   docProgresso(null);
   renderArquivos();
   if(!silencioso){
-    docStatus("Documentos, imagens e texto extraído <b>apagados da memória desta página</b>. Nada ficou salvo.");
-    toast("Documentos e texto apagados.");
+    docStatus("Documentos, imagens, texto extraído e dados do cliente <b>apagados da memória desta página</b>. Nada ficou salvo.");
+    toast("Dados do cliente apagados.");
   } else {
     docStatus("");
   }
@@ -3262,7 +3679,7 @@ function qualidadeFoto(a){
       "refotografe a fatura inteira, focando no histórico de consumo (tabela de meses) e no topo com a distribuidora.";
   }
   if(p.classificacao==="documento-pessoal"){
-    return "Documento pessoal — presença registrada, dados não lidos.";
+    return "Documento pessoal — presença registrada, dados não lidos nem exibidos no painel.";
   }
   var conf = a.leitura ? a.leitura.confianca : null;
   var brilho = a.leitura ? a.leitura.brilho : null;
@@ -3298,6 +3715,12 @@ function atualizarResultadoParcial(final){
   var lidos = docArquivos.filter(function(a){ return a.parse; });
   if(!lidos.length) return null;
   docResultado = mesclarParse(lidos.map(function(a){ return a.parse; }));
+  if(docResultado && docResultado.cliente){
+    Object.keys(docResultado.cliente).forEach(function(k){
+      if(clienteEditados[k] && clienteAtual[k]) return;
+      clienteAtual[k] = docResultado.cliente[k];
+    });
+  }
   var confs = lidos.map(function(a){ return a.leitura.confianca; })
     .filter(function(c){ return c!==null && c!==undefined; });
   docConfiancaMedia = confs.length
@@ -3598,7 +4021,8 @@ function renderRevisao(){
       controle = '<input type="text" id="rev-'+def.key+'" aria-label="'+esc(def.label)+
         '" value="'+esc(c.valor||"")+'" placeholder="não identificado">';
     }
-    var fonte = c.fonte ? '<p class="rsource"><b>Trecho de origem (mascarado):</b> “'+esc(c.fonte)+'”</p>' : "";
+    var fonte = c.fonte ? '<p class="rsource"><b>Trecho de origem (mascarado):</b> “'+
+      esc(mascararDadosCliente(c.fonte, clienteAtual))+'”</p>' : "";
     var origem = c.origem ? '<p class="rsource"><b>Veio de:</b> '+esc(c.origem)+"</p>" : "";
     var nota = c.nota ? '<p class="rsource">'+esc(c.nota)+"</p>" : "";
     var selo = c.confianca==="alto"
@@ -3695,6 +4119,7 @@ function renderRevisao(){
   }
   $("rev-consumos").addEventListener("input", atualizarResumoConsumos);
   atualizarResumoConsumos();
+  renderPainelCliente("doc-cliente");
   $("doc-text").textContent = docResultado.textoMascarado ||
     "(Documento pessoal: o texto não é exibido para proteger os dados. Só a presença e a legibilidade foram registradas.)";
   $("doc-review").classList.remove("hidden");
@@ -3785,18 +4210,26 @@ function talvezVereditoAutomatico(){
 function rodarTesteExtrator(){
   var texto = [
     "CEMIG DISTRIBUICAO S.A. - Conta de Energia Eletrica",
-    "Titular: CLIENTE DE TESTE   CPF: 123.456.789-09",
-    "Instalacao: 1234567890   Vencimento: 20/01/2027   Emissao: 05/01/2027",
+    "Titular: MARIA TESTE DA SILVA   CPF: ***.***.***-09",
+    "Rua das Flores de Teste, 123 - Centro",
+    "Belo Horizonte - MG - CEP 30110-000",
+    "Instalacao: 1234567890   Numero da fatura: 987654321",
+    "Vencimento: 20/01/2027   Emissao: 05/01/2027",
     "Classe: B1 Residencial   Tipo de ligacao: Trifasica   Tensao nominal: 220 V",
     "Historico de consumo (kWh)",
     "JUL/2026 180 kWh", "AGO/2026 180 kWh", "SET/2026 180 kWh",
     "OUT/2026 180 kWh", "NOV/2026 180 kWh", "DEZ/2026 180 kWh",
     "ICMS aliquota 18 %   PIS 1,65 %",
-    "Total a pagar R$ 210,00"
+    "Total a pagar R$ 210,00",
+    "Codigo de barras: 83640000002 10000123456 78901234567 89012345678"
   ].join("\n");
   var parse = parseDocumento(texto, {});
+  var cli = parse.cliente || {};
   var mascaradoOk = parse.textoMascarado.indexOf("123.456")<0 &&
-    parse.textoMascarado.indexOf("1234567890")<0;
+    parse.textoMascarado.indexOf("1234567890")<0 &&
+    parse.textoMascarado.indexOf("MARIA TESTE")<0 &&
+    parse.textoMascarado.indexOf("Rua das Flores")<0 &&
+    parse.textoMascarado.indexOf("987654321")<0;
   var estadoTeste = casoBase({
     distributor:parse.campos.distribuidora.valor,
     connection:parse.campos.ligacao.valor,
@@ -3806,13 +4239,40 @@ function rodarTesteExtrator(){
   });
   var resultado = evaluate(estadoTeste);
   var frase = fraseVeredito(resultado);
+  /* resumos com o painel preenchido: nenhum dado pessoal pode vazar */
+  var clienteAnterior = clienteAtual;
+  clienteAtual = cli;
+  var textosTeste = textoResumoInterno(resultado)+"\n"+
+    textoMensagemCliente(resultado)+"\n"+textoChecklist(resultado);
+  clienteAtual = clienteAnterior;
+  /* painel renderiza com nome + aviso (div temporária, some depois) */
+  clienteAtual = cli;
+  var painelTeste = document.createElement("div");
+  painelTeste.innerHTML = painelClienteHTML();
+  var painelOk = painelTeste.innerHTML.indexOf("MARIA TESTE")>=0 &&
+    painelTeste.innerHTML.indexOf("Dados do cliente — só durante a validação")>=0 &&
+    painelTeste.innerHTML.indexOf("são apagados ao concluir. Não entram nos resumos")>=0;
+  clienteAtual = clienteAnterior;
+  var resumosLimpos = textosTeste.indexOf("MARIA TESTE")<0 &&
+    textosTeste.indexOf("1234567890")<0 &&
+    textosTeste.indexOf("Rua das Flores")<0 &&
+    textosTeste.indexOf("987654321")<0;
   var checagens = [
     ["Distribuidora Cemig-MG", parse.campos.distribuidora.valor==="cemig-mg"],
     ["Ligação trifásica", parse.campos.ligacao.valor==="tri"],
     ["Histórico 6 × 180 kWh", (parse.campos.consumos.valor||[]).length===6],
     ["Grupo B1", parse.campos.grupo.valor==="B1"],
     ["ICMS 18%", parse.campos.icms.valor===18],
-    ["CPF e instalação mascarados", mascaradoOk],
+    ["Painel: nome do titular lido", !!(cli.nomeTitular && cli.nomeTitular.valor.indexOf("MARIA TESTE")>=0)],
+    ["Painel: endereço lido", !!(cli.endereco && cli.endereco.valor.indexOf("Rua das Flores")>=0)],
+    ["Painel: cidade/UF lida", !!(cli.cidadeUf && cli.cidadeUf.valor.indexOf("Belo Horizonte")>=0)],
+    ["Painel: código de instalação lido", !!(cli.codigoInstalacao && cli.codigoInstalacao.valor==="1234567890")],
+    ["Painel: número da fatura lido", !!(cli.numeroFatura && cli.numeroFatura.valor==="987654321")],
+    ["Painel: código de barras só últimos 4", !!(cli.codigoBarras && cli.codigoBarras.valor.indexOf("5678")>=0 && cli.codigoBarras.valor.replace(/\D/g,"").length===4)],
+    ["Painel: CPF sempre mascarado", !!(cli.documentoMascarado && cli.documentoMascarado.valor.indexOf("mascarado")>=0)],
+    ["Texto OCR mascarado (nome/endereço/códigos fora)", mascaradoOk],
+    ["Resumos sem nome, endereço nem códigos", resumosLimpos],
+    ["Painel mostra nome + aviso de exclusão", painelOk],
     ["Veredito NÃO PASSA (80 líquidos)", resultado.verdict==="fail"],
     ["Frase “Não passa, porque a média líquida é 80…”",
       frase.indexOf("Não passa, porque a média líquida é 80")===0]
@@ -3882,7 +4342,11 @@ function iniciarLeituraDocumentos(){
     renderArquivos();
     docStatus("Leitura cancelada. Os arquivos continuam aqui — você pode ler de novo, remover ou preencher manualmente.");
   });
-  $("btn-doc-clear").addEventListener("click", function(){ limparDocumentos(false); });
+  $("btn-doc-clear").addEventListener("click", function(){
+    exclusaoTotal();
+    docStatus("Documentos, imagens, texto extraído, painel do cliente e campos <b>apagados</b>. Nada ficou salvo.");
+    toast("Dados do cliente apagados.");
+  });
   $("btn-doc-apply").addEventListener("click", function(){ aplicarRevisao(true); });
   $("btn-doc-apply-only").addEventListener("click", function(){ aplicarRevisao(false); });
   $("btn-doc-sem-beneficios").addEventListener("click", function(){
@@ -3921,6 +4385,13 @@ if(typeof window!=="undefined" && window.__igreen){
   window.__igreen.mascararTexto = mascararTexto;
   window.__igreen.fraseVeredito = fraseVeredito;
   window.__igreen.rodarTesteExtrator = rodarTesteExtrator;
+  window.__igreen.textoResumoInterno = textoResumoInterno;
+  window.__igreen.textoMensagemCliente = textoMensagemCliente;
+  window.__igreen.textoChecklist = textoChecklist;
+  window.__igreen.concluirValidacao = concluirValidacao;
+  window.__igreen.exclusaoTotal = exclusaoTotal;
+  window.__igreen.estadoCliente = function(){ return clienteAtual; };
+  window.__igreen.textosConcluidos = function(){ return textosConcluidos; };
 }
 </script>
 </body>

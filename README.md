@@ -14,7 +14,7 @@ Pré-validação não é aprovação final: quem aprova é a análise da iGreen 
 
 ## Privacidade
 
-Os documentos são lidos só no aparelho e não saem dele. CPF, CNPJ, códigos longos e código de barras são mascarados na tela e ficam fora dos resumos; documento pessoal só marca presença e legibilidade, sem leitura de dados pessoais. O registro compartilhado da equipe é o resumo copiado para o WhatsApp.
+Os documentos são lidos só no aparelho e não saem dele. Durante a validação, o painel "Dados do cliente" mostra nome do titular, endereço/cidade, código de instalação e número da fatura para conferência; ao clicar em "Concluir validação e apagar dados", documentos, texto lido, painel e campos são apagados e restam só os textos anonimizados para copiar. CPF/CNPJ ficam sempre mascarados, o código de barras aparece só com os últimos 4 dígitos, e nenhum dado pessoal entra nos resumos. Documento pessoal só marca presença e legibilidade, sem leitura de dados pessoais. O registro compartilhado da equipe é o resumo copiado para o WhatsApp.
 
 ## Publicação no Cloudflare Pages
 
