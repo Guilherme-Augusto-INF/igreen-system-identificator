@@ -303,6 +303,12 @@
     min-height:44px;border-radius:10px;border:0;background:var(--amber);color:#241a05;
     font-weight:900;padding:9px 16px;margin-top:10px;
   }
+  .alt-box{margin-top:10px;border:1px dashed #6b4d08;border-radius:12px;padding:10px 12px;background:#191307}
+  .alt-box p{margin:0 0 8px;color:#ffd27a;font-weight:800;font-size:14px}
+  .alt-box button{
+    min-height:44px;border-radius:10px;border:1px solid #6b4d08;background:#241a05;
+    color:#ffd27a;font-weight:800;padding:8px 14px;margin:0 6px 6px 0;overflow-wrap:anywhere;
+  }
   .review-field.confirmado{border-color:#1e6b34;background:var(--bg2)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   .chip{
@@ -352,6 +358,10 @@
   .file-card .fremove{
     flex:none;min-height:44px;border-radius:10px;border:1px solid var(--line);
     background:transparent;color:#ffb3ac;font-weight:800;padding:8px 13px;
+  }
+  .file-card .fforce{
+    display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:12px;
+    background:var(--orange);color:#1c0e00;font-weight:900;font-size:16px;padding:12px 16px;
   }
   .review{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
   .review h3{margin:0 0 4px;font-size:19px;font-weight:900}
@@ -461,7 +471,7 @@
         </div>
         <input type="file" id="doc-camera" accept="image/*" capture="environment" class="hidden" aria-label="Fotografar a conta de luz com a câmera">
         <input type="file" id="doc-input" accept="image/*,application/pdf" multiple class="hidden" aria-label="Enviar conta de luz ou documento em PDF ou imagem">
-        <p class="dz-formats">Ou arraste e solte aqui · PDF, JPEG, PNG, WebP, BMP e GIF · foto difícil também entra: o sistema amplia, corrige rotação/contraste e tenta mais de uma leitura</p>
+        <p class="dz-formats">Ou arraste e solte aqui · PDF, JPEG, PNG, WebP, BMP e GIF · foto de WhatsApp comprimida também entra: o sistema amplia, endireita, reforça contraste/nitidez e tenta várias leituras — conta difícil vira “conta provável” para você confirmar, nunca é descartada sozinha</p>
       </div>
 
       <div class="file-list" id="doc-files" aria-live="polite"></div>
@@ -795,7 +805,9 @@
         <ul class="reflist">
           <li><b>Melhor entrada:</b> o PDF da fatura baixado do app/site da distribuidora — o texto já vem embutido e a leitura é exata.</li>
           <li>PDF escaneado e foto passam por OCR em português aqui no aparelho, com ampliação, contraste e mais de uma tentativa quando a confiança fica baixa.</li>
-          <li>Foto tremida, escura ou cortada: aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
+          <li>Foto tremida, escura, inclinada, com sombra/reflexo, de tela, cortada ou comprimida pelo WhatsApp: o sistema amplia até ~3.000 px, endireita a inclinação e a perspectiva da folha, e roda um <b>ensemble de tentativas</b> (contraste local, nitidez, limiar adaptativo, divisão de fundo, canal de cor, inversão, suavização anti-moiré, rotações, regiões do topo/histórico/itens e passes só de dígitos/meses/palavras-chave), fundindo por <b>votação por campo</b>. Campo dividido mostra as alternativas (“li 180 ou 130?”) para você tocar na certa. Com qualquer sinal de conta, ela entra como <b>conta provável</b> para confirmação de 1 toque — nunca é ignorada. Se mesmo assim não reconhecer, o botão <b>“É uma conta de luz”</b> no arquivo força a leitura.</li>
+          <li>Quando um bloco some na foto, o sistema cruza os outros: ligação pelo custo de disponibilidade (30/50/100) ou pela tensão, consumo do mês pelos itens TUSD/TE ou pelo medidor, distribuidora pela cidade/UF. Toda inferência vem marcada <b>“inferido — confirme”</b>, nunca silenciosa.</li>
+          <li>Se faltar um bloco (histórico, ligação, ICMS…), o sistema mantém o que leu e pede foto complementar só daquele bloco. Aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
           <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
           <li>RG/CNH enviado junto só marca “documento enviado” — nome e número não são lidos, exibidos nem copiados.</li>
           <li>Da conta, nome do titular, endereço/cidade, código de instalação e número da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
@@ -2245,13 +2257,25 @@ function extrairCliente(linhas, linhasNorm, norm){
   }
 
   /* ----- código de instalação / UC ----- */
-  var reInst = /(c[oó]digo de instala[cç][aã]o|instala[cç][aã]o|unidade consumidora|conta contrato|c[oó]digo do cliente|n[uú]mero do cliente|cliente n[uú]mero|\buc\b)\s*[:nºo.]*\s*([0-9][0-9.\-/ ]{3,}[0-9]|[A-Za-z0-9][A-Za-z0-9.\-/]{4,})/i;
+  var reInst = /(c[oó]digo de instala[cç][aã]o|instala[cç][aã]o|unidade consumidora|conta contrato|c[oó]digo do cliente|n[uú]mero do cliente|cliente n[uú]mero|n[uú]mero da uc|\buc\b)\s*[:nºo.]*\s*([0-9][0-9.\-/ ]{3,}[0-9]|[A-Za-z0-9][A-Za-z0-9.\-/]{4,})/i;
   for(var k=0;k<linhas.length && !cliente.codigoInstalacao.valor;k++){
     var mInst = linhas[k].match(reInst);
     if(mInst){
       var codigo = mInst[2].replace(/\s+/g,"").trim();
       if(codigo.replace(/\D/g,"").length>=5){
         cliente.codigoInstalacao = campoCliente(codigo, "alto", "");
+      }
+    }
+  }
+  if(!cliente.codigoInstalacao.valor){
+    /* CPFL DANF3E: "Número da UC" é cabeçalho, valor na linha abaixo */
+    for(var ku=0;ku<linhas.length-1 && !cliente.codigoInstalacao.valor;ku++){
+      if(/n[uú]mero da uc/i.test(linhas[ku])){
+        var mUc = linhas[ku+1].match(/([0-9][0-9.\- ]{4,}[0-9])/);
+        if(mUc && mUc[1].replace(/\D/g,"").length>=5){
+          cliente.codigoInstalacao = campoCliente(
+            mUc[1].replace(/\s+/g,"").trim(), "alto", "");
+        }
       }
     }
   }
@@ -2314,6 +2338,86 @@ function distanciaEdicao(a, b){
   }
   return d[m][n];
 }
+/* Sinais fracos acumulados de conta de luz (caso C01: foto de
+   WhatsApp comprimida, OCR ~44%). Nenhum sinal sozinho precisa
+   estar perfeito: ruído típico de OCR (rn->m, kwh->kwn, CPFL->CPEL)
+   conta. "Outro documento" só quando NÃO há sinal nenhum. */
+function sinaisContaLuz(texto, norm, sinalVisual){
+  norm = norm || normalizarTexto(texto);
+  /* rn lido no lugar de m é o erro clássico: consurno, vencirnento */
+  var n = " " + norm.replace(/rn/g,"m") + " ";
+  var sinais = [];
+  function add(rotulo, peso, condicao){ if(condicao) sinais.push({rotulo:rotulo, peso:peso}); }
+  add("kWh", 3, /\bk\s*w\s*[hn]\b/.test(n) || /\(kwh\)/.test(n));
+  add("consumo", 2, /consumo/.test(n));
+  add("histórico", 2, /historico/.test(n));
+  add("vencimento", 2, /vencimento/.test(n));
+  add("tarifa/bandeira/TUSD", 2, /tarifa|bandeira|\btusd\b|custo de disponibilidade|disponibilidade/.test(n));
+  add("total a pagar", 2, /total a pagar|valor a pagar|total.*\bpagar\b/.test(n));
+  add("instalação/UC", 2, /instalacao|unidade consumidora|conta contrato|\buc\b/.test(n));
+  add("energia elétrica", 2, /energia eletrica|conta de energia|conta de luz/.test(n));
+  add("DANF3E/nota fiscal de energia", 2,
+    /danf3e|danfe|documento auxiliar da nota fiscal/.test(n));
+  add("ligação/fornecimento", 2,
+    /ligacao|fornecimento|monofasic|bifasic|trifasic|mono[-\s]fasic|bi[-\s]fasic|tri[-\s]fasic/.test(n));
+  add("distribuidora", 1, /distribuidora|concessionaria/.test(n));
+  add("ICMS/tributos", 1, /\bicms\b/.test(n) || (/\bpis\b/.test(n) && /\bcofins\b/.test(n)));
+  add("leitura/medidor", 1, /\bleitura\b|\bmedidor\b|iluminacao publica/.test(n));
+  add("classe/subclasse/grupo", 1,
+    /classe|subclasse|grupo\s*[ab]\b|classificacao tarifaria/.test(n));
+  add("fatura", 1, /\bfatura\b/.test(n));
+  /* nome de distribuidora, mesmo com 1 letra trocada (CPEL, ENFL) */
+  add("nome de distribuidora", 3,
+    /\b(cpfl|cpel|cpfi|enel|enfl|cemig|copel|celesc|coelba|cosern|elektro|energisa|equatorial|neoenergia|light)\b/.test(n) ||
+    /\bc\s*p\s*f\s*l\b/.test(n) ||
+    /companhia paulista de forca e luz/.test(n));
+  /* meses do histórico: abreviatura com ano ou em maiúsculas no original */
+  var meses = {};
+  var mMesAno = norm.match(/\b(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\s*[\/\-]\s*\d{2,4}\b/g) || [];
+  mMesAno.forEach(function(m){ meses[m.slice(0,3)] = true; });
+  var mMesCaps = String(texto||"").match(/\b(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)\b/g) || [];
+  mMesCaps.forEach(function(m){ meses[m.toLowerCase()] = true; });
+  var nMeses = Object.keys(meses).length;
+  add("meses do histórico", nMeses>=3 ? 2 : 1, nMeses>=2);
+  add("valores em R$", 1, /r\s*\$/.test(norm) || /\brs\s*\d+[.,]\d{2}\b/.test(norm));
+  var datas = norm.match(/\b\d{2}\/\d{2}\/\d{2,4}\b/g) || [];
+  add("datas da fatura", 1, datas.length>=2);
+  /* linha digitável / código de barras lido como sequência longa */
+  var digitosLongos = (norm.match(/(?:\b\d{4,}[ .]){2,}\d{2,}\b/g) || [])
+    .some(function(s){ return s.replace(/\D/g,"").length>=20; });
+  add("código de barras no texto", 2, digitosLongos || /\b\d{30,}\b/.test(norm));
+  if(sinalVisual) add("código de barras/QR na imagem", 2, true);
+  /* sequência de números plausíveis de kWh (rótulos do gráfico etc.) */
+  var plausiveis = (norm.match(/\b\d{2,4}\b/g) || []).filter(function(t){
+    var v = Number(t);
+    return v>=10 && v<=2000 && !(v>=2015 && v<=2035);
+  });
+  add("sequência de números (kWh)", 1, plausiveis.length>=8);
+  var pontos = sinais.reduce(function(s,x){ return s+x.peso; }, 0);
+  return {pontos:pontos, rotulos:sinais.map(function(x){ return x.rotulo; })};
+}
+/* quantos campos de elegibilidade foram de fato extraídos —
+   é isto que escolhe a tentativa vencedora do OCR, não só a
+   confiança média (foto borrada pode ter confiança baixa e
+   mesmo assim entregar distribuidora + ligação + histórico) */
+function camposCriticosExtraidos(campos){
+  if(!campos) return 0;
+  var n = 0;
+  function tem(k){
+    var c = campos[k];
+    if(!c) return false;
+    return Array.isArray(c.valor) ? c.valor.length>=3 :
+      (c.valor!=="" && c.valor!==null && c.valor!==undefined && c.valor!=="nao-sei");
+  }
+  ["distribuidora","ligacao","consumos","grupo","icms","vencimento"].forEach(function(k){
+    if(tem(k)) n++;
+  });
+  ["tarifaSocial","tarifaBranca","energiaReativa","geracaoPropria"].forEach(function(k){
+    var c = campos[k];
+    if(c && (c.valor==="sim" || c.valor==="nao")) n++;
+  });
+  return n;
+}
 function parseDocumento(textoBruto, opcoes){
   opcoes = opcoes || {};
   var texto = String(textoBruto||"");
@@ -2333,15 +2437,18 @@ function parseDocumento(textoBruto, opcoes){
     return l ? l.original : "";
   }
 
-  /* ----- classificação: conta de luz x documento pessoal ----- */
-  var contaScore = 0, pessoalScore = 0;
-  if(/kwh/.test(norm)) contaScore += 3;
-  if(/historico de consumo/.test(norm)) contaScore += 3;
-  if(/distribuidora|concessionaria/.test(norm)) contaScore += 2;
-  if(/vencimento/.test(norm)) contaScore += 2;
-  if(/energia eletrica|conta de luz|fatura/.test(norm)) contaScore += 2;
-  if(/icms/.test(norm)) contaScore += 1;
-  if(/leitura (anterior|atual)|bandeira tarifaria|iluminacao publica/.test(norm)) contaScore += 1;
+  /* ----- classificação: sinais fracos acumulados -----
+     Conta de cliente chega comprimida pelo WhatsApp e o OCR erra
+     letras: qualquer sinal de conta já entra na extração como
+     "conta provável" (confirmação de 1 toque). "Outro documento"
+     só quando não há nenhum sinal de conta nem de documento
+     pessoal — e mesmo aí o botão "É uma conta de luz" força. */
+  var sinais = sinaisContaLuz(texto, norm, opcoes.sinalVisual);
+  if(opcoes.forcarConta){
+    sinais.pontos += 2;
+    sinais.rotulos.push("confirmado pela equipe: é uma conta de luz");
+  }
+  var pessoalScore = 0;
   if(/carteira nacional de habilitacao|permissao para dirigir/.test(norm)) pessoalScore += 4;
   if(/registro geral|carteira de identidade|documento de identidade/.test(norm)) pessoalScore += 4;
   if(/filiacao/.test(norm)) pessoalScore += 2;
@@ -2349,8 +2456,9 @@ function parseDocumento(textoBruto, opcoes){
   if(/orgao (emissor|expedidor)/.test(norm)) pessoalScore += 2;
   if(/republica federativa/.test(norm)) pessoalScore += 1;
   var tipo = "incerto";
-  if(pessoalScore>=4 && contaScore<4) tipo = "documento-pessoal";
-  else if(contaScore>=3) tipo = "conta";
+  if(!opcoes.forcarConta && pessoalScore>=4 && sinais.pontos<6) tipo = "documento-pessoal";
+  else if(sinais.pontos>=6) tipo = "conta";
+  else if(sinais.pontos>=1) tipo = "conta-provavel";
 
   var campos = {};
   var legibilidade = {caracteres:texto.trim().length, palavras:palavras,
@@ -2359,7 +2467,7 @@ function parseDocumento(textoBruto, opcoes){
   if(tipo==="documento-pessoal"){
     /* Gate de privacidade: nada de nome/CPF/número — só presença. */
     ["distribuidora","ligacao","grupo","tarifaSocial","tarifaBranca","energiaReativa",
-     "geracaoPropria","debito","titularTipo","fatura","vencimento","emissao"].forEach(function(k){
+     "geracaoPropria","debito","titularTipo","fatura","vencimento","emissao","totalPagar"].forEach(function(k){
       campos[k] = campoDoc(k==="ligacao"||k==="grupo"?"nao-sei":"", "nao-encontrado", "",
         "Documento pessoal: dados não extraídos.");
     });
@@ -2369,7 +2477,8 @@ function parseDocumento(textoBruto, opcoes){
       "Documento pessoal detectado ("+palavras+" palavras legíveis). Nome e número não foram lidos nem guardados.");
     return {tipo:tipo, classificacao:"documento-pessoal", campos:campos, textoMascarado:"",
             cliente:clienteVazio("Documento pessoal: dados não extraídos."),
-            legibilidade:legibilidade, score:1};
+            legibilidade:legibilidade, score:1,
+            sinaisConta:sinais.rotulos, sinaisPontos:sinais.pontos};
   }
 
   /* ----- distribuidora ----- */
@@ -2391,10 +2500,31 @@ function parseDocumento(textoBruto, opcoes){
     return campoDoc(id, confianca, trecho(regexFonte), nota);
   }
   var dist = null;
+  /* CPFL com ruído de foto comprimida: CPFL/CPEL/CPFI/C P F L e o
+     nome da área também garbled (PAULISTA, PIRATININGA, SANTA CRUZ).
+     Leitura exata = confiança alta; com letra trocada = média,
+     para confirmar com 1 toque (Piratininga SP está fora). */
+  var reCpfl = /\bcp[fe][li1]\b|\bc\s*p\s*f\s*l\b/;
+  if(/companhia paulista de forca e luz/.test(norm)){
+    /* DANF3E CPFL: nome por extenso no topo, mesmo se o logo falhar */
+    dist = distCampo("cpfl-paulista-sp", "alto",
+      /companhia paulista de forca e luz/, "");
+  }
+  if(!dist && reCpfl.test(norm)){
+    var cpflExata = /\bcpfl\b/.test(norm);
+    var confCpfl = cpflExata ? "alto" : "medio";
+    var notaRuido = cpflExata ? "" :
+      "Nome lido com ruído na foto — sugestão CPFL, confirme com 1 toque se bate com a fatura. ";
+    if(/piratininga|piratining/.test(norm)){
+      dist = distCampo("cpfl-piratininga-sp", confCpfl, reCpfl,
+        notaRuido+"CPFL Piratininga (não atendida no APN dez/2026).");
+    } else if(/pau[li1][li1]sta|paul[li1]sta|pauista|paullsta|paulista/.test(norm)){
+      dist = distCampo("cpfl-paulista-sp", confCpfl, reCpfl, notaRuido);
+    } else if(/santa\s*cruz|santa\s*crus/.test(norm)){
+      dist = distCampo("cpfl-santa-cruz-sp", confCpfl, reCpfl, notaRuido);
+    }
+  }
   var especificas = [
-    [/cpfl\s+piratininga/, "cpfl-piratininga-sp", "CPFL Piratininga (não atendida no APN dez/2026)."],
-    [/cpfl\s+paulista/, "cpfl-paulista-sp", ""],
-    [/cpfl\s+santa\s+cruz/, "cpfl-santa-cruz-sp", ""],
     [/energisa\s+minas[-\s]rio/, "energisa-minas-rio-rj", ""],
     [/neoenergia\s+elektro|\belektro\b/, "elektro-sp", "Elektro (Neoenergia) — confira a UF na fatura."],
     [/\bcemig\b/, "cemig-mg", ""],
@@ -2433,8 +2563,8 @@ function parseDocumento(textoBruto, opcoes){
   }
   if(!dist) dist = resolverMarca(/\benel\b/, {sp:"enel-sp",ce:"enel-ce",rj:"enel-rj"}, "enel-sem-uf", "Enel");
   if(!dist) dist = resolverMarca(/\bedp\b/, {sp:"edp-sp",es:"edp-es"}, "edp-sem-uf", "EDP");
-  if(!dist && /\bcpfl\b/.test(norm)){
-    dist = distCampo("cpfl-sem-uf", "baixo", /\bcpfl\b/,
+  if(!dist && reCpfl.test(norm)){
+    dist = distCampo("cpfl-sem-uf", "baixo", reCpfl,
       "CPFL sem identificar qual (Paulista, Santa Cruz ou Piratininga) — confirme: Piratininga SP está fora da cobertura.");
   }
   if(!dist) dist = resolverMarca(/\benergisa\b/,
@@ -2484,7 +2614,15 @@ function parseDocumento(textoBruto, opcoes){
         "Neoenergia sem identificar a distribuidora/UF — confirme."); }]
     ];
     var palavrasDoc = {};
-    (norm.match(/[a-z]{4,12}/g)||[]).forEach(function(p){ palavrasDoc[p] = true; });
+    /* palavras comuns da fatura não viram marca: "energia" não é
+       Energisa, "eletrica" não é Elektro */
+    var palavrasComuns = {energia:1,eletrica:1,consumo:1,historico:1,fatura:1,
+      tarifa:1,bandeira:1,leitura:1,vencimento:1,instalacao:1,distribuidora:1,
+      companhia:1,paulista:1,residencial:1,comercial:1,desconto:1,social:1,
+      fornecimento:1,classificacao:1,documento:1,auxiliar:1,medidor:1};
+    (norm.match(/[a-z]{4,12}/g)||[]).forEach(function(p){
+      if(!palavrasComuns[p]) palavrasDoc[p] = true;
+    });
     var melhorFuzzy = null;
     Object.keys(palavrasDoc).forEach(function(palavra){
       marcasFuzzy.forEach(function(marca){
@@ -2516,9 +2654,10 @@ function parseDocumento(textoBruto, opcoes){
     ["mono", /mon[oa0]fasic[oa]|mono[-\s]fasic[oa]|uma fase|1\s*fase\b/]
   ];
   var lig = null;
-  /* prioridade: linha de contexto (ligação/padrão/fases/tipo) */
+  /* prioridade: linha de contexto — na CPFL é "Tipo de
+     fornecimento: Bifásico" / "Ligação: ..." */
   for(var li=0; li<linhasNorm.length && !lig; li++){
-    if(/ligacao|padrao|fases|tipo de fornecimento/.test(linhasNorm[li])){
+    if(/ligacao|padrao|fases|fornecimento/.test(linhasNorm[li])){
       for(var lj=0; lj<ligPadroes.length; lj++){
         if(ligPadroes[lj][1].test(linhasNorm[li])){
           lig = campoDoc(ligPadroes[lj][0], "alto", linhas[li].trim(), "");
@@ -2553,8 +2692,7 @@ function parseDocumento(textoBruto, opcoes){
     tensao && tensao.volts>2300 ? "Tensão acima de 2.300 V: sinal de Grupo A (alta tensão)." : "");
 
   /* ----- benefícios impeditivos ----- */
-  campos.tarifaSocial = detectarBeneficio(linhas, linhasNorm,
-    /tarifa social|baixa renda|desconto social|beneficio social|\btsee\b/, "Tarifa Social/desconto social");
+  campos.tarifaSocial = detectarTarifaSocial(linhas, linhasNorm, norm);
   campos.tarifaBranca = detectarBeneficio(linhas, linhasNorm,
     /tarifa branca|modalidade tarifaria branca/, "Tarifa Branca");
   campos.energiaReativa = detectarBeneficio(linhas, linhasNorm,
@@ -2584,18 +2722,194 @@ function parseDocumento(textoBruto, opcoes){
   campos.vencimento = extrairData(linhas, linhasNorm, /vencimento/);
   campos.emissao = extrairData(linhas, linhasNorm, /emissao|data de leitura/);
 
+  /* ----- inferências cruzadas (sempre marcadas p/ confirmação) -----
+     Foto ruim apaga um bloco, mas outro bloco entrega o mesmo dado:
+     ligação pelo custo de disponibilidade/tensão, consumo do mês
+     pelos itens TUSD/TE, distribuidora pela cidade/UF. Nunca
+     silencioso: confiança média/baixa + nota "inferido — confirme". */
+  /* candidato interno p/ inferência; só é exposto se não for "outro" */
+  var clienteCandidato = extrairCliente(linhas, linhasNorm, norm);
+  if(campos.ligacao.valor==="nao-sei"){
+    var ligInferida = null, fonteInferida = "", notaInferida = "";
+    for(var di=0;di<linhasNorm.length && !ligInferida;di++){
+      if(/disponibilidade/.test(linhasNorm[di])){
+        var numsDisp = numerosDaLinha(linhasNorm[di])
+          .map(function(x){ return x.valor; })
+          .filter(function(v){ return v===30||v===50||v===100; });
+        if(numsDisp.length){
+          ligInferida = {30:"mono",50:"bi",100:"tri"}[numsDisp[0]];
+          fonteInferida = linhas[di].trim();
+          notaInferida = "Inferido do custo de disponibilidade faturado ("+
+            numsDisp[0]+" kWh) — confirme com 1 toque.";
+        }
+      }
+    }
+    if(!ligInferida && /127\s*\/\s*220/.test(norm)){
+      ligInferida = "bi";
+      fonteInferida = trecho(/127\s*\/\s*220/);
+      notaInferida = "Inferido da tensão de fornecimento 127/220 V — confirme com 1 toque.";
+    }
+    if(!ligInferida && /220\s*\/\s*380/.test(norm)){
+      ligInferida = "tri";
+      fonteInferida = trecho(/220\s*\/\s*380/);
+      notaInferida = "Inferido da tensão de fornecimento 220/380 V — confirme com 1 toque.";
+    }
+    if(!ligInferida && /tensao nominal[^0-9]{0,30}127\b/.test(norm) &&
+       !/127\s*\/\s*220/.test(norm)){
+      ligInferida = "mono";
+      fonteInferida = trecho(/tensao nominal/);
+      notaInferida = "Inferido da tensão nominal de 127 V — confirme com 1 toque.";
+    }
+    if(ligInferida){
+      campos.ligacao = campoDoc(ligInferida, "medio", fonteInferida, notaInferida);
+    }
+  }
+  if(!campos.consumos.valor || campos.consumos.valor.length<3){
+    /* consumo do mês pelos itens de energia / consumo faturado /
+       faixas do Desconto Social / tabela do medidor */
+    var qtdItens = [], fonteItem = "";
+    /* faixas CPFL: "Consumo 0 a 120 kWh (TUSD) ... 120,00" +
+       "Consumo Maior a 120 kWh (TUSD) ... 284,00" somam o mês */
+    var faixaBaixaQtd = null, faixaAltaQtd = null;
+    for(var fi=0;fi<linhasNorm.length;fi++){
+      var lnFaixa = linhasNorm[fi];
+      var ehBaixa = /consumo 0 a 120/.test(lnFaixa);
+      var ehAlta = /consumo maior a 120|consumo acima de 120/.test(lnFaixa);
+      if((ehBaixa||ehAlta) && /\btusd\b/.test(lnFaixa)){
+        var numsFaixa = numerosDaLinha(lnFaixa).filter(function(x){
+          return /[.,]/.test(x.token) && x.valor>=5 && x.valor<=20000;
+        });
+        if(numsFaixa.length){
+          if(ehBaixa && faixaBaixaQtd===null) faixaBaixaQtd = numsFaixa[0].valor;
+          if(ehAlta && faixaAltaQtd===null) faixaAltaQtd = numsFaixa[0].valor;
+          fonteItem = fonteItem || linhas[fi].trim();
+        }
+      }
+    }
+    if(faixaBaixaQtd!==null && faixaAltaQtd!==null){
+      qtdItens.push(faixaBaixaQtd+faixaAltaQtd);
+    }
+    for(var qi=0;qi<linhasNorm.length && !qtdItens.length;qi++){
+      var lnItem = linhasNorm[qi];
+      if(/consumo faturado|energia consumida|\btusd\b|\bte\b.*kwh|kwh.*\bte\b/.test(lnItem) &&
+         !/historico|media|disponibilidade|0 a 120|maior a 120/.test(lnItem)){
+        var numsItem = numerosDaLinha(lnItem).filter(function(x){
+          var depoisItem = lnItem.slice(x.fim, x.fim+8);
+          return x.valor>=10 && x.valor<=20000 && /^\s*kwh/.test(depoisItem);
+        });
+        if(numsItem.length && qtdItens.indexOf(numsItem[0].valor)<0){
+          qtdItens.push(numsItem[0].valor);
+          fonteItem = fonteItem || linhas[qi].trim();
+        }
+      }
+    }
+    if(!qtdItens.length){
+      /* rodapé do medidor: "Energia Ativa-kWh único ... Consumo 404" */
+      for(var mi=0;mi<linhasNorm.length && !qtdItens.length;mi++){
+        if(/energia ativa/.test(linhasNorm[mi])){
+          var numsMedidor = numerosDaLinha(linhasNorm[mi])
+            .filter(function(x){ return x.valor>=10 && x.valor<=20000; });
+          if(numsMedidor.length){
+            qtdItens.push(numsMedidor[numsMedidor.length-1].valor);
+            fonteItem = linhas[mi].trim();
+          }
+        }
+      }
+    }
+    if(qtdItens.length){
+      var campoInferido = campoDoc(qtdItens.slice(0,24), "baixo", fonteItem,
+        "Inferido dos itens da fatura (faixas TUSD/TE, consumo faturado ou medidor) — é só o mês atual; "+
+        "fotografe o histórico de consumo para fechar a média. Confirme os valores.");
+      campos.consumos = campoInferido;
+    }
+  }
+  if(!campos.distribuidora.valor && clienteCandidato.cidadeUf.valor){
+    var mUf = clienteCandidato.cidadeUf.valor.match(/-\s*([A-Z]{2})\s*$/);
+    var porUf = {PR:"copel-pr",SC:"celesc-sc",BA:"coelba-ba",RN:"cosern-rn",
+      CE:"enel-ce",PA:"equatorial-pa",MA:"equatorial-ma",PI:"equatorial-pi",
+      AL:"equatorial-al",TO:"energisa-to",MT:"energisa-mt",MS:"energisa-ms",
+      GO:"equatorial-go",ES:"edp-es",PE:"neoenergia-pe",PB:"energisa-pb",
+      SE:"energisa-se"};
+    if(mUf && porUf[mUf[1]]){
+      campos.distribuidora = campoDoc(porUf[mUf[1]], "medio", "",
+        "Inferido da cidade/UF do endereço ("+mUf[1]+
+        ", distribuidora única na lista) — confirme com 1 toque.");
+    }
+  }
+  /* total a pagar + validação da soma dos itens: dígito duvidoso
+     (3/8, 1/7, 5/6, 0/8) só é corrigido se a soma fechar */
+  campos.totalPagar = campoDoc("", "nao-encontrado", "", "Total a pagar não identificado.");
+  var totalValor = null, fonteTotal = "";
+  for(var ti=0;ti<linhasNorm.length;ti++){
+    if(/total a pagar|valor a pagar|total da fatura/.test(linhasNorm[ti])){
+      var numsTotal = numerosDaLinha(linhasNorm[ti])
+        .filter(function(x){ return x.valor>0 && x.valor<100000; });
+      if(numsTotal.length){
+        totalValor = numsTotal[numsTotal.length-1].valor;
+        fonteTotal = linhas[ti].trim();
+      } else if(ti+1<linhasNorm.length && /r\$/.test(linhasNorm[ti+1])){
+        /* faixa verde: valor na linha abaixo do cabeçalho */
+        var numsAbaixo = numerosDaLinha(linhasNorm[ti+1])
+          .filter(function(x){ return x.valor>0 && x.valor<100000; });
+        if(numsAbaixo.length){
+          totalValor = numsAbaixo[numsAbaixo.length-1].valor;
+          fonteTotal = linhas[ti+1].trim();
+        }
+      }
+    }
+  }
+  if(totalValor!==null){
+    var itensValores = [];
+    for(var ii=0;ii<linhasNorm.length;ii++){
+      if(/\btusd\b|\bte\b|icms|pis|cofins|iluminacao|bandeira|disponibilidade/.test(linhasNorm[ii]) &&
+         /r\$/.test(linhasNorm[ii])){
+        var numsItemR = numerosDaLinha(linhasNorm[ii])
+          .filter(function(x){ return x.valor>0 && x.valor<100000; });
+        if(numsItemR.length) itensValores.push(numsItemR[numsItemR.length-1].valor);
+      }
+    }
+    var notaTotal = "";
+    if(itensValores.length>=3){
+      var somaItens = itensValores.reduce(function(a,b){return a+b;},0);
+      if(Math.abs(somaItens-totalValor)<=0.02){
+        notaTotal = "Soma dos itens confere com o total — dígitos validados.";
+      } else {
+        var trocas = {"3":"8","8":"3","1":"7","7":"1","5":"6","6":"5","0":"8"};
+        var achouTroca = false;
+        for(var vi=0;vi<itensValores.length && !achouTroca;vi++){
+          var textoValor = itensValores[vi].toFixed(2);
+          for(var ci=0;ci<textoValor.length && !achouTroca;ci++){
+            var digito = textoValor.charAt(ci);
+            if(!trocas[digito]) continue;
+            var corrigido = parseFloat(textoValor.slice(0,ci)+trocas[digito]+textoValor.slice(ci+1));
+            if(Math.abs(somaItens-itensValores[vi]+corrigido-totalValor)<=0.02){
+              notaTotal = "Um item lido como R$ "+fmt1(itensValores[vi])+
+                " só fecha a soma do total se for R$ "+fmt1(corrigido)+
+                " (troca de dígito do OCR) — confira na fatura.";
+              achouTroca = true;
+            }
+          }
+        }
+      }
+    }
+    campos.totalPagar = campoDoc("R$ "+fmt1(totalValor), "medio", fonteTotal, notaTotal);
+  }
+
   /* ----- fatura em mãos / qualidade ----- */
   var conf = legibilidade.confiancaOCR;
   if(tipo==="conta" && texto.trim().length>=250 && (conf===null || conf>=55)){
     campos.fatura = campoDoc("sim", conf===null?"alto":"medio", "",
       conf===null ? "Texto embutido do PDF lido por completo." :
         "Leitura com confiança média de "+Math.round(conf)+"%.");
-  } else if(tipo==="conta"){
+  } else if(tipo==="conta" || tipo==="conta-provavel"){
     campos.fatura = campoDoc("incompleta", "baixo", "",
-      "Texto curto ou confiança baixa — pode ser foto cortada/tremida ou PDF escaneado fraco. Confira se a fatura está completa.");
+      (tipo==="conta-provavel"
+        ? "Conta provável (sinais: "+sinais.rotulos.join(", ")+") — foto difícil/comprimida. "
+        : "Texto curto ou confiança baixa. ")+
+      "Confira se a fatura está completa e confirme os campos destacados; se faltar um bloco, fotografe só ele.");
   } else {
     campos.fatura = campoDoc("", "nao-encontrado", "",
-      "Não deu para confirmar que é uma fatura completa — confira o documento.");
+      "Nenhum sinal de conta de luz neste documento — se é uma conta, use o botão “É uma conta de luz”.");
   }
   campos.documento = campoDoc("nao-sei", "nao-encontrado", "",
     "Documento do titular não enviado junto (ou não detectado).");
@@ -2608,12 +2922,20 @@ function parseDocumento(textoBruto, opcoes){
     if(temValor) score += CONFIANCA_PESO[c.confianca] || 0;
   });
 
-  var classificacao = tipo==="conta" ? "conta" : (score>=4 ? "conta" : "outro");
-  var cliente = classificacao==="conta" ? extrairCliente(linhas, linhasNorm, norm)
-    : clienteVazio("");
+  /* campos extraídos também são sinal: distribuidora + histórico
+     lidos nunca viram "outro", mesmo se as palavras-chave falharem */
+  var criticos = camposCriticosExtraidos(campos);
+  var classificacao;
+  if(tipo==="conta" || criticos>=4) classificacao = "conta";
+  else if(tipo==="conta-provavel" || sinais.pontos>=1 || criticos>=1) classificacao = "conta-provavel";
+  else classificacao = "outro";
+  if(classificacao==="conta" && tipo!=="conta") tipo = "conta";
+  if(classificacao==="conta-provavel" && tipo==="incerto") tipo = "conta-provavel";
+  var cliente = classificacao!=="outro" ? clienteCandidato : clienteVazio("");
   return {tipo:tipo, classificacao:classificacao, campos:campos, cliente:cliente,
           textoMascarado:mascararDadosCliente(texto, cliente),
-          legibilidade:legibilidade, score:score};
+          legibilidade:legibilidade, score:score, criticos:criticos,
+          sinaisConta:sinais.rotulos, sinaisPontos:sinais.pontos};
 }
 
 function numerosDaLinha(linhaNorm){
@@ -2632,8 +2954,10 @@ function numerosDaLinha(linhaNorm){
 }
 var MESES_DOC = {jan:1,janeiro:1,fev:2,fevereiro:2,mar:3,marco:3,abr:4,abril:4,mai:5,maio:5,
   jun:6,junho:6,jul:7,julho:7,ago:8,agosto:8,set:9,setembro:9,out:10,outubro:10,
-  nov:11,novembro:11,dez:12,dezembro:12};
-var RE_MES = /\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b/;
+  nov:11,novembro:11,dez:12,dezembro:12,
+  /* OCR troca O por 0 nos meses do gráfico: 0UT, AG0, N0V */
+  "0ut":10,"ag0":8,"n0v":11};
+var RE_MES = /\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|mar|abr|mai|jun|jul|ago|ag0|set|out|0ut|nov|n0v|dez)\b/;
 
 function extrairConsumos(linhas, linhasNorm, norm){
   var entradas = []; /* {chave, valor, fonte} */
@@ -2651,9 +2975,12 @@ function extrairConsumos(linhas, linhasNorm, norm){
   function candidatoDaLinha(ln, posMes){
     var nums = numerosDaLinha(ln);
     var i, n;
-    /* número colado em "kwh" tem prioridade */
+    /* número colado em "kwh" tem prioridade — só depois do mês:
+       linha mesclada itens+histórico ("Consumo 0 a 120 kWh ...
+       OUT/26 404") não pode devolver o 120 da faixa */
     for(i=0;i<nums.length;i++){
       n = nums[i];
+      if(n.indice < posMes) continue;
       var depois = ln.slice(n.fim, n.fim+8);
       if(/^\s*kwh/.test(depois) && n.valor>=5 && n.valor<=20000) return n.valor;
     }
@@ -2669,9 +2996,10 @@ function extrairConsumos(linhas, linhasNorm, norm){
       return true;
     });
     if(!plausiveis.length) return null;
-    /* "JAN 30 dias 180": 28–31 seguido de valor maior tende a ser dias */
-    if(plausiveis.length>1 && plausiveis[0].valor>=28 && plausiveis[0].valor<=31 &&
-       plausiveis[1].valor>40 && /dias|periodo/.test(ln)){
+    /* "JAN 30 180" / "JAN 26 152": primeiro número pequeno seguido
+       de valor maior tende a ser dias do período ou ano (26) */
+    if(plausiveis.length>1 && plausiveis[0].valor>=20 && plausiveis[0].valor<=35 &&
+       plausiveis[1].valor>40){
       return plausiveis[1].valor;
     }
     return plausiveis[0].valor;
@@ -2680,8 +3008,26 @@ function extrairConsumos(linhas, linhasNorm, norm){
   for(var i=0;i<linhasNorm.length;i++){
     var ln = linhasNorm[i];
     if(!ln.trim()) continue;
-    if(/vencimento|emissao|leitura anterior|leitura atual|total a pagar|valor total/.test(ln) &&
+    if(/vencimento|emissao|leitura anterior|leitura atual|leitura proximo|apresentacao|total a pagar|valor total|data de leitura/.test(ln) &&
        !/historico/.test(ln)) continue;
+
+    /* vários pares mês-valor na mesma linha (tabela CPFL lida de
+       corrido): "JAN/26 152 FEV/26 148 MAR/26 161 ..." */
+    var rePar = new RegExp(RE_MES.source+"\\s*(?:[\\/\\-]\\s*(\\d{2,4}))?\\s+"+
+      "(\\d{1,3}(?:\\.\\d{3})+|\\d+(?:[.,]\\d+)?)\\s*(?:kwh)?\\b", "g");
+    var pares = [], mPar;
+    while((mPar = rePar.exec(ln)) !== null){
+      var vPar = parseNumeroBR(mPar[3]);
+      if(vPar>=10 && vPar<=20000 && !(vPar>=2015 && vPar<=2035)){
+        pares.push({mes:mPar[1], ano:mPar[2]||"", valor:vPar});
+      }
+    }
+    if(pares.length>=3){
+      pares.forEach(function(p){
+        adicionar((p.ano?p.ano+"-":"")+"mes-"+MESES_DOC[p.mes], p.valor, linhas[i].trim());
+      });
+      continue;
+    }
 
     /* linha só com meses + linha seguinte só com valores (tabela em colunas) */
     var mesesNaLinha = ln.match(new RegExp(RE_MES.source, "g")) || [];
@@ -2695,6 +3041,19 @@ function extrairConsumos(linhas, linhasNorm, norm){
         i++; continue;
       }
     }
+    /* gráfico de barras (CPFL): rótulos numéricos sobre as barras
+       numa linha, meses embaixo na linha seguinte */
+    var valoresLinha = numerosDaLinha(ln)
+      .filter(function(x){ return x.valor>=10 && x.valor<=20000 && !/^\d{4}$/.test(x.token); });
+    if(valoresLinha.length>=3 && mesesNaLinha.length<3 && i+1<linhasNorm.length){
+      var mesesAbaixo = linhasNorm[i+1].match(new RegExp(RE_MES.source, "g")) || [];
+      if(mesesAbaixo.length>=3){
+        for(var g=0; g<Math.min(mesesAbaixo.length, valoresLinha.length); g++){
+          adicionar("mes-"+MESES_DOC[mesesAbaixo[g]], valoresLinha[g].valor, linhas[i].trim());
+        }
+        i++; continue;
+      }
+    }
 
     var mMes = ln.match(RE_MES);
     var mData = ln.match(/\b(0?[1-9]|1[0-2])\/(20\d{2}|\d{2})\b/);
@@ -2704,9 +3063,12 @@ function extrairConsumos(linhas, linhasNorm, norm){
         var ano = mData[2].length===2 ? "20"+mData[2] : mData[2];
         chave = ano+"-"+mData[1]; pos = ln.indexOf(mData[0])+mData[0].length;
       } else {
-        var anoMes = ln.match(/\b(20\d{2})\b/) || ln.match(/[\/\- ](\d{2})\b/);
-        chave = (anoMes?anoMes[1]:"")+"-mes-"+MESES_DOC[mMes[1]];
         pos = ln.indexOf(mMes[0])+mMes[0].length;
+        /* ano só colado no mês (OUT/26) ou por extenso — a coluna
+           de dias do gráfico CPFL ("SET 380 31") não é ano */
+        var anoMes = ln.slice(pos).match(/^[\/\-](\d{2,4})\b/) ||
+          ln.match(/\b(20\d{2})\b/);
+        chave = (anoMes?anoMes[1]:"")+"-mes-"+MESES_DOC[mMes[1]];
       }
       var valor = candidatoDaLinha(ln, pos);
       if(valor===null && i+1<linhasNorm.length && !RE_MES.test(linhasNorm[i+1])){
@@ -2719,28 +3081,60 @@ function extrairConsumos(linhas, linhasNorm, norm){
 
   if(entradas.length>=3){
     var recorte = entradas.slice(0,24);
+    var notaRecorte = "";
+    /* gráfico CPFL traz 13 linhas: mês atual + 12 anteriores, com
+       o mesmo mês nas duas pontas. A média é dos últimos 12 —
+       a ponta antiga (mesmo mês do ano passado) sai da conta */
+    if(recorte.length===13){
+      function mesDaChave(chave){
+        var mm = chave.match(/mes-(\d{1,2})$/) || chave.match(/-(\d{1,2})$/);
+        return mm ? Number(mm[1]) : null;
+      }
+      if(mesDaChave(recorte[0].chave)!==null &&
+         mesDaChave(recorte[0].chave)===mesDaChave(recorte[12].chave)){
+        var primeiraComAno = /^\d{2,4}-/.test(recorte[0].chave);
+        recorte = primeiraComAno ? recorte.slice(0,12) : recorte.slice(1);
+        notaRecorte = " (13ª linha é o mesmo mês do ano anterior — média dos últimos 12)";
+      }
+    }
     var vals = recorte.map(function(e){return e.valor;});
     var soma = vals.reduce(function(a,b){return a+b;},0);
-    var campo = campoDoc(vals, vals.length>=6?"alto":"medio", entradas[0].fonte,
-      vals.length+" meses do histórico · soma "+fmtInt(soma)+" kWh · média bruta "+fmt1(soma/vals.length)+" kWh/mês.");
+    var maiorVal = Math.max.apply(null, vals), menorVal = Math.min.apply(null, vals);
+    var outlier = maiorVal>2500 || (menorVal>0 && maiorVal/menorVal>5);
+    var campo = campoDoc(vals,
+      vals.length>=6 && !outlier ? "alto" : "medio", entradas[0].fonte,
+      vals.length+" meses do histórico · soma "+fmtInt(soma)+" kWh · média bruta "+fmt1(soma/vals.length)+" kWh/mês."+notaRecorte+
+      (outlier ? " Há valor fora do padrão ("+fmtInt(maiorVal)+
+        " kWh) — confira os chips, pode ser leitura mesclada." : ""));
     campo.entradas = recorte.map(function(e){ return {chave:e.chave, valor:e.valor}; });
     return campo;
   }
 
-  /* seção de histórico sem meses legíveis: sequência de números */
+  /* seção de histórico/gráfico sem meses legíveis: sequência de
+     números (rótulos das barras) em confiança baixa p/ confirmar */
   var idxHist = -1;
   for(var h=0;h<linhasNorm.length;h++){
-    if(/historico de consumo|consumo dos ultimos|ultimos meses/.test(linhasNorm[h])){ idxHist=h; break; }
+    if(/historico de consumo|historico|grafico|consumo dos ultimos|ultimos meses|consumo \(kwh\)/.test(linhasNorm[h])){
+      idxHist=h; break;
+    }
   }
   if(idxHist>=0){
     var seq = [];
-    for(var s=idxHist; s<Math.min(linhasNorm.length, idxHist+16) && seq.length<24; s++){
-      if(/r\$|vencimento|total/.test(linhasNorm[s]) && s>idxHist) continue;
+    for(var s=idxHist; s<Math.min(linhasNorm.length, idxHist+20) && seq.length<24; s++){
+      if(/r\$|vencimento|total a pagar|icms|tarifa|tusd/.test(linhasNorm[s]) && s>idxHist) continue;
       numerosDaLinha(linhasNorm[s]).forEach(function(x){
-        if(x.valor>=10 && x.valor<=20000 && !/^\d{4}$/.test(x.token) && seq.length<24){
+        var depoisSeq = linhasNorm[s].slice(x.fim, x.fim+3);
+        if(x.valor>=10 && x.valor<=20000 && !/^\d{4}$/.test(x.token) &&
+           !/^\s*%/.test(depoisSeq) && !/^\//.test(depoisSeq) && seq.length<24){
           seq.push(Math.round(x.valor*10)/10);
         }
       });
+    }
+    /* eixo do gráfico (0, 50, 100, 150, 200...) não é consumo:
+       remove uma escada crescente de múltiplos redondos no início */
+    while(seq.length>6 && seq[0]>=50 && seq[0]%50===0 &&
+          seq[1]===seq[0]+50 && seq[2]===seq[0]+100){
+      seq = seq.slice(3);
     }
     if(seq.length>=3){
       var soma2 = seq.reduce(function(a,b){return a+b;},0);
@@ -2771,7 +3165,14 @@ function extrairConsumos(linhas, linhasNorm, norm){
 
 function extrairTensao(norm){
   var m = norm.match(/tensao[^0-9]{0,30}([0-9][0-9.,]*)\s*(kv|v)\b/);
-  if(!m) return null;
+  if(!m){
+    /* CPFL: "TENSÃO NOMINAL EM VOLTS: 127" — unidade antes do número */
+    m = norm.match(/tensao nominal[^0-9]{0,30}([0-9][0-9.,]*)\b/);
+    if(!m) return null;
+    var vNominal = parseNumeroBR(m[1]);
+    if(isNaN(vNominal) || vNominal<50) return null;
+    return {valor:fmtInt(vNominal)+" V", volts:vNominal};
+  }
   var v = parseNumeroBR(m[1]);
   if(isNaN(v)) return null;
   var volts = m[2]==="kv" ? v*1000 : v;
@@ -2801,22 +3202,95 @@ function extrairGrupo(linhas, linhasNorm, norm){
       }
     }
   }
-  if(/classe[^a-z]{0,10}residencial|residencial/.test(norm) && /classe|subclasse/.test(norm)){
+  if(/residencial/.test(norm) && /classe|subclasse|classificacao/.test(norm)){
     return campoDoc("B1", "medio", trechoG(/residencial/), "Classe residencial → B1. Confirme na revisão.");
   }
-  if(/classe[^a-z]{0,10}rural|\brural\b/.test(norm) && /classe|subclasse/.test(norm)){
+  if(/\brural\b/.test(norm) && /classe|subclasse|classificacao/.test(norm)){
     return campoDoc("B2", "medio", trechoG(/rural/), "Classe rural → B2. Confirme na revisão.");
   }
-  if(/classe[^a-z]{0,10}comercial|comercial/.test(norm) && /classe|subclasse/.test(norm)){
+  if(/comercial/.test(norm) && /classe|subclasse|classificacao/.test(norm)){
     return campoDoc("B3", "medio", trechoG(/comercial/), "Classe comercial → B3. Confirme na revisão.");
   }
-  if(/industrial/.test(norm) && /classe|subclasse/.test(norm)){
+  if(/industrial/.test(norm) && /classe|subclasse|classificacao/.test(norm)){
     return campoDoc("B3", "baixo", trechoG(/industrial/),
       "Classe industrial: pode ser B3 ou Grupo A — confira a tensão/grupo na fatura.");
+  }
+  /* CPFL: "Grupo B" + classe por extenso, sem o código B1/B2/B3 */
+  if(/grupo\s*b\b/.test(norm)){
+    if(/residencial/.test(norm)){
+      return campoDoc("B1", "medio", trechoG(/grupo\s*b|residencial/),
+        "Grupo B residencial → B1. Confirme na revisão.");
+    }
+    if(/rural/.test(norm)){
+      return campoDoc("B2", "medio", trechoG(/grupo\s*b|rural/),
+        "Grupo B rural → B2. Confirme na revisão.");
+    }
+    if(/comercial/.test(norm)){
+      return campoDoc("B3", "medio", trechoG(/grupo\s*b|comercial/),
+        "Grupo B comercial → B3. Confirme na revisão.");
+    }
+    return campoDoc("nao-sei", "baixo", trechoG(/grupo\s*b/),
+      "Grupo B identificado, mas falta a subclasse (B1/B2/B3) — confirme tocando.");
   }
   return campoDoc("nao-sei", "nao-encontrado", "", "Grupo/classe não identificado.");
 }
 
+/* Tarifa/Desconto Social no layout CPFL DANF3E: aparece na linha
+   de classificação ("Convencional B1 Residencial - Desconto
+   Social"), no aviso de redução e na assinatura das faixas de
+   consumo 0–120 / maior que 120 kWh. O cabeçalho "Tarifa Social
+   criada pela Lei..." sozinho é só menção genérica. */
+function detectarTarifaSocial(linhas, linhasNorm, norm){
+  function trechoS(re){
+    for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
+    return "";
+  }
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(/(tarifa social|desconto social)/.test(ln) &&
+       /nao possui|nao tem|sem desconto|ausencia|nao se aplica/.test(ln)){
+      return campoDoc("nao", "alto", linhas[i].trim(),
+        "Tarifa Social/desconto social: consta explicitamente como não na fatura.");
+    }
+  }
+  if(/classificacao[\s\S]{0,80}desconto social/.test(norm) ||
+     /desconto social[\s\S]{0,40}classificacao/.test(norm)){
+    return campoDoc("sim", "alto", trechoS(/desconto social/),
+      "Desconto Social na linha de classificação da fatura — reprova o perfil.");
+  }
+  if(/reducao[\s\S]{0,160}desconto social/.test(norm) ||
+     /desconto social[\s\S]{0,80}(lei|reducao)/.test(norm) &&
+     !/tarifa social de energia eletrica criada pela lei/.test(
+       (trechoS(/desconto social/)||"").toLowerCase())){
+    var fonteAviso = trechoS(/desconto social/);
+    if(fonteAviso && !/criada pela lei/.test(normalizarTexto(fonteAviso))){
+      return campoDoc("sim", "alto", fonteAviso,
+        "Aviso da fatura menciona redução por Desconto Social — reprova o perfil.");
+    }
+  }
+  var temFaixaBaixa = /consumo 0 a 120|0 a 120 kwh/.test(norm);
+  var temFaixaAlta = /consumo maior a 120|maior a 120 kwh|acima de 120 kwh/.test(norm);
+  if(temFaixaBaixa && temFaixaAlta){
+    return campoDoc("sim", "medio", trechoS(/0 a 120|maior a 120/),
+      "Faixas de consumo 0–120 e maior que 120 kWh (assinatura do Desconto Social) — confirme com 1 toque.");
+  }
+  for(var j=0;j<linhasNorm.length;j++){
+    var lj = linhasNorm[j];
+    if(!/tarifa social|baixa renda|desconto social|beneficio social|\btsee\b/.test(lj)) continue;
+    if(/criada pela lei|informac|saiba|tem direito|para solicitar|como solicitar|requisitos/.test(lj)){
+      continue; /* menção genérica/cabeçalho */
+    }
+    var comValor = /r\$|desconto|-\s*\d|kwh|%/.test(lj);
+    return campoDoc("sim", comValor?"alto":"medio", linhas[j].trim(),
+      "Tarifa Social/desconto social identificado na fatura — reprova o perfil.");
+  }
+  if(/tarifa social|desconto social/.test(norm)){
+    return campoDoc("nao-sei", "baixo", trechoS(/tarifa social|desconto social/),
+      "Só menção genérica a Tarifa Social (cabeçalho/texto informativo) — confirme se está ativo nesta conta.");
+  }
+  return campoDoc("nao-sei", "nao-encontrado", "",
+    "Tarifa Social/desconto social não encontrado no texto — confirme na fatura (não encontrado não é “não”).");
+}
 function detectarBeneficio(linhas, linhasNorm, regex, nome){
   var generico = null;
   for(var i=0;i<linhasNorm.length;i++){
@@ -2852,17 +3326,46 @@ function extrairIcms(linhas, linhasNorm){
       var depois = ln.slice(x.fim, x.fim+3);
       var ehPercent = /^\s*%/.test(depois);
       var pertoAliquota = /aliquota/.test(ln);
-      if(x.valor>0 && x.valor<=35 && (ehPercent || pertoAliquota)){
+      /* tabela de tributos CPFL: "ICMS 18,00 152,00 ..." — o %
+         pode estar só no cabeçalho de outra linha */
+      var decimalDeAliquota = /^\d{1,2}[.,]\d{2}$/.test(x.token) &&
+        x.valor>=5 && x.valor<=35 && x.indice>posIcms;
+      if(x.valor>0 && x.valor<=35 && (ehPercent || pertoAliquota || decimalDeAliquota)){
         candidatos.push({valor:x.valor, linha:linhas[i].trim(),
-          distancia:Math.abs(x.indice-posIcms), aliquota:pertoAliquota});
+          distancia:Math.abs(x.indice-posIcms),
+          aliquota:pertoAliquota, percent:ehPercent});
       }
     });
   }
   if(!candidatos.length){
+    /* tabela de itens CPFL: cabeçalho "ICMS %" numa linha e a
+       alíquota (18,00) repetida nas linhas de consumo TUSD/TE */
+    var temCabecalho = linhasNorm.some(function(l){ return /icms\s*%/.test(l); });
+    if(temCabecalho){
+      var contagem = {}, fonteTabela = "";
+      linhasNorm.forEach(function(l, idx){
+        if(!/consumo|tusd|\bte\b/.test(l)) return;
+        numerosDaLinha(l).forEach(function(x){
+          if(/^(12|17|18|19|20|25)[.,]00$/.test(x.token)){
+            contagem[x.valor] = (contagem[x.valor]||0)+1;
+            fonteTabela = fonteTabela || linhas[idx].trim();
+          }
+        });
+      });
+      var aliquotas = Object.keys(contagem).filter(function(v){
+        return contagem[v]>=2;
+      }).sort(function(a,b){ return contagem[b]-contagem[a]; });
+      if(aliquotas.length){
+        return campoDoc(Number(aliquotas[0]), "medio", fonteTabela,
+          "ICMS de "+fmt1(Number(aliquotas[0]))+
+          "% lido da coluna ICMS % da tabela de itens — confirme.");
+      }
+    }
     return campoDoc(null, "nao-encontrado", "", "ICMS não identificado no texto.");
   }
   candidatos.sort(function(a,b){
     if(a.aliquota!==b.aliquota) return a.aliquota?-1:1;
+    if(a.percent!==b.percent) return a.percent?-1:1;
     return a.distancia-b.distancia;
   });
   var c = candidatos[0];
@@ -2875,14 +3378,22 @@ function extrairDebito(linhas, linhasNorm, norm){
     for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
     return "";
   }
-  if(/nada consta|sem debitos|sem pendencias|nao possui debitos|nao ha debitos/.test(norm)){
-    return campoDoc("nao", "medio", trechoD(/nada consta|sem debitos|sem pendencias|nao possui debitos/),
+  if(/nada consta|sem debitos?|sem pendencias|nao possui debitos|nao ha debitos|nao constam debitos|nao consta debito|debitos vencidos nao|sem faturas vencidas/.test(norm)){
+    return campoDoc("nao", "medio",
+      trechoD(/nada consta|sem debitos?|sem pendencias|nao possui debitos|nao constam debitos|nao consta debito/),
       "Fatura indica ausência de débitos.");
   }
   var forte = /debito em aberto|debitos em aberto|possui debito|faturas? em atraso|conta vencida|pendencia financeira|valor em atraso|debitos anteriores|aviso de corte|suspensao do fornecimento por falta de pagamento/;
   if(forte.test(norm)){
     return campoDoc("sim-sem", "medio", trechoD(forte),
       "Sinal de débito/atraso na fatura — trate como débito sem comprovante até confirmar o pagamento.");
+  }
+  if(/debitos? de outros servicos/.test(norm) &&
+     !/\bdebito\b|\batraso\b|pendencia/.test(
+       norm.replace(/debitos? de outros servicos/g,""))){
+    /* item de terceiro na fatura CPFL — não é débito de energia */
+    return campoDoc("nao-sei", "baixo", trechoD(/debitos? de outros servicos/),
+      "“Débitos de outros serviços” é serviço de terceiro, não débito de energia — confirme se há débito de energia aberto.");
   }
   if(/\bdebito\b|\batraso\b|pendencia/.test(norm)){
     return campoDoc("nao-sei", "baixo", trechoD(/debito|atraso|pendencia/),
@@ -2897,6 +3408,16 @@ function extrairData(linhas, linhasNorm, regexRotulo){
     if(regexRotulo.test(linhasNorm[i])){
       var m = linhasNorm[i].match(/\b(\d{2})\/(\d{2})\/(20\d{2})\b/);
       if(m) return campoDoc(m[1]+"/"+m[2]+"/"+m[3], "alto", linhas[i].trim(), "");
+      /* faixa verde CPFL: cabeçalho numa linha, valores na seguinte
+         ("Ref: mês/ano | Vencimento | Total a pagar" / "OUT/2026
+         09/11/2026 R$ ...") — pega a data completa da linha abaixo */
+      if(i+1<linhasNorm.length){
+        var mAbaixo = linhasNorm[i+1].match(/\b(\d{2})\/(\d{2})\/(20\d{2})\b/);
+        if(mAbaixo){
+          return campoDoc(mAbaixo[1]+"/"+mAbaixo[2]+"/"+mAbaixo[3], "medio",
+            linhas[i+1].trim(), "Lido na linha abaixo do cabeçalho — confira.");
+        }
+      }
     }
   }
   return campoDoc("", "nao-encontrado", "", "Data não identificada.");
@@ -2904,17 +3425,21 @@ function extrairData(linhas, linhasNorm, regexRotulo){
 
 /* junta a leitura de vários arquivos (fatura + documento pessoal) */
 function mesclarParse(resultados){
+  /* conta e conta provável entram; "outro" só sem sinal nenhum */
   var contas = resultados.filter(function(r){
-    return r.classificacao==="conta" || (r.tipo!=="documento-pessoal" && r.classificacao!=="outro");
+    return r.classificacao==="conta" || r.classificacao==="conta-provavel";
   });
   var pessoais = resultados.filter(function(r){ return r.tipo==="documento-pessoal"; });
   var outros = resultados.filter(function(r){ return r.classificacao==="outro"; });
-  var base = contas.slice().sort(function(a,b){ return b.score-a.score; })[0] || null;
+  var base = contas.slice().sort(function(a,b){
+    return ((b.criticos||0)-(a.criticos||0)) || (b.score-a.score);
+  })[0] || null;
   if(!base && pessoais.length){
     var so = pessoais[0];
     return {tipo:"documento-pessoal", classificacao:"documento-pessoal", campos:so.campos,
             textoMascarado:"", cliente:clienteVazio("Documento pessoal: dados não extraídos."),
             legibilidade:so.legibilidade, score:so.score,
+            sinaisConta:so.sinaisConta||[], sinaisPontos:so.sinaisPontos||0,
             temDocumentoPessoal:true, outros:outros.length};
   }
   if(!base) return null;
@@ -3003,9 +3528,222 @@ function mesclarParse(resultados){
   var texto = contas.map(function(r){ return r.textoMascarado; })
     .filter(Boolean).join("\n\n--- outra foto/arquivo ---\n\n");
   texto = mascararDadosCliente(texto, cliente);
-  return {tipo:base.tipo, classificacao:"conta", campos:campos, cliente:cliente, textoMascarado:texto,
+  var sinaisUniao = [], sinaisPontos = 0;
+  contas.forEach(function(r){
+    sinaisPontos = Math.max(sinaisPontos, r.sinaisPontos||0);
+    (r.sinaisConta||[]).forEach(function(s){
+      if(sinaisUniao.indexOf(s)<0) sinaisUniao.push(s);
+    });
+  });
+  var classificacaoMesclada = contas.some(function(r){ return r.classificacao==="conta"; })
+    ? "conta" : "conta-provavel";
+  return {tipo:classificacaoMesclada, classificacao:classificacaoMesclada,
+          campos:campos, cliente:cliente, textoMascarado:texto,
           legibilidade:base.legibilidade, score:base.score,
+          criticos:camposCriticosExtraidos(campos),
+          sinaisConta:sinaisUniao, sinaisPontos:sinaisPontos,
           temDocumentoPessoal:pessoais.length>0, outros:outros.length};
+}
+
+/* Ensemble: funde as tentativas de OCR da mesma foto por campo.
+   O valor que mais tentativas leem vence; a confiança do campo é
+   a concordância entre tentativas + a confiança do OCR. Campo
+   crítico dividido vira confirmação mostrando as alternativas
+   ("li 180 ou 130?") em vez de chutar em silêncio. */
+function fundirTentativas(resultados){
+  var uteis = (resultados||[]).filter(function(r){
+    return r && r.parse && r.parse.classificacao!=="documento-pessoal";
+  });
+  if(!uteis.length){
+    var pessoal = (resultados||[]).filter(function(r){
+      return r && r.parse && r.parse.classificacao==="documento-pessoal";
+    })[0];
+    return pessoal ? pessoal.parse : null;
+  }
+  var melhor = uteis.slice().sort(function(a,b){ return b.pontos-a.pontos; })[0];
+  if(uteis.length===1) return melhor.parse;
+
+  function pesoDe(r){ return (r.pesoVoto===undefined?1:r.pesoVoto); }
+  function chaveValor(v){
+    return Array.isArray(v) ? "arr:"+v.join(",") : "v:"+String(v);
+  }
+  function temValor(c){
+    if(!c) return false;
+    return Array.isArray(c.valor) ? c.valor.length>0 :
+      (c.valor!=="" && c.valor!==null && c.valor!==undefined && c.valor!=="nao-sei");
+  }
+  function votar(obterCampo){
+    var grupos = {}, ordem = [], totalPeso = 0;
+    uteis.forEach(function(r){
+      var c = obterCampo(r.parse);
+      if(!temValor(c)) return;
+      var peso = pesoDe(r);
+      totalPeso += peso;
+      var chave = chaveValor(c.valor);
+      if(!grupos[chave]){
+        grupos[chave] = {campo:c, votos:0, tentativas:0, somaConf:0, melhorPeso:-1};
+        ordem.push(chave);
+      }
+      var g = grupos[chave];
+      g.votos += peso;
+      g.tentativas++;
+      g.somaConf += (r.confianca||0)*peso;
+      var pesoCampo = (CONFIANCA_PESO[c.confianca]||0)*10 + (r.confianca||0)/10;
+      if(pesoCampo>g.melhorPeso){ g.melhorPeso = pesoCampo; g.campo = c; }
+    });
+    if(!ordem.length) return null;
+    var lista = ordem.map(function(k){ return grupos[k]; }).sort(function(a,b){
+      return (b.votos-a.votos) || (b.somaConf-a.somaConf);
+    });
+    var vencedor = lista[0];
+    var copia = {};
+    Object.keys(vencedor.campo).forEach(function(k){ copia[k] = vencedor.campo[k]; });
+    var concordancia = totalPeso ? vencedor.votos/totalPeso : 0;
+    var confMedia = vencedor.votos ? vencedor.somaConf/vencedor.votos : 0;
+    var notaVoto = "Lido em "+vencedor.tentativas+" de "+uteis.length+" tentativas.";
+    copia.nota = (copia.nota ? copia.nota+" " : "") + notaVoto;
+    if(lista.length>1){
+      copia.alternativas = lista.slice(1,4).map(function(g){
+        return {valor:g.campo.valor, tentativas:g.tentativas};
+      });
+    }
+    /* confiança = concordância + OCR; dividido nunca é "alto" */
+    var pontosConf = concordancia*60 + confMedia*0.4;
+    if(vencedor.tentativas>=2 && pontosConf>=72 && concordancia>=0.6){
+      copia.confianca = "alto";
+    } else if(pontosConf>=45 || vencedor.campo.confianca==="alto"){
+      copia.confianca = "medio";
+    } else {
+      copia.confianca = "baixo";
+    }
+    if(lista.length>1 && concordancia<0.75 && copia.confianca==="alto"){
+      copia.confianca = "medio";
+    }
+    copia.votosTentativas = vencedor.tentativas;
+    copia.totalTentativas = uteis.length;
+    return copia;
+  }
+
+  var campos = {};
+  var chavesCampos = {};
+  uteis.forEach(function(r){
+    Object.keys(r.parse.campos).forEach(function(k){ chavesCampos[k] = true; });
+  });
+  Object.keys(chavesCampos).forEach(function(k){
+    if(k==="consumos") return;
+    var votado = votar(function(p){ return p.campos[k]; });
+    campos[k] = votado || melhor.parse.campos[k] ||
+      campoDoc(k==="ligacao"||k==="grupo"?"nao-sei":"", "nao-encontrado", "", "");
+  });
+
+  /* histórico: vota o comprimento e depois cada mês (moda por
+     posição) — tentativa que leu 130 no lugar de 180 perde no voto */
+  var comConsumo = uteis.filter(function(r){
+    var c = r.parse.campos.consumos;
+    return c && Array.isArray(c.valor) && c.valor.length>=1;
+  });
+  if(comConsumo.length){
+    var porComprimento = {};
+    comConsumo.forEach(function(r){
+      var n = r.parse.campos.consumos.valor.length;
+      /* sequência longa de histórico vale mais que o consumo
+         inferido de 1 mês repetido em várias tentativas */
+      porComprimento[n] = (porComprimento[n]||0) +
+        pesoDe(r) * (n>=6 ? 3 : (n>=3 ? 1.5 : 0.5));
+    });
+    var comprimento = Number(Object.keys(porComprimento).sort(function(a,b){
+      return (porComprimento[b]-porComprimento[a]) || (Number(b)-Number(a));
+    })[0]);
+    var doComprimento = comConsumo.filter(function(r){
+      return r.parse.campos.consumos.valor.length===comprimento;
+    });
+    var valores = [], alternativasMeses = [];
+    for(var pos=0;pos<comprimento;pos++){
+      var votosPos = {};
+      doComprimento.forEach(function(r){
+        var v = r.parse.campos.consumos.valor[pos];
+        votosPos[v] = (votosPos[v]||0) + pesoDe(r);
+      });
+      var ordenados = Object.keys(votosPos).sort(function(a,b){
+        return votosPos[b]-votosPos[a];
+      });
+      valores.push(Number(ordenados[0]));
+      if(ordenados.length>1){
+        alternativasMeses.push("mês "+(pos+1)+": "+ordenados[0]+" ou "+ordenados[1]);
+      }
+    }
+    var baseConsumo = doComprimento.slice().sort(function(a,b){
+      return b.pontos-a.pontos;
+    })[0].parse.campos.consumos;
+    var somaCons = valores.reduce(function(a,b){return a+b;},0);
+    var maiorCons = Math.max.apply(null, valores);
+    var menorCons = Math.min.apply(null, valores);
+    var outlierCons = maiorCons>2500 || (menorCons>0 && maiorCons/menorCons>5);
+    var campoCons = campoDoc(valores,
+      (comprimento>=6 && doComprimento.length>=2 && !alternativasMeses.length && !outlierCons)
+        ? "alto" : (comprimento>=3 ? "medio" : "baixo"),
+      baseConsumo.fonte,
+      valores.length+" meses por votação de "+doComprimento.length+
+      " tentativa(s) · soma "+fmtInt(somaCons)+" kWh · média bruta "+
+      fmt1(somaCons/valores.length)+" kWh/mês."+
+      (alternativasMeses.length
+        ? " Divergência entre tentativas ("+alternativasMeses.join("; ")+
+          ") — confira os chips." : ""));
+    if(baseConsumo.entradas && baseConsumo.entradas.length===comprimento){
+      campoCons.entradas = baseConsumo.entradas.map(function(e,i){
+        return {chave:e.chave, valor:valores[i]};
+      });
+    }
+    if(alternativasMeses.length){
+      campoCons.alternativas = comConsumo
+        .filter(function(r){
+          return chaveValor(r.parse.campos.consumos.valor)!==chaveValor(valores);
+        })
+        .slice(0,3)
+        .map(function(r){
+          return {valor:r.parse.campos.consumos.valor, tentativas:1};
+        });
+    }
+    campos.consumos = campoCons;
+  } else {
+    campos.consumos = melhor.parse.campos.consumos;
+  }
+
+  /* cliente: mesmo voto, só durante a validação */
+  var cliente = clienteVazio("");
+  Object.keys(cliente).forEach(function(k){
+    var votado = votar(function(p){ return p.cliente ? p.cliente[k] : null; });
+    if(votado) cliente[k] = {valor:votado.valor, confianca:votado.confianca,
+                             nota:votado.nota||""};
+  });
+
+  var sinaisUniao = [], sinaisPontos = 0, algumaConta = false, algumaProvavel = false;
+  uteis.forEach(function(r){
+    sinaisPontos = Math.max(sinaisPontos, r.parse.sinaisPontos||0);
+    (r.parse.sinaisConta||[]).forEach(function(s){
+      if(sinaisUniao.indexOf(s)<0) sinaisUniao.push(s);
+    });
+    if(r.parse.classificacao==="conta") algumaConta = true;
+    if(r.parse.classificacao==="conta-provavel") algumaProvavel = true;
+  });
+  var criticos = camposCriticosExtraidos(campos);
+  var classificacao = (algumaConta || criticos>=4) ? "conta" :
+    (algumaProvavel || sinaisPontos>=1 || criticos>=1) ? "conta-provavel" : "outro";
+  if(classificacao==="outro") cliente = clienteVazio("");
+  var score = 0;
+  Object.keys(campos).forEach(function(k){
+    if(temValor(campos[k])) score += CONFIANCA_PESO[campos[k].confianca]||0;
+  });
+  return {tipo:classificacao, classificacao:classificacao, campos:campos,
+          cliente:cliente,
+          textoMascarado:mascararDadosCliente(melhor.parse.textoMascarado, cliente),
+          legibilidade:melhor.parse.legibilidade, score:score, criticos:criticos,
+          sinaisConta:sinaisUniao, sinaisPontos:sinaisPontos,
+          tentativasDetalhe:uteis.map(function(r){
+            return {tentativa:r.tentativa, confianca:Math.round(r.confianca||0),
+                    criticos:r.parse.criticos||0,
+                    classificacao:r.parse.classificacao};
+          })};
 }
 </script>
 <script>
@@ -3117,8 +3855,13 @@ function encerrarOcr(){
 function canvasEscalado(origem, largura, altura){
   var maior = Math.max(largura, altura);
   var escala = 1;
-  if(maior < 2000) escala = Math.min(2000/maior, 4);       /* amplia foto pequena */
-  else if(maior > 3400) escala = 3400/maior;               /* limita p/ OCR viável */
+  /* foto comprimida de WhatsApp (~900px) é ampliada até ~3.000px
+     no lado maior; foto gigante é reduzida ao mesmo teto */
+  if(maior < 3000) escala = Math.min(3000/maior, 4);
+  else if(maior > 3000) escala = 3000/maior;
+  if(largura*escala * (altura*escala) > 10000000){
+    escala *= Math.sqrt(10000000/(largura*altura*escala*escala));
+  }
   var c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(largura*escala));
   c.height = Math.max(1, Math.round(altura*escala));
@@ -3193,7 +3936,13 @@ function canvasBinarizado(origemCinza){
 function canvasRotacionado(origem, graus){
   var c = document.createElement("canvas");
   if(graus===90 || graus===270){ c.width = origem.height; c.height = origem.width; }
-  else { c.width = origem.width; c.height = origem.height; }
+  else if(graus===180){ c.width = origem.width; c.height = origem.height; }
+  else {
+    /* ângulo pequeno (deskew): caixa envolvente p/ não cortar cantos */
+    var rad = Math.abs(graus)*Math.PI/180;
+    c.width = Math.round(origem.width*Math.cos(rad) + origem.height*Math.sin(rad));
+    c.height = Math.round(origem.width*Math.sin(rad) + origem.height*Math.cos(rad));
+  }
   var ctx = c.getContext("2d");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0,0,c.width,c.height);
@@ -3212,6 +3961,445 @@ function canvasRecorteUtil(origem){
   ctx.drawImage(origem, mx, my, c.width, c.height, 0, 0, c.width, c.height);
   return canvasCinzaContraste(c);
 }
+/* nitidez (unsharp mask) sobre canvas em cinza: devolve os traços
+   que a compressão do WhatsApp borrou */
+function canvasNitidez(origemCinza){
+  var w = origemCinza.width, h = origemCinza.height;
+  var c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origemCinza,0,0);
+  var img = ctx.getImageData(0,0,w,h);
+  var d = img.data;
+  var src = new Uint8ClampedArray(d);
+  var forca = 0.85;
+  for(var y=1;y<h-1;y++){
+    var linha = y*w;
+    for(var x=1;x<w-1;x++){
+      var i = (linha+x)*4;
+      var centro = src[i];
+      var vizinhos = src[i-4] + src[i+4] + src[i-w*4] + src[i+w*4];
+      var v = centro + forca*(centro - vizinhos/4);
+      v = v<0?0:(v>255?255:v);
+      d[i] = d[i+1] = d[i+2] = v;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+/* estatísticas por região (grade de blocos) com interpolação suave
+   entre centros — base do contraste local e do limiar adaptativo */
+function gradeLocal(origemCinza, bloco){
+  var w = origemCinza.width, h = origemCinza.height;
+  var ctx = origemCinza.getContext("2d");
+  var d = ctx.getImageData(0,0,w,h).data;
+  var cols = Math.max(2, Math.ceil(w/bloco)), rows = Math.max(2, Math.ceil(h/bloco));
+  var soma = new Float64Array(cols*rows), soma2 = new Float64Array(cols*rows),
+      conta = new Float64Array(cols*rows);
+  for(var y=0;y<h;y++){
+    var gy = Math.min(rows-1, (y/bloco)|0);
+    var linhaBase = y*w;
+    for(var x=0;x<w;x++){
+      var gx = Math.min(cols-1, (x/bloco)|0);
+      var v = d[(linhaBase+x)*4];
+      var idx = gy*cols+gx;
+      soma[idx] += v; soma2[idx] += v*v; conta[idx]++;
+    }
+  }
+  /* grade de médias/desvios suavizada por ampliação com smoothing
+     (interpolação bilinears do próprio canvas, sem custo por pixel) */
+  function gradeSuave(valores){
+    var pequeno = document.createElement("canvas");
+    pequeno.width = cols; pequeno.height = rows;
+    var ctxP = pequeno.getContext("2d");
+    var imgP = ctxP.createImageData(cols,rows);
+    for(var k=0;k<cols*rows;k++){
+      var v = Math.max(0, Math.min(255, Math.round(valores[k])));
+      imgP.data[k*4] = imgP.data[k*4+1] = imgP.data[k*4+2] = v;
+      imgP.data[k*4+3] = 255;
+    }
+    ctxP.putImageData(imgP,0,0);
+    var grande = document.createElement("canvas");
+    grande.width = w; grande.height = h;
+    var ctxG = grande.getContext("2d");
+    ctxG.imageSmoothingEnabled = true;
+    ctxG.imageSmoothingQuality = "high";
+    ctxG.drawImage(pequeno,0,0,w,h);
+    return ctxG.getImageData(0,0,w,h).data;
+  }
+  var medias = new Float64Array(cols*rows), desvios = new Float64Array(cols*rows);
+  for(var k2=0;k2<cols*rows;k2++){
+    medias[k2] = conta[k2] ? soma[k2]/conta[k2] : 255;
+    var variancia = conta[k2] ? Math.max(0, soma2[k2]/conta[k2] - medias[k2]*medias[k2]) : 0;
+    desvios[k2] = Math.sqrt(variancia);
+  }
+  return {dados:d, largura:w, altura:h,
+          mediaImg:gradeSuave(medias), desvioImg:gradeSuave(desvios)};
+}
+/* contraste local: estica cada região em torno da sua média, o que
+   salva foto com sombra de um lado e luz estourada do outro */
+function canvasContrasteLocal(origemCinza){
+  var g = gradeLocal(origemCinza, 180);
+  var w = g.largura, h = g.altura;
+  var c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  var ctx = c.getContext("2d");
+  var img = ctx.createImageData(w,h);
+  var out = img.data, d = g.dados, mediaImg = g.mediaImg, desvioImg = g.desvioImg;
+  for(var i=0;i<d.length;i+=4){
+    var m = mediaImg[i], s = Math.max(18, desvioImg[i]);
+    var v = 128 + (d[i]-m) * (72/s);
+    v = v<0?0:(v>255?255:v);
+    out[i] = out[i+1] = out[i+2] = v;
+    out[i+3] = 255;
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+/* limiar adaptativo por região (Sauvola simplificado): preto/branco
+   decidido pelo fundo de cada bloco, não por um corte global */
+function canvasAdaptativo(origemCinza){
+  var g = gradeLocal(origemCinza, 140);
+  var w = g.largura, h = g.altura;
+  var c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  var ctx = c.getContext("2d");
+  var img = ctx.createImageData(w,h);
+  var out = img.data, d = g.dados, mediaImg = g.mediaImg, desvioImg = g.desvioImg;
+  for(var i=0;i<d.length;i+=4){
+    var m = mediaImg[i], s = desvioImg[i];
+    var limiar = m * (1 + 0.22*((s/128)-1));
+    var v = d[i] < limiar ? 0 : 255;
+    out[i] = out[i+1] = out[i+2] = v;
+    out[i+3] = 255;
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+/* inclinação dominante do texto (deskew): perfil de projeção dos
+   pixels escuros neutros — a faixa laranja da CPFL fica de fora
+   por ser colorida. Retorna o ângulo das linhas em graus. */
+function estimarInclinacao(origem){
+  try {
+    var escala = Math.min(1, 800/Math.max(origem.width,1));
+    var w = Math.max(50, Math.round(origem.width*escala));
+    var h = Math.max(50, Math.round(origem.height*escala));
+    var amostra = document.createElement("canvas");
+    amostra.width = w; amostra.height = h;
+    var ctx = amostra.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(origem,0,0,w,h);
+    var d = ctx.getImageData(0,0,w,h).data;
+    var pontos = [];
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var i = (y*w+x)*4;
+        var lum = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+        var saturacao = Math.max(d[i],d[i+1],d[i+2]) - Math.min(d[i],d[i+1],d[i+2]);
+        if(lum<165 && saturacao<70) pontos.push(x,y);
+      }
+    }
+    if(pontos.length < 4000) return 0;
+    var passo = Math.max(1, Math.floor(pontos.length/2/60000));
+    function pontuacao(graus){
+      var tan = Math.tan(graus*Math.PI/180);
+      var hist = {};
+      var total = 0;
+      for(var p=0;p<pontos.length;p+=2*passo){
+        var linha = Math.round(pontos[p+1] - pontos[p]*tan);
+        hist[linha] = (hist[linha]||0)+1;
+        total++;
+      }
+      var soma = 0;
+      Object.keys(hist).forEach(function(k){ soma += hist[k]*hist[k]; });
+      return total ? soma/total : 0;
+    }
+    var melhorAngulo = 0, melhorPontos = pontuacao(0), base = melhorPontos;
+    for(var a=-7;a<=7;a+=0.5){
+      if(a===0) continue;
+      var s = pontuacao(a);
+      if(s>melhorPontos){ melhorPontos = s; melhorAngulo = a; }
+    }
+    /* só corrige se o ganho for claro — foto reta não gira */
+    if(Math.abs(melhorAngulo)<0.7 || melhorPontos < base*1.04) return 0;
+    return melhorAngulo;
+  } catch(e){ return 0; }
+}
+/* recorte de região da fatura (topo / faixa do histórico), já com
+   contraste e nitidez — OCR focado lê o bloco que a foto inteira
+   borrou */
+function canvasRegiao(origem, y0frac, y1frac){
+  var y0 = Math.round(origem.height*y0frac);
+  var altura = Math.max(50, Math.round(origem.height*(y1frac-y0frac)));
+  var c = document.createElement("canvas");
+  c.width = origem.width; c.height = altura;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(origem, 0, y0, origem.width, altura, 0, 0, c.width, altura);
+  return canvasNitidez(canvasCinzaContraste(c));
+}
+/* faixa horizontal com maior densidade de texto abaixo do topo —
+   é onde costuma ficar a tabela/gráfico de histórico */
+function faixaMaisDensa(origem){
+  try {
+    var escala = Math.min(1, 400/Math.max(origem.width,1));
+    var w = Math.max(50, Math.round(origem.width*escala));
+    var h = Math.max(50, Math.round(origem.height*escala));
+    var amostra = document.createElement("canvas");
+    amostra.width = w; amostra.height = h;
+    var ctx = amostra.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(origem,0,0,w,h);
+    var d = ctx.getImageData(0,0,w,h).data;
+    var faixas = 12, densidade = [];
+    for(var f=0;f<faixas;f++) densidade.push(0);
+    for(var y=0;y<h;y++){
+      var faixa = Math.min(faixas-1, (y/h*faixas)|0);
+      for(var x=0;x<w;x++){
+        var i = (y*w+x)*4;
+        var lum = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+        var saturacao = Math.max(d[i],d[i+1],d[i+2]) - Math.min(d[i],d[i+1],d[i+2]);
+        if(lum<165 && saturacao<70) densidade[faixa]++;
+      }
+    }
+    var melhorInicio = 3, melhorSoma = -1;
+    for(var inicio=2;inicio<=faixas-5;inicio++){
+      var soma = 0;
+      for(var k=0;k<5;k++) soma += densidade[inicio+k];
+      if(soma>melhorSoma){ melhorSoma = soma; melhorInicio = inicio; }
+    }
+    return {y0:melhorInicio/faixas, y1:Math.min(1,(melhorInicio+5)/faixas)};
+  } catch(e){ return {y0:0.3, y1:0.75}; }
+}
+function canvasReduzir(origem, maiorMax){
+  var maior = Math.max(origem.width, origem.height);
+  if(maior<=maiorMax) return origem;
+  var escala = maiorMax/maior;
+  var c = document.createElement("canvas");
+  c.width = Math.round(origem.width*escala);
+  c.height = Math.round(origem.height*escala);
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(origem,0,0,c.width,c.height);
+  return c;
+}
+/* inversão: faixa colorida/escura com texto claro (cabeçalho) */
+function canvasInvertido(origemCinza){
+  var c = document.createElement("canvas");
+  c.width = origemCinza.width; c.height = origemCinza.height;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origemCinza,0,0);
+  var img = ctx.getImageData(0,0,c.width,c.height);
+  var d = img.data;
+  for(var i=0;i<d.length;i+=4){
+    d[i] = d[i+1] = d[i+2] = 255-d[i];
+  }
+  ctx.putImageData(img,0,0);
+  return c;
+}
+/* canal de cor de maior contraste: texto colorido/carimbo some
+   num canal e aparece forte em outro */
+function canvasCanalContraste(origem){
+  var c = document.createElement("canvas");
+  c.width = origem.width; c.height = origem.height;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origem,0,0);
+  var img = ctx.getImageData(0,0,c.width,c.height);
+  var d = img.data;
+  var soma = [0,0,0], soma2 = [0,0,0], n = c.width*c.height;
+  for(var i=0;i<d.length;i+=16){
+    for(var canal=0;canal<3;canal++){
+      soma[canal] += d[i+canal];
+      soma2[canal] += d[i+canal]*d[i+canal];
+    }
+  }
+  var amostras = Math.max(1, Math.floor(d.length/16));
+  var melhorCanal = 0, melhorDesvio = -1;
+  for(var k=0;k<3;k++){
+    var media = soma[k]/amostras;
+    var desvio = Math.sqrt(Math.max(0, soma2[k]/amostras - media*media));
+    if(desvio>melhorDesvio){ melhorDesvio = desvio; melhorCanal = k; }
+  }
+  for(var j=0;j<d.length;j+=4){
+    d[j] = d[j+1] = d[j+2] = d[j+melhorCanal];
+  }
+  ctx.putImageData(img,0,0);
+  return canvasNitidez(canvasCinzaContraste(c));
+}
+/* divisão de fundo: sombra e iluminação desigual viram fundo
+   uniforme (pixel dividido pelo fundo borrado da região) */
+function canvasDivisaoFundo(origem){
+  var w = origem.width, h = origem.height;
+  var fundoPequeno = document.createElement("canvas");
+  fundoPequeno.width = Math.max(8, Math.round(w/28));
+  fundoPequeno.height = Math.max(8, Math.round(h/28));
+  var ctxP = fundoPequeno.getContext("2d");
+  ctxP.drawImage(origem,0,0,fundoPequeno.width,fundoPequeno.height);
+  var fundo = document.createElement("canvas");
+  fundo.width = w; fundo.height = h;
+  var ctxF = fundo.getContext("2d");
+  ctxF.imageSmoothingEnabled = true;
+  ctxF.imageSmoothingQuality = "high";
+  ctxF.drawImage(fundoPequeno,0,0,w,h);
+  var dadosFundo = ctxF.getImageData(0,0,w,h).data;
+  var c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  var ctx = c.getContext("2d");
+  ctx.drawImage(origem,0,0);
+  var img = ctx.getImageData(0,0,w,h);
+  var d = img.data;
+  for(var i=0;i<d.length;i+=4){
+    var lum = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+    var lumFundo = dadosFundo[i]*0.299 + dadosFundo[i+1]*0.587 + dadosFundo[i+2]*0.114;
+    var v = lum/Math.max(40,lumFundo)*255;
+    v = v<0?0:(v>255?255:v);
+    d[i] = d[i+1] = d[i+2] = v;
+  }
+  ctx.putImageData(img,0,0);
+  return canvasNitidez(c);
+}
+/* foto de tela (moiré): leve blur por redução + ampliação de volta
+   quebra o padrão da tela antes do OCR */
+function canvasSuavizado(origem){
+  var pequeno = document.createElement("canvas");
+  pequeno.width = Math.max(50, Math.round(origem.width*0.55));
+  pequeno.height = Math.max(50, Math.round(origem.height*0.55));
+  var ctxP = pequeno.getContext("2d");
+  ctxP.imageSmoothingEnabled = true;
+  ctxP.imageSmoothingQuality = "high";
+  ctxP.drawImage(origem,0,0,pequeno.width,pequeno.height);
+  var c = document.createElement("canvas");
+  c.width = origem.width; c.height = origem.height;
+  var ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(pequeno,0,0,c.width,c.height);
+  return canvasNitidez(canvasCinzaContraste(c));
+}
+/* perspectiva: detecta o quadrilátero da folha (pontos extremos do
+   conteúdo não-fundo) e desentorta para retângulo. Sem folha
+   destacada do fundo, retorna null e a tentativa nem entra. */
+function detectarQuadrilatero(origem){
+  try {
+    var escala = Math.min(1, 500/Math.max(origem.width,1));
+    var w = Math.max(50, Math.round(origem.width*escala));
+    var h = Math.max(50, Math.round(origem.height*escala));
+    var amostra = document.createElement("canvas");
+    amostra.width = w; amostra.height = h;
+    var ctx = amostra.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(origem,0,0,w,h);
+    var d = ctx.getImageData(0,0,w,h).data;
+    var tl=null, tr=null, br=null, bl=null, conteudo=0;
+    for(var y=0;y<h;y++){
+      for(var x=0;x<w;x++){
+        var i = (y*w+x)*4;
+        var lum = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+        var sat = Math.max(d[i],d[i+1],d[i+2]) - Math.min(d[i],d[i+1],d[i+2]);
+        if(lum>238 && sat<28) continue; /* fundo claro */
+        conteudo++;
+        var somaXY = x+y, difXY = x-y;
+        if(!tl || somaXY<tl.s) tl = {x:x,y:y,s:somaXY};
+        if(!br || somaXY>br.s) br = {x:x,y:y,s:somaXY};
+        if(!tr || difXY>tr.s) tr = {x:x,y:y,s:difXY};
+        if(!bl || difXY<bl.s) bl = {x:x,y:y,s:difXY};
+      }
+    }
+    if(!tl || conteudo < w*h*0.08) return null;
+    var inv = 1/escala;
+    var quad = [tl,tr,br,bl].map(function(p){ return {x:p.x*inv, y:p.y*inv}; });
+    /* folha preenchendo o quadro inteiro: nada a corrigir */
+    var margem = 0.015;
+    var nosCantos = quad[0].x<origem.width*margem && quad[0].y<origem.height*margem &&
+      quad[1].x>origem.width*(1-margem) && quad[1].y<origem.height*margem &&
+      quad[2].x>origem.width*(1-margem) && quad[2].y>origem.height*(1-margem) &&
+      quad[3].x<origem.width*margem && quad[3].y>origem.height*(1-margem);
+    if(nosCantos) return null;
+    /* área do quadrilátero precisa ser a maior parte da foto */
+    var area = 0;
+    for(var q=0;q<4;q++){
+      var a = quad[q], b = quad[(q+1)%4];
+      area += a.x*b.y - b.x*a.y;
+    }
+    area = Math.abs(area)/2;
+    if(area < origem.width*origem.height*0.45) return null;
+    return quad;
+  } catch(e){ return null; }
+}
+function resolverHomografia(origemPts, destinoPts){
+  /* sistema 8x8 por eliminação de Gauss */
+  var A = [], b = [];
+  for(var i=0;i<4;i++){
+    var x = origemPts[i].x, y = origemPts[i].y;
+    var u = destinoPts[i].x, v = destinoPts[i].y;
+    A.push([x,y,1,0,0,0,-u*x,-u*y]); b.push(u);
+    A.push([0,0,0,x,y,1,-v*x,-v*y]); b.push(v);
+  }
+  for(var col=0;col<8;col++){
+    var pivo = col;
+    for(var lin=col+1;lin<8;lin++){
+      if(Math.abs(A[lin][col])>Math.abs(A[pivo][col])) pivo = lin;
+    }
+    if(Math.abs(A[pivo][col])<1e-9) return null;
+    var tmpA = A[col]; A[col] = A[pivo]; A[pivo] = tmpA;
+    var tmpB = b[col]; b[col] = b[pivo]; b[pivo] = tmpB;
+    for(var r=0;r<8;r++){
+      if(r===col) continue;
+      var fator = A[r][col]/A[col][col];
+      for(var c2=col;c2<8;c2++) A[r][c2] -= fator*A[col][c2];
+      b[r] -= fator*b[col];
+    }
+  }
+  var h = [];
+  for(var k=0;k<8;k++) h.push(b[k]/A[k][k]);
+  return h;
+}
+function canvasPerspectiva(origem, quad){
+  if(!quad) return null;
+  function dist(a,b){ return Math.hypot(a.x-b.x, a.y-b.y); }
+  var largura = Math.round(Math.max(dist(quad[0],quad[1]), dist(quad[3],quad[2])));
+  var altura = Math.round(Math.max(dist(quad[0],quad[3]), dist(quad[1],quad[2])));
+  if(largura<200 || altura<200) return null;
+  var escalaSaida = Math.min(1, 2200/Math.max(largura,altura));
+  largura = Math.round(largura*escalaSaida);
+  altura = Math.round(altura*escalaSaida);
+  var destino = [{x:0,y:0},{x:largura-1,y:0},{x:largura-1,y:altura-1},{x:0,y:altura-1}];
+  var hInv = resolverHomografia(destino, quad);
+  if(!hInv) return null;
+  var ctxOrigem = origem.getContext("2d");
+  var dadosOrigem = ctxOrigem.getImageData(0,0,origem.width,origem.height).data;
+  var c = document.createElement("canvas");
+  c.width = largura; c.height = altura;
+  var ctx = c.getContext("2d");
+  var img = ctx.createImageData(largura,altura);
+  var out = img.data;
+  for(var y=0;y<altura;y++){
+    for(var x=0;x<largura;x++){
+      var den = hInv[6]*x + hInv[7]*y + 1;
+      var sx = (hInv[0]*x + hInv[1]*y + hInv[2])/den;
+      var sy = (hInv[3]*x + hInv[4]*y + hInv[5])/den;
+      var oi = (y*largura+x)*4;
+      if(sx<0 || sy<0 || sx>=origem.width-1 || sy>=origem.height-1){
+        out[oi]=out[oi+1]=out[oi+2]=255; out[oi+3]=255;
+        continue;
+      }
+      var x0 = sx|0, y0 = sy|0, tx = sx-x0, ty = sy-y0;
+      for(var canal=0;canal<3;canal++){
+        var p00 = dadosOrigem[(y0*origem.width+x0)*4+canal];
+        var p10 = dadosOrigem[(y0*origem.width+x0+1)*4+canal];
+        var p01 = dadosOrigem[((y0+1)*origem.width+x0)*4+canal];
+        var p11 = dadosOrigem[((y0+1)*origem.width+x0+1)*4+canal];
+        out[oi+canal] = (p00*(1-tx)+p10*tx)*(1-ty) + (p01*(1-tx)+p11*tx)*ty;
+      }
+      out[oi+3] = 255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  return canvasNitidez(canvasCinzaContraste(c));
+}
 function brilhoMedioCanvas(canvas){
   try {
     var amostra = document.createElement("canvas");
@@ -3228,66 +4416,233 @@ function brilhoMedioCanvas(canvas){
   } catch(e){ return null; }
 }
 
-/* ---------- OCR com tentativas (original + pré-processada + PSM) ---------- */
-function pontuarOcr(texto, confianca){
-  var parse = parseDocumento(texto, {confiancaOCR:confianca});
-  return {parse:parse, pontos:(parse.score*22) + (confianca||0)*0.7 +
-          Math.min(30, texto.trim().length/60)};
+/* ---------- OCR com tentativas ----------
+   Foto de cliente chega comprimida pelo WhatsApp (~100 KB),
+   inclinada e borrada. A vencedora é a tentativa que entrega
+   mais campos de elegibilidade — não a de maior confiança média
+   (no caso C01 a melhor confiança era 44% e a conta foi
+   descartada; agora ela entra como conta provável). */
+function pontuarOcr(texto, confianca, sinalVisual){
+  var parse = parseDocumento(texto, {confiancaOCR:confianca, sinalVisual:sinalVisual});
+  return {parse:parse,
+          pontos:(parse.criticos||0)*180 + parse.score*22 +
+                 (parse.sinaisPontos||0)*8 + (confianca||0)*0.7 +
+                 Math.min(30, texto.trim().length/60)};
 }
 function ocrCanvas(canvas, callbacks){
   callbacks = callbacks || {};
   var cancelado = callbacks.cancelado || function(){ return false; };
   var onProgresso = callbacks.onProgresso || function(){};
   var onStatus = callbacks.onStatus || function(){};
+  var sinalVisual = callbacks.sinalVisual || "";
+  var tetoMs = callbacks.tetoMs || 90000;
+  var inicio = Date.now();
+  var parcialPorTempo = false;
   return garantirTesseract(onStatus).then(function(worker){
-    var cinza = null, binario = null;
+    var cinza = null, realcada = null, adaptativa = null, endireitada = null;
+    var perspectiva = null, perspectivaTentada = false;
+    var inclinacao = estimarInclinacao(canvas);
+    function obterCinza(){
+      if(!cinza) cinza = canvasCinzaContraste(canvas);
+      return cinza;
+    }
+    function obterPerspectiva(){
+      if(!perspectivaTentada){
+        perspectivaTentada = true;
+        perspectiva = canvasPerspectiva(canvas, detectarQuadrilatero(canvas));
+      }
+      return perspectiva;
+    }
+    function obterRealcada(){
+      /* endireita + contraste local + nitidez */
+      if(!realcada){
+        var base = canvas;
+        if(inclinacao){
+          if(!endireitada) endireitada = canvasRotacionado(canvas, -inclinacao);
+          base = endireitada;
+        }
+        realcada = canvasNitidez(canvasContrasteLocal(canvasCinzaContraste(base)));
+      }
+      return realcada;
+    }
     var tentativas = [
-      {nome:"imagem original", psm:"3", obter:function(){ return canvas; }},
-      {nome:"contraste reforçado", psm:"6", obter:function(){
-        if(!cinza) cinza = canvasCinzaContraste(canvas);
-        return cinza;
-      }}
+      {nome:"imagem ampliada", psm:"6", obter:function(){ return canvas; }},
+      {nome:inclinacao
+          ? "endireitada ("+String(inclinacao).replace(".",",")+"°) + contraste local + nitidez"
+          : "contraste local + nitidez",
+       psm:"6", obter:obterRealcada}
     ];
     var resultados = [];
-    var extrasAdicionados = false;
+    var fase = 0;
+    var regioesAdicionadas = false;
+    var guiadasAdicionadas = false;
+    var TOTAL_PREVISTO = 12;
+    function melhorAtual(){
+      return resultados.slice().sort(function(a,b){ return b.pontos-a.pontos; })[0] || null;
+    }
+    function ensembleAtual(){
+      return fundirTentativas(resultados);
+    }
+    function bomOSuficiente(){
+      var m = melhorAtual();
+      if(!m) return false;
+      var ens = ensembleAtual();
+      var criticos = ens ? (ens.criticos||0) : (m.parse.criticos||0);
+      var consumos = ens && ens.campos.consumos.valor
+        ? ens.campos.consumos.valor.length : 0;
+      var valsCons = ens && ens.campos.consumos.valor ? ens.campos.consumos.valor : [];
+      var plausivel = valsCons.length>=6 &&
+        Math.max.apply(null, valsCons)<=2500 &&
+        Math.max.apply(null, valsCons)/Math.max(1,Math.min.apply(null, valsCons))<=5;
+      if(resultados.length>=2 && m.confianca>=80 && criticos>=6 && plausivel) return true;
+      /* ensemble já entregou quase tudo: não gastar mais tempo */
+      if(resultados.length>=2 && criticos>=7 && plausivel &&
+         ens.campos.distribuidora.valor && ens.campos.ligacao.valor!=="nao-sei"){
+        return true;
+      }
+      return false;
+    }
+    function faltandoCritico(){
+      var ens = ensembleAtual();
+      if(!ens) return true;
+      var c = ens.campos;
+      return !c.distribuidora.valor || c.ligacao.valor==="nao-sei" ||
+        !c.consumos.valor || c.consumos.valor.length<6 ||
+        c.grupo.valor==="nao-sei";
+    }
     var executar = function(indice){
       if(cancelado()){
         var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
       }
+      /* teto de tempo: resultado parcial aproveitável, nunca trava */
+      if(indice>=2 && resultados.length && Date.now()-inicio>tetoMs){
+        parcialPorTempo = true;
+        return melhorAtual();
+      }
       if(indice >= tentativas.length){
-        var melhor = resultados.slice().sort(function(a,b){ return b.pontos-a.pontos; })[0];
-        var precisaMais = !melhor || melhor.confianca < 75 || melhor.parse.score < 10;
-        if(precisaMais && !extrasAdicionados){
-          extrasAdicionados = true;
-          tentativas.push({nome:"preto e branco (binarizada)", psm:"4", obter:function(){
-            if(!cinza) cinza = canvasCinzaContraste(canvas);
-            if(!binario) binario = canvasBinarizado(cinza);
-            return binario;
+        var melhor = melhorAtual();
+        if(bomOSuficiente()) return melhor;
+        fase++;
+        if(fase===1){
+          /* ensemble de variantes da mesma foto x PSM 6/4/11 */
+          tentativas.push({nome:"limiar adaptativo por região", psm:"4", obter:function(){
+            if(!adaptativa) adaptativa = canvasAdaptativo(canvasReduzir(obterCinza(), 2400));
+            return adaptativa;
           }});
-          if(melhor && melhor.confianca < 60){
-            /* foto pode estar deitada/de cabeça para baixo ou com borda */
-            [180,90,270].forEach(function(graus){
-              tentativas.push({nome:"rotação "+graus+"°", psm:"6", obter:function(){
-                return canvasCinzaContraste(canvasRotacionado(canvas, graus));
-              }});
-            });
-            tentativas.push({nome:"recorte útil + contraste", psm:"6", obter:function(){
-              return canvasRecorteUtil(canvas);
+          tentativas.push({nome:"divisão de fundo (sombra/iluminação)", psm:"6", obter:function(){
+            return canvasDivisaoFundo(canvasReduzir(canvas, 2400));
+          }});
+          if(obterPerspectiva()){
+            tentativas.push({nome:"perspectiva da folha corrigida", psm:"6", obter:function(){
+              return obterPerspectiva();
             }});
           }
+          tentativas.push({nome:"canal de cor de maior contraste", psm:"6", obter:function(){
+            return canvasCanalContraste(canvasReduzir(canvas, 2400));
+          }});
+          tentativas.push({nome:"suavizada (foto de tela/moiré)", psm:"6", obter:function(){
+            return canvasSuavizado(canvasReduzir(canvas, 2400));
+          }});
+          tentativas.push({nome:"invertida (faixa escura/colorida)", psm:"11", obter:function(){
+            return canvasInvertido(canvasReduzir(obterCinza(), 2000));
+          }});
+          tentativas.push({nome:"realçada, leitura esparsa", psm:"11", obter:function(){
+            return canvasReduzir(obterRealcada(), 2400);
+          }});
+          return executar(indice);
+        }
+        if(fase===2 && melhor && melhor.confianca<60 && (melhor.parse.sinaisPontos||0)<4){
+          /* quase nenhum sinal: foto deitada/de cabeça para baixo */
+          var baseRotacao = obterPerspectiva() || canvas;
+          [180,90,270].forEach(function(graus){
+            tentativas.push({nome:"rotação "+graus+"°", psm:"6", obter:function(){
+              return canvasReduzir(
+                canvasNitidez(canvasCinzaContraste(canvasRotacionado(baseRotacao, graus))),
+                2600);
+            }});
+          });
+          return executar(indice);
+        }
+        if(!regioesAdicionadas && melhor &&
+           ((melhor.parse.sinaisPontos||0)>=1 || (melhor.parse.criticos||0)>=1)){
+          regioesAdicionadas = true;
+          /* OCR guiado por região, combinado ao melhor texto:
+             topo (distribuidora/titular), faixa mais densa
+             (histórico) e faixa central (itens/valores) */
+          var baseTexto = melhor ? melhor.texto : "";
+          var baseConf = melhor ? melhor.confianca : 0;
+          var faixa = faixaMaisDensa(canvas);
+          function combinador(textoRegiao, confRegiao){
+            return {texto:baseTexto+"\n"+textoRegiao,
+                    confianca:Math.round((baseConf+confRegiao)/2)};
+          }
+          tentativas.push({
+            nome:"região do topo (distribuidora/titular)", psm:"6", regiao:true,
+            obter:function(){ return canvasRegiao(canvas, 0, 0.4); },
+            combinar:combinador
+          });
+          tentativas.push({
+            nome:"região do histórico (faixa mais densa)", psm:"6", regiao:true,
+            obter:function(){ return canvasRegiao(canvas, faixa.y0, faixa.y1); },
+            combinar:combinador
+          });
+          tentativas.push({
+            nome:"faixa central (itens e valores)", psm:"4", regiao:true,
+            obter:function(){ return canvasRegiao(canvas, 0.35, 0.75); },
+            combinar:combinador
+          });
+          tentativas.push({nome:"recorte útil + nitidez", psm:"6", obter:function(){
+            return canvasNitidez(canvasRecorteUtil(canvas));
+          }});
+          return executar(indice);
+        }
+        if(!guiadasAdicionadas && faltandoCritico() && melhor &&
+           ((melhor.parse.sinaisPontos||0)>=1 || (melhor.parse.criticos||0)>=1)){
+          guiadasAdicionadas = true;
+          /* passes guiados por campo sobre a faixa do histórico e
+             o bloco de dados: só dígitos, meses e palavras-chave */
+          var melhor2 = melhorAtual();
+          var baseTexto2 = melhor2 ? melhor2.texto : "";
+          var baseConf2 = melhor2 ? melhor2.confianca : 0;
+          var faixa2 = faixaMaisDensa(canvas);
+          function combinador2(textoRegiao, confRegiao){
+            return {texto:baseTexto2+"\n"+textoRegiao,
+                    confianca:Math.round((baseConf2+confRegiao)/2)};
+          }
+          tentativas.push({
+            nome:"histórico só dígitos", psm:"6", regiao:true,
+            whitelist:"0123456789.,/ ",
+            obter:function(){ return canvasRegiao(canvas, faixa2.y0, faixa2.y1); },
+            combinar:function(textoRegiao, confRegiao){
+              return combinador2("Historico de consumo (kWh)\n"+textoRegiao, confRegiao);
+            }
+          });
+          tentativas.push({
+            nome:"histórico meses e valores", psm:"6", regiao:true,
+            whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/., ",
+            obter:function(){ return canvasRegiao(canvas, faixa2.y0, faixa2.y1); },
+            combinar:combinador2
+          });
+          tentativas.push({
+            nome:"palavras-chave (ligação/grupo/benefícios)", psm:"6", regiao:true,
+            whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.,:%- ",
+            obter:function(){ return canvasRegiao(canvas, 0, 0.65); },
+            combinar:combinador2
+          });
           return executar(indice);
         }
         return melhor;
       }
       var t = tentativas[indice];
-      onStatus("Lendo o texto ("+t.nome+", tentativa "+(indice+1)+")…");
+      onStatus("Tentativa "+(indice+1)+" de até "+TOTAL_PREVISTO+": "+t.nome+"…");
       ocrProgressoAtual = function(status, progresso){
         if(status==="recognizing text"){
-          onProgresso((indice + progresso) / Math.max(2, tentativas.length));
+          onProgresso(Math.min(0.98,(indice + progresso) / TOTAL_PREVISTO));
         }
       };
       return worker.setParameters({
         tessedit_pageseg_mode: t.psm,
+        tessedit_char_whitelist: t.whitelist || "",
         preserve_interword_spaces: "1"
       }).then(function(){
         return worker.recognize(t.obter());
@@ -3295,17 +4650,39 @@ function ocrCanvas(canvas, callbacks){
         var texto = (res && res.data && res.data.text) || "";
         var confianca = (res && res.data && typeof res.data.confidence==="number")
           ? res.data.confidence : 0;
-        var avaliado = pontuarOcr(texto, confianca);
-        resultados.push({texto:texto, confianca:confianca, tentativa:t.nome,
-                         parse:avaliado.parse, pontos:avaliado.pontos});
-        onProgresso((indice+1) / Math.max(2, tentativas.length));
+        if(t.combinar){
+          /* região sozinha vota com peso cheio; combinada entra
+             com peso menor para não duplicar o voto do texto base */
+          var avaliadoRegiao = pontuarOcr(texto, confianca, sinalVisual);
+          resultados.push({texto:texto, confianca:confianca, tentativa:t.nome,
+                           parse:avaliadoRegiao.parse, pontos:avaliadoRegiao.pontos,
+                           pesoVoto:1});
+          var combinado = t.combinar(texto, confianca);
+          var avaliadoComb = pontuarOcr(combinado.texto, combinado.confianca, sinalVisual);
+          resultados.push({texto:combinado.texto, confianca:combinado.confianca,
+                           tentativa:t.nome+" (combinada)",
+                           parse:avaliadoComb.parse, pontos:avaliadoComb.pontos,
+                           pesoVoto:0.5});
+        } else {
+          var avaliado = pontuarOcr(texto, confianca, sinalVisual);
+          resultados.push({texto:texto, confianca:confianca, tentativa:t.nome,
+                           parse:avaliado.parse, pontos:avaliado.pontos, pesoVoto:1});
+        }
+        onProgresso(Math.min(0.98,(indice+1) / TOTAL_PREVISTO));
+        if(bomOSuficiente()) return melhorAtual();
         return executar(indice+1);
       });
     };
     return executar(0).then(function(melhor){
       ocrProgressoAtual = null;
+      var ensemble = ensembleAtual();
       return {texto:melhor.texto, confianca:melhor.confianca,
-              tentativa:melhor.tentativa, tentativas:resultados.length};
+              tentativa:melhor.tentativa, tentativas:resultados.length,
+              inclinacao:inclinacao, sinalVisual:sinalVisual,
+              parcial:parcialPorTempo, tempoMs:Date.now()-inicio,
+              parseEnsemble:ensemble,
+              tentativasDetalhe:ensemble ? ensemble.tentativasDetalhe : [],
+              criticos:ensemble ? (ensemble.criticos||0) : (melhor.parse.criticos||0)};
     }).catch(function(err){
       ocrProgressoAtual = null;
       throw err;
@@ -3339,12 +4716,36 @@ function decodificarViaImg(file){
     img.src = url;
   });
 }
+/* código de barras/QR visível na imagem é sinal de conta mesmo
+   quando o OCR não lê palavra nenhuma (BarcodeDetector nativo,
+   quando o navegador oferece; sem ele, segue só o OCR) */
+function detectarCodigoVisual(canvas){
+  if(!window.BarcodeDetector) return Promise.resolve("");
+  try {
+    var detector = new window.BarcodeDetector({
+      formats:["qr_code","code_128","code_39","itf","ean_13","ean_8","upc_a","upc_e"]
+    });
+    return Promise.race([
+      detector.detect(canvas),
+      new Promise(function(resolve){ setTimeout(function(){ resolve([]); }, 4000); })
+    ]).then(function(codigos){
+      return (codigos && codigos.length)
+        ? (codigos[0].format || "codigo") : "";
+    }).catch(function(){ return ""; });
+  } catch(e){ return Promise.resolve(""); }
+}
 function lerArquivoImagem(file, callbacks){
+  callbacks = callbacks || {};
   return decodificarImagem(file).then(function(dec){
     var canvas = canvasEscalado(dec.origem, dec.largura, dec.altura);
     dec.liberar();
     var brilho = brilhoMedioCanvas(canvas);
-    return ocrCanvas(canvas, callbacks).then(function(r){
+    return detectarCodigoVisual(canvas).then(function(codigoVisual){
+      var cb = {};
+      Object.keys(callbacks).forEach(function(k){ cb[k] = callbacks[k]; });
+      if(codigoVisual) cb.sinalVisual = codigoVisual;
+      return ocrCanvas(canvas, cb);
+    }).then(function(r){
       r.brilho = brilho;
       r.fonte = "ocr-imagem";
       r.largura = canvas.width; r.altura = canvas.height;
@@ -3390,6 +4791,7 @@ function lerArquivoPdf(file, callbacks){
     }).then(function(pdf){
       var totalPaginas = Math.min(pdf.numPages, 12);
       var textos = [], confiancas = [], usouOcr = false, usouTexto = false;
+      var ensemblePagina = null, tentativaPagina = "", tentativasPagina = 0;
       var processarPagina = function(n){
         if(cancelado()){
           var e = new Error("Leitura cancelada."); e.codigo = "cancelado"; throw e;
@@ -3401,7 +4803,10 @@ function lerArquivoPdf(file, callbacks){
             texto:textos.join("\n\n"),
             confianca:media,
             fonte:usouOcr ? (usouTexto ? "pdf-misto" : "pdf-ocr") : "pdf-texto",
-            paginas:totalPaginas
+            paginas:totalPaginas,
+            tentativa:tentativaPagina, tentativas:tentativasPagina,
+            parseEnsemble:(totalPaginas===1 && usouOcr && !usouTexto)
+              ? ensemblePagina : null
           };
           if(pdf.destroy) pdf.destroy();
           return resultado;
@@ -3436,6 +4841,9 @@ function lerArquivoPdf(file, callbacks){
                 });
               }).then(function(r){
                 confiancas.push(r.confianca);
+                ensemblePagina = r.parseEnsemble || null;
+                tentativaPagina = r.tentativa || "";
+                tentativasPagina = r.tentativas || 0;
                 textos.push("--- Página "+n+" ---\n"+r.texto);
                 canvas.width = canvas.height = 0;
                 onProgresso(n/totalPaginas);
@@ -3524,7 +4932,8 @@ var CAMPOS_REVISAO = [
     ["nao-sei","Não sei / confirmar"],["sim","Sim"],["nao","Não concluído"]]},
   {key:"vencimento", label:"Vencimento (informativo)", tipo:"texto"},
   {key:"emissao", label:"Emissão / leitura (informativo)", tipo:"texto"},
-  {key:"tensao", label:"Tensão nominal (informativo)", tipo:"texto"}
+  {key:"tensao", label:"Tensão nominal (informativo)", tipo:"texto"},
+  {key:"totalPagar", label:"Total a pagar (informativo)", tipo:"texto"}
 ];
 var OPCOES_SIMNAO = [["sim","Sim"],["nao","Não"],["nao-sei","Não sei / não encontrado"]];
 
@@ -3563,10 +4972,15 @@ function renderArquivos(){
     var thumb = (!ehPdf && a.url)
       ? '<img src="'+a.url+'" alt="">'
       : '<div class="pdf-thumb" aria-hidden="true">PDF</div>';
+    var ehOutro = a.parse && a.parse.classificacao==="outro";
     return '<div class="file-card" id="file-card-'+a.id+'">'+thumb+
       '<div class="fmeta"><div class="fname">'+esc(a.file.name||"arquivo")+'</div>'+
       '<div class="fsub">'+formatarTamanho(a.file.size)+' · <span class="fstatus">'+esc(a.status)+'</span></div>'+
       (a.qualidade ? '<div class="fsub"><b>'+esc(a.qualidade)+'</b></div>' : '')+
+      (ehOutro
+        ? '<button type="button" class="fforce" data-force-file="'+a.id+
+          '">É uma conta de luz — ler mesmo assim</button>'
+        : '')+
       '<div class="fprog'+(a.progresso!==null&&a.progresso!==undefined?" show":"")+'">'+
       '<div style="width:'+Math.round((a.progresso||0)*100)+'%"></div></div></div>'+
       '<button type="button" class="fremove" data-remove-file="'+a.id+'" '+(docLendo?"disabled":"")+'>Remover</button></div>';
@@ -3574,6 +4988,11 @@ function renderArquivos(){
   wrap.querySelectorAll("[data-remove-file]").forEach(function(btn){
     btn.addEventListener("click", function(){
       removerArquivo(Number(btn.getAttribute("data-remove-file")));
+    });
+  });
+  wrap.querySelectorAll("[data-force-file]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      forcarContaArquivo(Number(btn.getAttribute("data-force-file")));
     });
   });
   var pendentes = docArquivos.filter(function(a){ return !a.parse; }).length;
@@ -3647,6 +5066,26 @@ function removerArquivo(id){
       : "Nenhuma foto selecionada. Fotografe a conta para identificar.");
   }
 }
+/* correção manual da classificação: a equipe sabe que é conta,
+   o sistema relê o texto já extraído forçando a extração */
+function forcarContaArquivo(id){
+  var a = docArquivos.filter(function(x){ return x.id===id; })[0];
+  if(!a || !a.leitura) return;
+  a.parse = parseDocumento(a.leitura.texto, {
+    confiancaOCR:a.leitura.confianca,
+    sinalVisual:a.leitura.sinalVisual,
+    forcarConta:true
+  });
+  a.parse.origem = a.file.name || "foto";
+  a.qualidade = qualidadeFoto(a);
+  renderArquivos();
+  atualizarResultadoParcial(true);
+  docStatus("<b>Conta de luz confirmada por você.</b> Campos extraídos do que foi lido — "+
+    "confirme os destacados com 1 toque e toque em <b>Ver veredito</b>. "+
+    "Se faltar um bloco, fotografe só ele.");
+  var review = $("doc-review");
+  if(review) review.scrollIntoView({behavior:"smooth", block:"start"});
+}
 function limparDocumentos(silencioso){
   docLeituraId++;
   docCancelado = true;
@@ -3675,8 +5114,9 @@ function qualidadeFoto(a){
   if(!a.parse) return "";
   var p = a.parse, c = p.campos;
   if(p.classificacao==="outro"){
-    return "Classificado como outro documento — ignorado. Se era a conta, a foto está borrada/cortada: "+
-      "refotografe a fatura inteira, focando no histórico de consumo (tabela de meses) e no topo com a distribuidora.";
+    return "Nenhum sinal de conta de luz foi lido nesta foto. Se é uma conta, "+
+      "toque em “É uma conta de luz” abaixo para ler mesmo assim — ou refotografe "+
+      "a fatura inteira, focando no histórico de consumo e no topo com a distribuidora.";
   }
   if(p.classificacao==="documento-pessoal"){
     return "Documento pessoal — presença registrada, dados não lidos nem exibidos no painel.";
@@ -3687,20 +5127,28 @@ function qualidadeFoto(a){
   if(!(c.consumos.valor && c.consumos.valor.length>=3)) faltam.push("histórico de consumo");
   if(c.ligacao.valor==="nao-sei") faltam.push("tipo de ligação");
   if(c.icms.valor===null) faltam.push("ICMS");
-  if(conf===null) return "Conta de luz · nítida (texto embutido do PDF).";
+  var rotulo = p.classificacao==="conta-provavel"
+    ? "Conta provável (sinais: "+(p.sinaisConta||[]).join(", ")+")"
+    : "Conta de luz";
+  var parcial = a.leitura && a.leitura.parcial
+    ? " · resultado parcial (tempo de leitura) — o que foi lido está aproveitável abaixo"
+    : "";
+  if(conf===null) return rotulo+" · nítida (texto embutido do PDF)."+parcial;
   if(brilho!==null && brilho!==undefined && brilho<105){
-    return "Conta de luz · foto escura — refotografe com mais luz, sem sombra sobre a fatura.";
+    return rotulo+" · foto escura ("+Math.round(conf)+
+      "%) — campos abaixo para confirmar; se faltar bloco, refotografe só ele com mais luz."+parcial;
   }
   if(conf<60){
-    return "Conta de luz · foto borrada/qualidade baixa ("+Math.round(conf)+
-      "%) — aproxime, foque no texto e refotografe"+
-      (faltam.length ? " (falta: "+faltam.join(", ")+")" : "")+".";
+    return rotulo+" · foto difícil ("+Math.round(conf)+
+      "%) — não foi descartada: confirme os campos abaixo"+
+      (faltam.length ? " e fotografe só o bloco que falta ("+faltam.join(", ")+")" : "")+
+      "."+parcial;
   }
   if(faltam.length){
-    return "Conta de luz · foto cortada/incompleta — falta "+faltam.join(", ")+
-      "; fotografe esse bloco da fatura.";
+    return rotulo+" · foto cortada/incompleta — falta "+faltam.join(", ")+
+      "; fotografe só esse bloco, o restante já foi lido."+parcial;
   }
-  return "Conta de luz · foto "+(conf>=80?"nítida":"legível")+" ("+Math.round(conf)+"%).";
+  return rotulo+" · foto "+(conf>=80?"nítida":"legível")+" ("+Math.round(conf)+"%)."+parcial;
 }
 function descreverLeitura(a){
   var l = a.leitura;
@@ -3708,7 +5156,10 @@ function descreverLeitura(a){
   if(l.fonte==="pdf-texto") return "texto embutido do PDF lido ("+(l.paginas||1)+" pág.)";
   if(l.fonte==="pdf-ocr") return "PDF escaneado lido com OCR · confiança "+Math.round(l.confianca||0)+"%";
   if(l.fonte==="pdf-misto") return "PDF lido (texto embutido + OCR) · confiança "+Math.round(l.confianca||0)+"%";
-  return "foto lida com OCR · confiança "+Math.round(l.confianca||0)+"% · melhor tentativa: "+(l.tentativa||"—");
+  return "foto lida com OCR · confiança "+Math.round(l.confianca||0)+
+    "% · "+(l.tentativas||1)+" tentativa(s) com votação por campo"+
+    " · melhor: "+(l.tentativa||"—")+
+    (l.parcial ? " · parcial por tempo" : "");
 }
 
 function atualizarResultadoParcial(final){
@@ -3783,7 +5234,9 @@ function lerDocumentos(){
     }).then(function(leitura){
       if(leituraId!==docLeituraId) return;
       a.leitura = leitura;
-      a.parse = parseDocumento(leitura.texto, {confiancaOCR:leitura.confianca});
+      a.parse = leitura.parseEnsemble || parseDocumento(leitura.texto, {
+        confiancaOCR:leitura.confianca, sinalVisual:leitura.sinalVisual
+      });
       a.parse.origem = a.file.name || "foto";
       a.qualidade = qualidadeFoto(a);
       a.progresso = 1;
@@ -3824,7 +5277,7 @@ function lerDocumentos(){
         return a.parse && a.parse.classificacao==="outro";
       });
       docStatus(soOutros
-        ? "<b>Isso não parece uma conta de luz</b> (classificado como outro documento e ignorado). Fotografe a fatura — frente e histórico de consumo."
+        ? "<b>Nenhum sinal de conta de luz foi lido nesta foto.</b> Se é uma conta, toque em <b>“É uma conta de luz”</b> no arquivo acima para ler mesmo assim — ou refotografe a fatura (frente e histórico de consumo)."
         : "<b>Não consegui ler o(s) documento(s).</b> "+esc(falhas.join(" "))+
           " Você pode tentar outra foto/PDF ou preencher a triagem manualmente — nada foi travado.", true);
       return;
@@ -3965,6 +5418,9 @@ function renderRevisao(){
 
   var qualidade = $("doc-quality");
   var tipoTexto = docResultado.tipo==="conta" ? "conta de luz identificada" :
+    docResultado.tipo==="conta-provavel"
+      ? "conta de luz provável (foto difícil — sinais: "+
+        (docResultado.sinaisConta||[]).join(", ")+") — confirme os campos" :
     docResultado.tipo==="documento-pessoal" ? "documento pessoal identificado (dados não extraídos)" :
     "documento não classificado com certeza — confira os campos";
   var confTexto = docConfiancaMedia===null
@@ -3975,7 +5431,7 @@ function renderRevisao(){
   qualidade.className = "quality"+(baixa?" low":"");
   qualidade.innerHTML = "<b>"+esc(tipoTexto)+"</b> · "+confTexto+" · "+
     encontrados+" campo(s) preenchidos pela imagem."+
-    (docResultado.outros ? "<br>"+docResultado.outros+" arquivo(s) classificados como “outro” foram ignorados." : "")+
+    (docResultado.outros ? "<br>"+docResultado.outros+" arquivo(s) sem sinal de conta — se algum é conta, use o botão “É uma conta de luz” nele." : "")+
     "<br>"+esc(docResumoLeitura)+
     (pedidos.length ? "<br><b>Para completar pelas fotos:</b> "+pedidos.map(esc).join("; ")+
       ". Aproxime, foque no bloco que falta, evite sombra/reflexo — ou peça o PDF do app da distribuidora. "+
@@ -4031,10 +5487,36 @@ function renderRevisao(){
     var confirmar = (c.confianca==="medio" && !docConfirmados[def.key])
       ? '<button type="button" class="confirm-btn" data-confirm-field="'+def.key+'">Confirmar sugestão</button>'
       : "";
+    var alternativas = "";
+    if(c.alternativas && c.alternativas.length && !docConfirmados[def.key]){
+      var rotuloAlt = function(v){
+        if(Array.isArray(v)) return v.join(", ")+" kWh";
+        var opcoesAlt = def.tipo==="simnao" ? OPCOES_SIMNAO : (def.opcoes||[]);
+        for(var oi=0;oi<opcoesAlt.length;oi++){
+          if(String(opcoesAlt[oi][0])===String(v)) return opcoesAlt[oi][1];
+        }
+        if(def.key==="distribuidora"){
+          var dAlt = distPorId(v);
+          if(dAlt) return distLabel(dAlt);
+          var amb = DIST_AMBIGUAS.filter(function(o){ return o[0]===v; })[0];
+          if(amb) return amb[1];
+        }
+        return String(v);
+      };
+      var opcoesValores = [{valor:c.valor}].concat(c.alternativas);
+      alternativas = '<div class="alt-box"><p>As tentativas divergiram — li '+
+        opcoesValores.map(function(o){ return esc(rotuloAlt(o.valor)); }).join(" ou ")+
+        '? Toque no que está na fatura:</p>'+
+        opcoesValores.map(function(o){
+          return '<button type="button" data-alt-field="'+def.key+
+            '" data-alt-valor="'+esc(JSON.stringify(o.valor))+'">'+
+            esc(rotuloAlt(o.valor))+"</button>";
+        }).join("")+"</div>";
+    }
     return '<div class="review-field conf-'+c.confianca+(docConfirmados[def.key]?" confirmado":"")+
       (def.wide?" wide":"")+'" id="rev-field-'+def.key+'">'+
       '<div class="rhead"><span class="rlabel">'+esc(def.label)+'</span>'+selo+'</div>'+
-      controle+fonte+origem+nota+confirmar+"</div>";
+      controle+fonte+origem+nota+alternativas+confirmar+"</div>";
   }).join("");
 
   /* segmentados de 1 toque */
@@ -4061,6 +5543,38 @@ function renderRevisao(){
       if(campoEl) campoEl.classList.add("confirmado");
       atualizarCaixaConfirmacao(false);
       toast(rotuloCampo(key)+" confirmado.");
+    });
+  });
+  /* alternativas do ensemble: "li 180 ou 130?" — toque escolhe */
+  $("doc-review-fields").querySelectorAll("[data-alt-field]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-alt-field");
+      var valor;
+      try { valor = JSON.parse(btn.getAttribute("data-alt-valor")); }
+      catch(e){ valor = btn.getAttribute("data-alt-valor"); }
+      var el = $("rev-"+key);
+      if(el){
+        el.value = Array.isArray(valor) ? valor.join(", ") : String(valor);
+        el.dispatchEvent(new Event("input", {bubbles:true}));
+        el.dispatchEvent(new Event("change", {bubbles:true}));
+      }
+      $("doc-review-fields").querySelectorAll('[data-rev-seg="'+key+'"]').forEach(function(b){
+        b.setAttribute("aria-pressed",
+          b.getAttribute("data-rev-valor")===String(valor) ? "true" : "false");
+      });
+      if(key==="icms"){
+        var icmsUnknown = $("rev-icms-unknown");
+        if(icmsUnknown) icmsUnknown.checked = false;
+      }
+      docConfirmados[key] = true;
+      var campoEl = $("rev-field-"+key);
+      if(campoEl){
+        campoEl.classList.add("confirmado");
+        var altBox = campoEl.querySelector(".alt-box");
+        if(altBox) altBox.remove();
+      }
+      atualizarCaixaConfirmacao(false);
+      toast(rotuloCampo(key)+" confirmado pela sua escolha.");
     });
   });
   /* busca de distribuidora */
@@ -4178,7 +5692,10 @@ function aplicarRevisao(identificarAgora){
 /* caminho só-foto: críticos em confiança alta vão direto ao veredito
    (reprovação clara sai na hora; aprovação exige os extras confirmados) */
 function talvezVereditoAutomatico(){
-  if(!docResultado || docResultado.tipo==="documento-pessoal") return false;
+  /* conta provável (foto difícil) sempre passa pela confirmação
+     de 1 toque antes do veredito — nunca aprova/reprova sozinha */
+  if(!docResultado || docResultado.tipo==="documento-pessoal" ||
+     docResultado.classificacao==="conta-provavel") return false;
   var pend = pendentesConfirmacao();
   var preview = evaluate(estadoDaRevisao());
   /* reprovação fundamentada em campo de confiança alta sai direto,
@@ -4277,6 +5794,82 @@ function rodarTesteExtrator(){
     ["Frase “Não passa, porque a média líquida é 80…”",
       frase.indexOf("Não passa, porque a média líquida é 80")===0]
   ];
+
+  /* layout CPFL Paulista DANF3E (caso C01, titular fictício):
+     Desconto Social reprova mesmo com média líquida alta */
+  var historicoC01 = [404,380,383,318,318,348,403,398,387,473,441,418,418];
+  var mesesC01 = ["OUT/26","SET","AGO","JUL","JUN","MAI","ABR","MAR","FEV","JAN","DEZ/25","NOV","OUT"];
+  var textoC01 = [
+    "CPFL ENERGIA",
+    "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+    "Companhia Paulista de Forca e Luz",
+    "Titular: JOAO TESTE FICTICIO   CPF: ***.***.***-00",
+    "Rua Exemplo de Teste, 100 - Centro",
+    "Cidade Exemplo - SP - CEP 14000-000",
+    "Classificacao: Convencional B1 Residencial - Desconto Social",
+    "Tipo de Fornecimento: Monofasico",
+    "TENSAO NOMINAL EM VOLTS: 127",
+    "Tarifa Social de Energia Eletrica criada pela Lei n 10.438",
+    "Numero da UC",
+    "1.000.000.000-00",
+    "Ref: mes/ano   Vencimento   Total a pagar",
+    "OUT/2026   09/11/2026   R$ 396,44",
+    "Aviso importante: reducao pelo Desconto Social criado pela Lei n 15.235/2025.",
+    "Descricao da operacao   Quant. Faturada   Base Calc. ICMS   ICMS %   ICMS   PIS   COFINS",
+    "Consumo 0 a 120 kWh (TUSD) kWh 120,00 60,00 18,00 10,80 0,40 1,80",
+    "Consumo Maior a 120 kWh (TUSD) kWh 284,00 170,00 18,00 30,60 1,10 5,20",
+    "Consumo 0 a 120 kWh (TE) kWh 120,00 40,00 18,00 7,20 0,30 1,40",
+    "Consumo Maior a 120 kWh (TE) kWh 284,00 110,00 18,00 19,80 0,80 3,60",
+    "Adicional de Bandeira Amarela R$ 7,90",
+    "Debitos de outros servicos R$ 43,19",
+    "Consumo / kWh"
+  ].concat(mesesC01.map(function(m,i){
+    return m+" "+historicoC01[i]+" "+(30+(i%4));
+  })).concat([
+    "Energia Ativa-kWh unico 80000 80404 1,00 404"
+  ]).join("\n");
+  var parseC01 = parseDocumento(textoC01, {confiancaOCR:44});
+  var estadoC01 = casoBase({
+    distributor:parseC01.campos.distribuidora.valor,
+    connection:parseC01.campos.ligacao.valor,
+    consumos:(parseC01.campos.consumos.valor||[]).join(", "),
+    group:parseC01.campos.grupo.valor,
+    tarifaSocial:parseC01.campos.tarifaSocial.valor,
+    icms:String(parseC01.campos.icms.valor)
+  });
+  var resultadoC01 = evaluate(estadoC01);
+  var mediaC01 = historicoC01.slice(0,12).reduce(function(a,b){return a+b;},0)/12;
+  checagens.push(
+    ["C01 sintético: CPFL Paulista (Companhia Paulista)", parseC01.campos.distribuidora.valor==="cpfl-paulista-sp"],
+    ["C01 sintético: monofásica (fornecimento + 127 V)", parseC01.campos.ligacao.valor==="mono"],
+    ["C01 sintético: grupo B1", parseC01.campos.grupo.valor==="B1"],
+    ["C01 sintético: Desconto Social detectado", parseC01.campos.tarifaSocial.valor==="sim"],
+    ["C01 sintético: histórico do gráfico (13 linhas → 12 meses)", (parseC01.campos.consumos.valor||[]).length===12],
+    ["C01 sintético: média bruta 389,3 / líquida 359,3",
+      Math.abs(mediaC01-389.3)<0.1 &&
+      Math.abs(((parseC01.campos.consumos.valor||[]).reduce(function(a,b){return a+b;},0)/
+        Math.max(1,(parseC01.campos.consumos.valor||[]).length))-389.3)<0.6],
+    ["C01 sintético: ICMS 18% da tabela de itens", parseC01.campos.icms.valor===18],
+    ["C01 sintético: débitos de outros serviços ≠ débito de energia",
+      parseC01.campos.debito.valor!=="sim-sem"],
+    ["C01 sintético: NÃO PASSA pelo Desconto Social", resultadoC01.verdict==="fail"],
+    ["Foto difícil com sinal fraco entra como conta/provável (nunca ignorada)",
+      ["conta","conta-provavel"].indexOf(
+        parseDocumento("consurno kwn vencirnento 152 148 161", {confiancaOCR:44})
+          .classificacao)>=0],
+    ["Um único sinal fraco já é conta provável",
+      parseDocumento("consumo 152", {confiancaOCR:44})
+        .classificacao==="conta-provavel"],
+    ["CPFL com ruído (CPEL PAULISTA) vira sugestão",
+      parseDocumento("CPEL PAULISTA conta de energia eletrica consumo kwh", {})
+        .campos.distribuidora.valor==="cpfl-paulista-sp"],
+    ["Sem nenhum sinal continua outro documento",
+      parseDocumento("Receita de bolo: farinha, ovos, leite e acucar. Misture e asse.", {})
+        .classificacao==="outro"],
+    ["Forçar “É uma conta de luz” entra na extração",
+      parseDocumento("texto borrado sem palavras claras", {forcarConta:true})
+        .classificacao==="conta-provavel"]
+  );
   var acertos = checagens.filter(function(c){return c[1];}).length;
   var box = $("parsertestout");
   box.classList.add("show");
@@ -4392,6 +5985,16 @@ if(typeof window!=="undefined" && window.__igreen){
   window.__igreen.exclusaoTotal = exclusaoTotal;
   window.__igreen.estadoCliente = function(){ return clienteAtual; };
   window.__igreen.textosConcluidos = function(){ return textosConcluidos; };
+  window.__igreen.sinaisContaLuz = sinaisContaLuz;
+  window.__igreen.fundirTentativas = fundirTentativas;
+  window.__igreen.mesclarParse = mesclarParse;
+  window.__igreen.ocrCanvas = ocrCanvas;
+  window.__igreen.adicionarArquivos = adicionarArquivos;
+  window.__igreen.forcarContaArquivo = forcarContaArquivo;
+  window.__igreen.estadoDocumentos = function(){
+    return {arquivos:docArquivos, resultado:docResultado, lendo:docLendo};
+  };
+  window.__igreen.casoBase = casoBase;
 }
 </script>
 </body>

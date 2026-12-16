@@ -2,7 +2,7 @@
 
 Sistema de triagem em equipe para contas da Conexão Green (iGreen Energy): identifica os itens que passam e os que não passam antes do cadastro, seguindo o Guia de Validação de Contas.
 
-**Equipe:** Guilherme, Arthur, Luan e Luddy.
+**Equipe:** operadores de cadastro selecionáveis no próprio sistema.
 
 ## Como funciona
 
@@ -14,7 +14,7 @@ Pré-validação não é aprovação final: quem aprova é a análise da iGreen 
 
 ## Privacidade
 
-Os documentos são lidos só no aparelho e não saem dele. Durante a validação, o painel "Dados do cliente" mostra nome do titular, endereço/cidade, código de instalação e número da fatura para conferência; ao clicar em "Concluir validação e apagar dados", documentos, texto lido, painel e campos são apagados e restam só os textos anonimizados para copiar. CPF/CNPJ ficam sempre mascarados, o código de barras aparece só com os últimos 4 dígitos, e nenhum dado pessoal entra nos resumos. Documento pessoal só marca presença e legibilidade, sem leitura de dados pessoais. O registro compartilhado da equipe é o resumo copiado para o WhatsApp.
+Os documentos são lidos só no aparelho e não saem dele. Durante a validação, o painel "Dados do cliente" mostra nome do titular, endereço/cidade, código de instalação e número da fatura para conferência; ao clicar em "Concluir validação e apagar dados", documentos, texto lido, painel e campos são apagados e restam só os textos anonimizados para copiar. CPF/CNPJ ficam sempre mascarados, o código de barras aparece só com os últimos 4 dígitos, e nenhum dado pessoal entra nos resumos. Documento pessoal só marca presença e legibilidade, sem leitura de dados pessoais. O registro compartilhado da equipe é o resumo copiado para o grupo da equipe.
 
 ## Publicação no Cloudflare Pages
 
@@ -27,3 +27,5 @@ Site estático, sem build: `index.html` na raiz.
 
 - **v1** — triagem manual completa, configuração por distribuidora (regra geral, aguardando tabela) e referência rápida 130/150/200.
 - **v2** — identificação só pelas fotos: leitura de documentos (JPEG, PNG, PDF e outros) com OCR no navegador, autocomplete pela imagem com selo de confiança, fusão de várias fotos, pedido de refoto do bloco que falta e vereditos no formato "Não passa, porque..." com os motivos. Bibliotecas de OCR/PDF carregam por CDN na primeira abertura (precisa de internet); sem CDN, o sistema avisa e mantém o formulário manual.
+- **v3** — dados do cliente visíveis só durante a validação (painel de conferência com CPF/CNPJ sempre mascarados) e apagados ao concluir, restando apenas os textos anonimizados.
+- **v4** — leitura robusta para fotos ruins: classificação por sinais fracos acumulados ("conta provável" entra na extração em vez de ser descartada) com botão "É uma conta de luz" para forçar a leitura; ensemble de tentativas de OCR com votação por campo (a confiança do campo vem da concordância entre tentativas); OCR guiado por região e por campo, com passes específicos de dígitos e de meses; inferências cruzadas sempre marcadas para confirmação (ligação pelo custo de disponibilidade faturado, consumo pelos itens da fatura, correção de dígito só quando a soma fecha); padrões das faturas CPFL no formato DANF3E, incluindo detecção de Desconto Social e leitura do histórico de consumo em gráfico de barras; tratamento de foto comprimida, sombra, reflexo, foto de tela, folha inclinada ou cortada. Nos testes sintéticos em escada de degradação (N1–N7, do arquivo comprimido à foto cortada), o veredito saiu correto em todos os níveis. A privacidade da v3 está mantida: leitura só no aparelho, dados do cliente apenas durante a validação e apagados ao concluir.
