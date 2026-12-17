@@ -2930,6 +2930,8 @@ function campoCliente(valor, confianca, nota, alternativas){
   return {valor:valor||"", confianca:valor?(confianca||"medio"):"nao-encontrado",
           nota:nota||"", alternativas:alternativas||[]};
 }
+var NOTA_NOME_TITULAR_FALTA =
+  "Não encontrado — fotografe o bloco do cliente (nome acima do endereço).";
 function clienteVazio(nota){
   var c = {};
   ["nomeTitular","endereco","cidadeUf","codigoInstalacao","numeroFatura",
@@ -3010,10 +3012,49 @@ function extrairCliente(linhas, linhasNorm, norm){
     return vencedor;
   }
 
-  /* ================= nome do titular ================= */
-  var TOKENS_ENDERECO = {rua:1,avenida:1,av:1,travessa:1,alameda:1,estrada:1,
-    rodovia:1,praca:1,largo:1,viela:1,jd:1,jardim:1,lote:1,lot:1,res:1,cep:1,
-    bairro:1,quadra:1,bloco:1,apto:1,apartamento:1,km:1,numero:1};
+  /* ================= nome do titular =================
+     Bug Cemig (Pouso Alegre/MG): bairro ("SAO GERALDO"), linha
+     cidade/UF ("POUSO ALEGRE, MG") e cabeçalho de tributo
+     ("ICMS ICMS") viravam candidatos e a repetição do bloco de
+     endereço vencia a votação. Correção em duas camadas:
+     filtros lexicais (cidade/UF, tributo/cabeçalho, endereço,
+     repetição, dígito) + bloco de endereço posicional — o nome
+     é a linha ACIMA do logradouro/bairro/cidade, nunca uma
+     linha do próprio endereço; voto e alternativas só entre
+     candidatos que passaram nos filtros. */
+  var TOKENS_ENDERECO = {rua:1,avenida:1,av:1,travessa:1,trav:1,alameda:1,al:1,
+    estrada:1,estr:1,rodovia:1,rod:1,praca:1,pca:1,largo:1,viela:1,beco:1,
+    marginal:1,jd:1,jardim:1,lote:1,lot:1,res:1,cep:1,bairro:1,quadra:1,
+    bloco:1,apto:1,apartamento:1,km:1,numero:1,logradouro:1,endereco:1,
+    cidade:1,municipio:1,entrega:1,centro:1};
+  /* tributo/cabeçalho de tabela: nunca é nome, nem com rótulo */
+  var TOKENS_TRIBUTO = {icms:1,pis:1,cofins:1,pasep:1,tusd:1,te:1,
+    aliquota:1,aliquotas:1,tributo:1,tributos:1,kwh:1,danf3e:1,cpf:1,cnpj:1};
+  var TOKENS_CABECALHO = {base:1,calc:1,calculo:1,valor:1,valores:1,quant:1,
+    quantidade:1,faturada:1,faturado:1,tarifa:1,tarifas:1,descricao:1,
+    operacao:1,total:1,subtotal:1,pagar:1,referencia:1,referente:1,
+    vencimento:1,emissao:1,leitura:1,medidor:1,classe:1,subclasse:1,
+    grupo:1,ligacao:1,fornecimento:1,tensao:1,nominal:1,disponibilidade:1,
+    bandeira:1,historico:1,consumo:1,mes:1,ano:1,dias:1,unidade:1,
+    consumidora:1,instalacao:1,codigo:1,numero:1,fatura:1,nota:1,fiscal:1,
+    protocolo:1,chave:1,acesso:1,autorizacao:1,serie:1,pagina:1,paginas:1,
+    roteiro:1,lote:1,conta:1,distribuidora:1,classificacao:1,convencional:1,
+    residencial:1,comercial:1,industrial:1,rural:1,monofasico:1,bifasico:1,
+    trifasico:1,monofasica:1,bifasica:1,trifasica:1,energia:1,eletrica:1,
+    companhia:1,documento:1,auxiliar:1,eletronica:1,proxima:1,anterior:1,
+    atual:1,constante:1,multiplicacao:1,origem:1,destinatario:1,titular:1,
+    cliente:1,consumidor:1,razao:1,social:1,nome:1,informacoes:1,
+    tecnicas:1,comunicados:1,importantes:1,aviso:1,avisos:1,debitos:1,
+    debito:1,corte:1,pague:1,pix:1,via:1,uso:1,exclusivo:1,reservado:1,
+    fisco:1,apresentacao:1,data:1,tipo:1,local:1,reimpressao:1,
+    notificacao:1,reaviso:1,cobranca:1,segunda:1,copia:1,comunicado:1,
+    atencao:1,prezado:1,senhor:1,senhora:1};
+  var PREPOSICOES_NOME = {de:1,da:1,do:1,das:1,dos:1,e:1,a:1,o:1};
+  /* marca da distribuidora nunca é titular (nem razão social:
+     "CEMIG DISTRIBUICAO S.A." é o cabeçalho, não o cliente) */
+  var TOKENS_MARCA_DISTRIBUIDORA = {cpfl:1,enel:1,cemig:1,copel:1,celesc:1,
+    coelba:1,cosern:1,neoenergia:1,equatorial:1,energisa:1,elektro:1,
+    edp:1,light:1};
   var FRASES_PROIBIDAS = ["energia eletrica","distribuidora","companhia","danf",
     "documento auxiliar","nota fiscal","classificacao","tipo de fornecimento",
     "tarifa social","desconto social","vencimento","leitura proximo","medidor",
@@ -3022,48 +3063,156 @@ function extrairCliente(linhas, linhasNorm, norm){
     "descricao da operacao","quant faturada","uso exclusivo","tensao nominal",
     "grupo b","convencional","conta de luz","fatura de energia","lote roteiro",
     "loterias","caixa economica","chave de acesso","protocolo de autorizacao",
-    "ref mes","mes ano","consumo kwh","unidade consumidora","codigo de instalacao"];
-  function ehEnderecoLinha(idx){
-    if(idx<0 || idx>=linhas.length) return false;
-    var ln = linhasNorm[idx].trim();
-    if(/^(rua|avenida|av\.?|travessa|alameda|estrada|rodovia|praca|largo|viela|r\.|jd\.?|jardim|bairro)\b/.test(ln)) return true;
-    if(/\b\d{5}-\d{3}\b/.test(ln)) return true;
-    if(/,\s*\d{1,6}\b/.test(ln) && palavrasDe(ln)>=2 &&
-       !/classificacao|consumo|tusd|icms/.test(ln)) return true;
-    return false;
-  }
+    "ref mes","mes ano","consumo kwh","unidade consumidora","codigo de instalacao",
+    "endereco de entrega","endereco do cliente","endereco de instalacao",
+    "local de consumo","base de calc","tabela de tributos","informacoes tecnicas",
+    "notificacao de debito","segunda via","reimpressao"];
   function ehPJTexto(texto){
     return /\b(LTDA|EIRELI|EPP|S\.A\.|S\/A)\b/.test(texto) ||
       /\sME\s*$/.test(texto.trim());
+  }
+  /* "POUSO ALEGRE, MG" / "FRANCA-SP" / "CIDADE EXEMPLO MG":
+     município seguido de UF no fim nunca é titular */
+  function ehCidadeUfTexto(texto){
+    var ln = normalizarTexto(limparValor(texto)).trim();
+    var m = ln.match(/(?:^|[\s,\/-])(ac|al|ap|am|ba|ce|df|es|go|ma|mt|ms|mg|pa|pb|pr|pe|pi|rj|rn|rs|ro|rr|sc|sp|se|to)(\s+brasil)?$/);
+    if(!m) return false;
+    var antes = ln.slice(0, m.index).replace(/[\s,\/-]+$/,"");
+    return palavrasDe(antes)>=1;
+  }
+  function ehLogradouroLinha(idx){
+    if(idx<0 || idx>=linhas.length) return false;
+    var ln = linhasNorm[idx].trim();
+    if(/^(rua|avenida|av\.?|travessa|trav\.?|alameda|al\.?|estrada|estr\.?|rodovia|rod\.?|praca|pca\.?|largo|viela|beco|marginal|servidao|r\.)\b/.test(ln)) return true;
+    if(/\b(rua|avenida|rodovia|travessa|alameda|estrada)\b/.test(ln) &&
+       /\d/.test(ln)) return true;
+    if(/,\s*\d{1,6}\b/.test(ln) && palavrasDe(ln)>=2 &&
+       !/classificacao|consumo|tusd|icms|total|valor/.test(ln)) return true;
+    return false;
+  }
+  function ehBairroLinha(idx){
+    if(idx<0 || idx>=linhas.length) return false;
+    var ln = linhasNorm[idx].trim();
+    if(/\bbairro\b/.test(ln)) return true;
+    if(ehPJTexto(linhas[idx])) return false; /* razão social, não bairro */
+    if(/^(jd\.?|jardim|vila|residencial|res\.?|parque|condominio|conjunto|cj\.?|conj\.?|loteamento|distrito|setor|zona)\b/.test(ln)) return true;
+    if(/^centro\b/.test(ln) && palavrasDe(ln)<=2) return true;
+    return false;
+  }
+  function ehCidadeCepLinha(idx){
+    if(idx<0 || idx>=linhas.length) return false;
+    var ln = linhasNorm[idx].trim();
+    if(/\b\d{5}-\d{3}\b/.test(ln) || /\bcep\b/.test(ln)) return true;
+    return ehCidadeUfTexto(linhas[idx]);
+  }
+  function ehEnderecoLinha(idx){
+    return ehLogradouroLinha(idx) || ehBairroLinha(idx) ||
+      ehCidadeCepLinha(idx);
+  }
+  /* linha que encerra o bloco de endereço (e nunca é nome) */
+  function linhaBloqueioEndereco(idx){
+    if(idx<0 || idx>=linhas.length) return true;
+    var ln = linhasNorm[idx];
+    return /\b(cpf|cnpj)\b|classificacao|numero da uc|unidade consumidora|instalacao|vencimento|total a pagar|referente|historico|tributos?\b|\bicms\b|medidor|leitura|tipo de (ligacao|fornecimento)|\bligacao\s*[:\-]|nota fiscal|chave de acesso|endereco de (entrega|instalacao|cliente)/.test(ln) ||
+      /^\s*(titular|cliente|nome|consumidor|razao social)\s*[:\-]/.test(ln);
   }
   function nomeValido(texto){
     var t = limparValor(texto);
     if(t.length<5 || t.length>70) return null;
     var palavras = t.split(/\s+/).filter(Boolean);
     if(palavras.length<2 || palavras.length>8) return null;
-    if(/\d/.test(t)) return null;
+    if(/\d/.test(t)) return null; /* dígito (predominante ou não) fora */
     if(t.indexOf(":")>=0) return null;
     if(/^(titular|cliente|nome|consumidor|razao social)\b/i.test(t)) return null;
+    if(ehCidadeUfTexto(t) && !ehPJTexto(t)) return null; /* cidade/UF */
     var ln = normalizarTexto(t);
     for(var i=0;i<FRASES_PROIBIDAS.length;i++){
       if(ln.indexOf(FRASES_PROIBIDAS[i])>=0) return null;
     }
     var tokens = ln.replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
+    if(tokens.length<2) return null;
+    /* repetição de cabeçalho: "ICMS ICMS" e afins */
+    if(tokens.every(function(tok){ return tok===tokens[0]; })) return null;
+    if(tokens.some(function(tok){ return TOKENS_TRIBUTO[tok]; })) return null;
     var tokensEndereco = tokens.filter(function(tok){
       return TOKENS_ENDERECO[tok];
     }).length;
     if(tokensEndereco>=1 && !ehPJTexto(t)) return null;
-    var TOKENS_DISTRIBUIDORA = {cpfl:1,enel:1,cemig:1,copel:1,celesc:1,
-      coelba:1,cosern:1,neoenergia:1,equatorial:1,energisa:1,elektro:1,
-      edp:1,light:1,energia:1,eletrica:1,danf3e:1};
+    var cabecalho = tokens.filter(function(tok){
+      return TOKENS_CABECALHO[tok] || TOKENS_ENDERECO[tok];
+    }).length;
+    var preposicoes = tokens.filter(function(tok){
+      return PREPOSICOES_NOME[tok];
+    }).length;
+    if(cabecalho>0 && cabecalho+preposicoes>=tokens.length) return null;
+    if(cabecalho>=2 && cabecalho*2>=tokens.length) return null;
+    if(tokens.some(function(tok){
+      return TOKENS_MARCA_DISTRIBUIDORA[tok];
+    })) return null;
+    var TOKENS_DISTRIBUIDORA = {energia:1,eletrica:1,danf3e:1};
     if(tokens.some(function(tok){ return TOKENS_DISTRIBUIDORA[tok]; }) &&
        !ehPJTexto(t)) return null;
-    if(/\b(ac|al|ap|am|ba|ce|df|es|go|ma|mt|ms|mg|pa|pb|pr|pe|pi|rj|rn|rs|ro|rr|sc|sp|se|to)$/.test(ln) &&
-       /[-/]/.test(t)) return null; /* cidade-UF */
     var letras = (t.match(/[A-Za-zÀ-ú]/g)||[]).length;
     if(letras < t.replace(/\s/g,"").length*0.7) return null;
     return t;
   }
+  /* bloco(s) de endereço: logradouro + linhas abaixo dele
+     (bairro sem marcador, cidade/UF, CEP), em todos os blocos
+     da conta (cliente e entrega). Linha marcada aqui nunca é
+     candidata a titular — repetir endereço não gera voto. */
+  var linhasEndereco = {};
+  linhas.forEach(function(linha, i){
+    if(ehLogradouroLinha(i)){
+      linhasEndereco[i] = true;
+      for(var d=1; d<=3 && i+d<linhas.length; d++){
+        var j = i+d;
+        if(linhaBloqueioEndereco(j)) break;
+        if(ehEnderecoLinha(j)){ linhasEndereco[j] = true; continue; }
+        var curta = palavrasDe(linhas[j])>=1 && palavrasDe(linhas[j])<=4 &&
+          limparValor(linhas[j]).length<=40;
+        var cidadePerto = ehCidadeCepLinha(j+1) || ehCidadeCepLinha(j+2);
+        if(curta && (d===1 || cidadePerto)){
+          linhasEndereco[j] = true; /* bairro sem marcador */
+          continue;
+        }
+        break;
+      }
+    } else if(ehBairroLinha(i) || ehCidadeCepLinha(i)){
+      linhasEndereco[i] = true;
+      for(var d2=1; d2<=2 && i+d2<linhas.length; d2++){
+        var j2 = i+d2;
+        if(linhaBloqueioEndereco(j2)) break;
+        if(ehBairroLinha(j2) || ehCidadeCepLinha(j2)){
+          linhasEndereco[j2] = true;
+          continue;
+        }
+        break;
+      }
+      /* logradouro perdido no OCR: bairro curto logo acima da
+         cidade/UF, com o nome (completo, sem preposição final)
+         acima dele, continua sendo endereço — não titular */
+      if(ehCidadeCepLinha(i) && i>=2 && !linhasEndereco[i-1] &&
+         !linhaBloqueioEndereco(i-1)){
+        var bairroCand = limparValor(linhas[i-1]);
+        var acimaBairro = limparValor(linhas[i-2]);
+        var pertoCliente = i<25;
+        for(var k=Math.max(0,i-8); k<Math.min(linhas.length,i+9) && !pertoCliente; k++){
+          if(/\b(cpf|cnpj)\b|classificacao|unidade consumidora|instalacao/.test(linhasNorm[k])){
+            pertoCliente = true;
+          }
+        }
+        if(pertoCliente &&
+           palavrasDe(bairroCand)>=1 && palavrasDe(bairroCand)<=3 &&
+           !/\d/.test(bairroCand) && nomeValido(bairroCand) &&
+           !/^(de|da|do|das|dos|e)\b/i.test(bairroCand) &&
+           palavrasDe(acimaBairro)>=2 && nomeValido(acimaBairro) &&
+           !ehPJTexto(acimaBairro) &&
+           !/\b(de|da|do|das|dos|e)$/i.test(acimaBairro)){
+          linhasEndereco[i-1] = true;
+        }
+      }
+    }
+  });
   function pontuarNome(texto, base){
     var letras = texto.match(/[A-Za-zÀ-ú]/g)||[];
     var maiusculas = texto.match(/[A-ZÀ-Ú]/g)||[];
@@ -3076,30 +3225,44 @@ function extrairCliente(linhas, linhasNorm, norm){
     return pontos;
   }
   var candidatosNome = [];
-  function adicionarNome(texto, base, idx, nota){
+  /* idxExtra: segunda linha do nome juntado. ehRotulo: texto
+     extraído de rótulo/CPF (a linha pode trazer CEP junto) —
+     os filtros lexicais valem igual, só o posicional não. */
+  function adicionarNome(texto, base, idx, nota, idxExtra, ehRotulo){
     var t = nomeValido(texto);
     if(!t) return;
+    if(!ehRotulo){
+      if(linhasEndereco[idx] || ehEnderecoLinha(idx)) return;
+      if(idxExtra!==undefined && idxExtra!==null &&
+         (linhasEndereco[idxExtra] || ehEnderecoLinha(idxExtra))) return;
+    }
     candidatosNome.push({valor:t, score:pontuarNome(t,base), idx:idx,
       nota:nota||"", ehPJ:ehPJTexto(t)});
   }
-  /* âncora 1: rótulo explícito */
+  /* âncora 1: rótulo explícito (ainda assim filtrado: rótulo
+     com cidade/UF ou tributo não entra) */
   linhas.forEach(function(linha, i){
     var m = linha.match(/^\s*(titular|nome do titular|razao social|cliente|nome do cliente|consumidor|nome)\s*[:\-]\s*(.+)$/i);
-    if(m) adicionarNome(m[2], 55, i, "Lido no rótulo do titular da conta.");
+    if(m) adicionarNome(m[2], 55, i, "Lido no rótulo do titular da conta.", null, true);
     var mCpf = linha.match(/^\s*([A-Za-zÀ-ú][A-Za-zÀ-ú' .&-]{5,60}?)\s+(?:cpf|cnpj)\b/i);
-    if(mCpf) adicionarNome(mCpf[1], 48, i, "Lido junto ao CPF/CNPJ da conta.");
+    if(mCpf) adicionarNome(mCpf[1], 48, i, "Lido junto ao CPF/CNPJ da conta.", null, true);
   });
-  /* âncoras de bloco: acima do endereço, acima do CPF/CNPJ
-     mascarado, perto da classificação, topo destinatário;
-     nome quebrado em 2 linhas entra juntado */
+  /* âncoras de bloco: acima do logradouro/bairro (nunca acima
+     só da cidade/CEP — quem está ali é o bairro), acima do
+     CPF/CNPJ mascarado, perto da classificação, topo
+     destinatário; nome quebrado em 2 linhas entra juntado */
   var idxClassificacao = -1, idxCpf = [];
   linhasNorm.forEach(function(ln, i){
     if(idxClassificacao<0 && /classificacao/.test(ln)) idxClassificacao = i;
     if(/\b(cpf|cnpj)\b/.test(ln)) idxCpf.push(i);
   });
+  function enderecoForteAbaixo(idx){
+    return ehLogradouroLinha(idx) || ehBairroLinha(idx) ||
+      (!!linhasEndereco[idx] && !ehCidadeCepLinha(idx));
+  }
   linhas.forEach(function(linha, i){
     var base = 0, nota = "";
-    if(ehEnderecoLinha(i+1)){ base = 44; nota = "Lido no bloco do titular, acima do endereço."; }
+    if(enderecoForteAbaixo(i+1)){ base = 44; nota = "Lido no bloco do titular, acima do endereço."; }
     idxCpf.forEach(function(ic){
       if(i<ic && ic-i<=4 && base<42){
         base = 42; nota = "Lido no bloco do titular, acima do CPF/CNPJ mascarado.";
@@ -3108,32 +3271,47 @@ function extrairCliente(linhas, linhasNorm, norm){
     if(idxClassificacao>=0 && Math.abs(i-idxClassificacao)<=6 && base<34){
       base = 34; nota = "Lido perto do bloco de classificação da conta.";
     }
-    if(i<15 && base<24 && (ehEnderecoLinha(i+1) || ehEnderecoLinha(i+2) ||
-       ehEnderecoLinha(i+3))){
+    if(i<15 && base<24 && (enderecoForteAbaixo(i+1) ||
+       enderecoForteAbaixo(i+2) || enderecoForteAbaixo(i+3))){
       base = 24; nota = "Lido no bloco do destinatário, no topo da conta.";
     }
     if(ehPJTexto(linha) && i<25 && base<32){
       base = 32; nota = "Razão social lida na conta (titular PJ).";
     }
     if(base>=24) adicionarNome(linha, base, i, nota);
-    /* nome quebrado em 2 linhas */
-    if(i+1<linhas.length){
+    /* nome quebrado em 2 linhas: nenhum fragmento pode ser
+       linha de endereço/cabeçalho (bairro+cidade não junta) */
+    if(i+1<linhas.length && !linhaBloqueioEndereco(i) &&
+       !linhaBloqueioEndereco(i+1)){
       var fragA = limparValor(linha), fragB = limparValor(linhas[i+1]);
       var terminaPreposicao = /\b(de|da|do|das|dos|e)$/i.test(fragA);
-      var depoisPar = ehEnderecoLinha(i+2) ||
+      var depoisPar = enderecoForteAbaixo(i+2) ||
         idxCpf.indexOf(i+2)>=0 || idxCpf.indexOf(i+3)>=0 ||
         (idxClassificacao>=0 && Math.abs(i+1-idxClassificacao)<=6);
       if((terminaPreposicao || depoisPar) && nomeValido(fragA+" "+fragB) &&
          palavrasDe(fragA)>=1 && palavrasDe(fragB)>=1 &&
-         !ehEnderecoLinha(i+1)){
+         !ehEnderecoLinha(i) && !ehEnderecoLinha(i+1) &&
+         !linhasEndereco[i] && !linhasEndereco[i+1]){
         adicionarNome(fragA+" "+fragB, terminaPreposicao?52:48, i,
-          "Nome juntado de 2 linhas do bloco do titular.");
+          "Nome juntado de 2 linhas do bloco do titular.", i+1);
       }
     }
   });
   var nomeVencedor = votarCandidatos(candidatosNome, chaveComparacao,
     function(v){ return v; });
+  /* defesa final: vencedor/alternativas só com nome plausível
+     pós-filtros — cidade, bairro e tributo nunca são oferecidos */
+  if(nomeVencedor && !nomeValido(nomeVencedor.valor)) nomeVencedor = null;
+  if(nomeVencedor){
+    nomeVencedor.alternativas = (nomeVencedor.alternativas||[])
+      .filter(function(a){ return !!nomeValido(a.valor); });
+  }
   var idxNome = -1;
+  if(!nomeVencedor){
+    cliente.nomeTitular = campoCliente("", "nao-encontrado",
+      NOTA_NOME_TITULAR_FALTA, []);
+    cliente.nomeTitular.ehPJ = false;
+  }
   if(nomeVencedor){
     idxNome = nomeVencedor.idx;
     var confNome = (nomeVencedor.ocorrencias>=2 && nomeVencedor.pontos>=55) ||
@@ -3194,7 +3372,8 @@ function extrairCliente(linhas, linhasNorm, norm){
 
   /* ----- cidade / UF ----- */
   var UFS = "AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO";
-  var reCidade = new RegExp("([A-Za-zÀ-ú][A-Za-zÀ-ú' ]{2,40}?)\\s*[-/]\\s*("+UFS+")\\b");
+  /* Cemig imprime "CEP CIDADE, UF": vírgula também separa */
+  var reCidade = new RegExp("([A-Za-zÀ-ú][A-Za-zÀ-ú' ]{2,40}?)\\s*[-/,]\\s*("+UFS+")\\b");
   for(var c=0;c<linhas.length && !cliente.cidadeUf.valor;c++){
     var mRot = linhas[c].match(/^\s*(cidade|munic[ií]pio)\s*[:\-]\s*(.+)$/i);
     if(mRot){
@@ -5839,6 +6018,8 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
     if(c && c.valor){
       C[k] = campoDic(c.valor, c.confianca, c.nota);
       C[k].alternativas = c.alternativas || [];
+    } else if(c && c.nota){
+      C[k].nota = c.nota; /* ex.: titular não encontrado, falta foto */
     }
   });
 
@@ -6842,6 +7023,9 @@ function mesclarParse(resultados){
       }
     });
   });
+  if(!cliente.nomeTitular.valor){
+    cliente.nomeTitular.nota = NOTA_NOME_TITULAR_FALTA;
+  }
   /* descontos: união das detecções das fotos, por regra */
   var descontosMesclados = [];
   contas.forEach(function(r){
@@ -7153,6 +7337,9 @@ function fundirTentativas(resultados){
                              alternativas:votado.alternativas||[],
                              ehPJ:!!votado.ehPJ};
   });
+  if(!cliente.nomeTitular.valor){
+    cliente.nomeTitular.nota = NOTA_NOME_TITULAR_FALTA;
+  }
   /* descontos: detecção em qualquer tentativa entra; confiança
      sobe com a concordância entre tentativas */
   var descontosFundidos = [];
@@ -10905,6 +11092,89 @@ function rodarTesteExtrator(){
     ["v8 degradação N7: sinais fracos = conta/conta provável, nunca ignorada",
       parseN7.classificacao==="conta" ||
       parseN7.classificacao==="conta-provavel", "extrator"]
+  );
+
+  /* ----- bug do titular (Cemig reimpressão, PDF com texto
+     embutido): nome acima do logradouro; bairro, CEP+cidade/UF
+     e cabeçalho de tributo fora dos candidatos/alternativas,
+     inclusive com o bloco de endereço repetido na entrega.
+     Titular, rua e CEP fictícios; padrão do caso real. ----- */
+  var parseNomeBug = parseDocumento([
+    "CEMIG",
+    "REIMPRESSAO - NOTIFICACAO DE DEBITO",
+    "ANA TESTE FICTICIA DE SOUZA",
+    "RUA EXEMPLO DOS SANTOS 290 CS",
+    "SAO GERALDO",
+    "37550-000 POUSO ALEGRE, MG",
+    "CPF: ***.***.***-**",
+    "Nº da Unidade Consumidora 1.222.333.444-55",
+    "Referente a DEZ/2026",
+    "Vencimento: 17/01/2027",
+    "Total a pagar: R$ 210,00",
+    "Classificacao: RESIDENCIAL B1 Convencional",
+    "Ligacao: Monofasica",
+    "Energia Eletrica kWh 180 1,1726070 210,00",
+    "Tributos",
+    "Tributo Base de Calc Aliquota Valor",
+    "ICMS ICMS",
+    "ICMS 180,00 18,00 32,40",
+    "PIS 180,00 1,65 2,97",
+    "COFINS 180,00 7,60 13,68",
+    "Historico de Consumo",
+    "DEZ/2026 180 6,00 30",
+    "NOV/2026 175 5,83 30",
+    "OUT/2026 190 6,33 30",
+    "Endereco de entrega",
+    "RUA EXEMPLO DOS SANTOS 290 CS",
+    "SAO GERALDO",
+    "37550-000 POUSO ALEGRE, MG"
+  ].join("\n"), {});
+  var parseNomeSemNome = parseDocumento([
+    "CEMIG",
+    "RUA EXEMPLO DOS SANTOS 290 CS",
+    "SAO GERALDO",
+    "37550-000 POUSO ALEGRE, MG",
+    "CPF: ***.***.***-**",
+    "Nº da Unidade Consumidora 1.222.333.444-55",
+    "Classificacao: RESIDENCIAL B1 Convencional",
+    "Ligacao: Monofasica",
+    "Tributos",
+    "ICMS ICMS",
+    "ICMS 180,00 18,00 32,40",
+    "Historico de Consumo",
+    "DEZ/2026 180 6,00 30"
+  ].join("\n"), {});
+  var parseNomeRotuloRuim = parseDocumento([
+    "CEMIG conta de energia eletrica consumo kwh historico vencimento",
+    "Titular: POUSO ALEGRE, MG",
+    "Cliente: ICMS ICMS",
+    "Classificacao: RESIDENCIAL B1 Convencional",
+    "Ligacao: Monofasica",
+    "DEZ/2026 180 6,00 30"
+  ].join("\n"), {});
+  function alternativasNomeLimpas(parse){
+    var alt = (parse.cliente.nomeTitular.alternativas||[])
+      .concat(parse.dicionario.campos.nomeTitular.alternativas||[]);
+    return alt.every(function(a){
+      return !/SAO GERALDO|POUSO ALEGRE|ICMS/.test(a.valor);
+    });
+  }
+  checagens.push(
+    ["titular Cemig reimpressão: nome acima do logradouro vence bairro/cidade/ICMS",
+      parseNomeBug.cliente.nomeTitular.valor==="ANA TESTE FICTICIA DE SOUZA" &&
+      parseNomeBug.dicionario.campos.nomeTitular.valor==="ANA TESTE FICTICIA DE SOUZA" &&
+      parseNomeBug.cliente.cidadeUf.valor==="POUSO ALEGRE - MG" &&
+      /reimpressão/i.test(parseNomeBug.dicionario.modeloNome) &&
+      alternativasNomeLimpas(parseNomeBug), "extrator"],
+    ["titular sem nome no bloco: não encontrado pedindo foto, sem alternativa de endereço/tributo",
+      !parseNomeSemNome.cliente.nomeTitular.valor &&
+      parseNomeSemNome.cliente.nomeTitular.confianca==="nao-encontrado" &&
+      /fotografe o bloco do cliente/.test(parseNomeSemNome.cliente.nomeTitular.nota) &&
+      !(parseNomeSemNome.cliente.nomeTitular.alternativas||[]).length, "extrator"],
+    ["titular: cidade/UF e ICMS nem com rótulo explícito entram",
+      !parseNomeRotuloRuim.cliente.nomeTitular.valor &&
+      parseNomeRotuloRuim.cliente.nomeTitular.confianca==="nao-encontrado" &&
+      !(parseNomeRotuloRuim.cliente.nomeTitular.alternativas||[]).length, "extrator"]
   );
 
   var acertos = checagens.filter(function(c){return c[1];}).length;
