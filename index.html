@@ -472,9 +472,9 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação · v7 — dicionário completo de campos</div>
+    <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação · v8 — detector GD/SCEE, reclassificação e sensibilidade de histórico curto</div>
     <h1>Identificador de contas: <span class="hl">passa ou não passa?</span></h1>
-    <p class="sub">Envie a conta de luz em PDF ou foto (JPEG, PNG e outros) para o sistema ler o texto aqui no navegador — ou preencha manualmente. Ele identifica cada informação do talão (cliente, conta, fornecimento, medição, itens, tributos, histórico, débitos e avisos), confere os números entre si e devolve o veredito com o motivo (“Não passa, porque…”), a conta da média líquida e as mensagens prontas para copiar.</p>
+    <p class="sub">Envie a conta de luz em PDF ou foto (JPEG, PNG e outros) para o sistema ler o texto aqui no navegador — ou preencha manualmente. Ele identifica cada informação do talão (cliente, conta, fornecimento, medição, itens, tributos, histórico, débitos e avisos), confere os números entre si e devolve o veredito com o motivo (“Não passa, porque…”), a conta da média líquida e as mensagens prontas para copiar. Na v8: <b>detector GD/SCEE</b> (geração própria vira INCERTO, não reprovação automática), <b>reclassificação Baixa Renda → Residencial</b> sem reprovar pelo aviso, e <b>sensibilidade de histórico curto/pré-ligação</b> com o X calculado dos meses faltantes.</p>
     <div class="team" aria-label="Equipe">
       <span><b>Guilherme</b></span><span><b>Arthur</b></span><span><b>Luan</b></span><span><b>Luddy</b></span>
     </div>
@@ -536,7 +536,7 @@
         <div id="doc-cliente"></div>
         <div class="confirm-box hidden" id="doc-confirm-box"></div>
         <div class="btnrow" style="margin-bottom:14px">
-          <button type="button" id="btn-doc-sem-beneficios">Conferi a fatura: nenhum benefício impeditivo (Tarifa Social/Branca, reativa, geração)</button>
+          <button type="button" id="btn-doc-sem-beneficios">Conferi a fatura: nenhum benefício impeditivo nem geração própria (Tarifa Social/Branca, reativa, GD/SCEE)</button>
         </div>
         <div class="review-grid" id="doc-review-fields"></div>
 
@@ -811,7 +811,7 @@
           <li><b>Tarifa Social</b> ou outro desconto social ativo.</li>
           <li>Qualquer <b>desconto da tabela</b> (aba Configuração → Descontos e benefícios) identificado na conta: <b>reprova imediatamente</b>, salvo regra com critério preenchido — aí só reprova se o critério for atendido. O veredito cita o desconto e onde foi achado (classificação, itens, aviso ou cabeçalho), e o item a item lista cada desconto procurado, achado ou não achado.</li>
           <li><b>Tarifa Branca</b> ou <b>energia reativa</b> cobrada.</li>
-          <li><b>Geração própria</b> com compensação na conta.</li>
+          <li>Desconto Social da <b>Lei 15.235/2025</b> (cabeçalho de redução, classe — mesmo hifenizada, “de-sconto” — e faixas “Energia até 120” + “acima de 120/121”), Tarifa Social com <b>redução em R$ no aviso</b> (Lei 10.438) e Baixa Renda com itens “0 a 120 [kWh] 100.00%” + subvenção/crédito negativo.</li>
           <li><b>CNPJ</b> baixado, inativo ou inapto.</li>
           <li>Titular <b>falecido</b> ou <b>sem assinatura digital</b>.</li>
         </ul>
@@ -823,7 +823,8 @@
           <li>Fatura cortada, borrada, incompleta, desatualizada ou sem histórico — pedir o <b>PDF do app/site da distribuidora</b>.</li>
           <li>Documento só pela frente — pedir <b>frente e verso</b>.</li>
           <li>Falta documento complementar de PJ, procuração, igreja ou condomínio.</li>
-          <li><b>Débito aberto</b> sem comprovante de pagamento — incluindo <b>“Conta Mês Anterior”</b> e <b>parcelamento ativo (Parcela Art. 321/323)</b> nos itens da fatura: pedir quitação/comprovante ou confirmar a regra local.</li>
+          <li><b>Débito aberto</b> sem comprovante de pagamento — incluindo <b>“Conta Mês Anterior”</b>, <b>parcelamento ativo (Parcela Art. 321/323 ou Parcela 0001/0002)</b>, bloco “Débitos que sujeitam ao corte” (inclusive previsão “Imediata”), “CONSTA DÉBITO” e débitos mais antigos listados: pedir quitação/comprovante ou confirmar a regra local. Encargos com “pg dd/mm” são de conta já paga — não são débito aberto.</li>
+          <li><b>Suspensão já consumada</b> (“regularize o motivo da suspensão… rescisão contratual, Art. 140”): pendência citando a data de rescisão — inclusive quando a data vem zerada (“00/00/0000”, aviso válido sem data). <b>“Religação Normal”</b> nos itens é sinal de corte anterior no item a item.</li>
           <li><b>Juros de mora, multa por atraso e atualização monetária</b> sozinhos são atraso já faturado nesta conta: sinal de atenção no item a item, não pendência automática. <b>“Débitos de outros serviços”</b> (terceiro) fica fora da trava.</li>
           <li>Cliente não concluiu o link de <b>assinatura/token</b>.</li>
           <li>Cada devolutiva pode reiniciar o prazo — corrija tudo de uma vez antes de reenviar.</li>
@@ -833,8 +834,11 @@
       <div class="card refcard">
         <h3><span class="tag inc">INCERTO</span> Pausar e confirmar antes de enviar</h3>
         <ul class="reflist">
-          <li><b>ICMS abaixo de 17%</b> ou não informado — regra geral com exceções por usina/distribuidora; sem a tabela local, nunca reprova sozinho.</li>
-          <li>Conta <b>rural B2</b> — não é reprovação automática; depende da distribuidora/usina.</li>
+          <li><b>ICMS abaixo de 17%</b> ou não informado — regra geral com exceções por usina/distribuidora; sem a tabela local, nunca reprova sozinho. Em SP, quando a faixa do mês e a faixa da média divergem (ex.: mês 197 kWh → 12%; média 217,5 → 18%), as duas aparecem lado a lado.</li>
+          <li><b>Geração própria GD/SCEE</b> (Energia SCEE s/ ICMS, Energia compensada GD I, saldo de geração, sistema de compensação): UC com geração própria — confirmar adesão e base da média (bruto do histórico × faturado). O ICMS da UC vem da linha de energia, nunca das linhas GD (0%).</li>
+          <li><b>Reclassificado</b> de Baixa Renda para Residencial: o aviso não reprova — benefício decide-se por classe + itens; fica INCERTO “reclassificado — carência a confirmar”.</li>
+          <li><b>Histórico curto / pré-ligação</b> (menos de 12 meses impressos, ou meses com “Dias de Faturam. 0”): INCERTO com sensibilidade numérica — média com e sem os meses pré-ligação e o X que os meses faltantes precisariam ter. Nunca completar com zero. A 13ª linha fica guardada/exibida; a média usa 12.</li>
+          <li>Conta <b>rural B2</b> — classe rural, confirmar aceite; não é reprovação automática.</li>
           <li>Distribuidora “outra/não sei”, cota em espera ou <b>troca de titularidade obrigatória</b> a confirmar.</li>
           <li>Qualquer item que não esteja claro na fatura (grupo, benefício, débito, ligação).</li>
           <li>Na dúvida, pare e confirme com o Luan, a tabela vigente ou o sistema — não chute no cadastro.</li>
@@ -867,19 +871,20 @@
       </div>
 
       <div class="card refcard">
-        <h3>v7 — dicionário completo de campos</h3>
+        <h3>v8 — GD/SCEE, reclassificação e histórico curto (sobre o dicionário de 54 campos da v7)</h3>
         <ul class="reflist">
           <li><b>Grupos do painel:</b> Cliente (titular PF/PJ, endereço, cidade/UF, CEP, CPF/CNPJ mascarado) · Conta (distribuidora, UC nova e antiga, conta contrato, referência, vencimento, total, fatura/série/emissão, chave de acesso, protocolo, contingência, código de barras só últimos 4, QR Pix só presença) · Fornecimento (classe, subclasse, mono/bi/tri, tensão e limites, modalidade, grupo A/B, B optante) · Medição (medidor, leituras, constante, dias, datas, origem lida/estimada, consumo do mês) · Itens (TUSD, TE, bandeira e dias, iluminação pública, multa, juros, atualização, conta mês anterior, parcelas Art. 321/323, outros serviços, CDE/escassez hídrica, descontos, total da distribuidora) · Tributos (ICMS, PIS/PASEP e COFINS com base, alíquota e valor) · Histórico (mês/ano, kWh, dias, média kWh/dia) · Débitos/Avisos (reaviso de corte, avisos, troca de código UC REN 1095/24, IBS/CBS simulados sem cobrança). Cada campo tem selo de confiança; abaixo de alta, confirmação de 1 toque com o recorte; divergência vira alternativas para tocar.</li>
           <li><b>Modelos por distribuidora:</b> CPFL Paulista DANF3E e Cemig aprendidos dos casos reais C01–C05; genérico DANF3E/NF3e como fallback; rótulos das demais (Enel, Neoenergia, Equatorial, Energisa, Copel, Celesc, EDP, Light, RGE/CEEE) reconhecidos — “Nº da Unidade Consumidora”, “Conta Contrato”, “Código do Cliente”, “Instalação”, histórico em tabela ou gráfico. Campo que falta pede foto do bloco certo pelo nome dele no layout da distribuidora, sem travar o veredito. O medidor de completude mostra “identificados X de Y campos; faltam: …”.</li>
           <li><b>Conferências cruzadas:</b> leitura atual − anterior × constante = consumo do mês; média kWh/dia × dias = kWh (Cemig); TUSD = TE = consumo = medidor; soma dos itens = total (±R$ 0,02); nº da nota × chave de acesso; mês atual do histórico × itens; base × alíquota ≈ valor do tributo; histórico em meses decrescentes sem duplicar na fusão de várias fotos da mesma conta. Divergência nunca é chute silencioso: vira alternativa de 1 toque.</li>
           <li><b>Julgamentos como regra:</b> mês faltante mostra a sensibilidade (“só muda o veredito se for menor que X kWh”, X calculado); médias de 12 e de 6 meses lado a lado quando divergem do corte (“período oficial a confirmar”); nota em contingência marcada para confirmação, sem reprovar sozinha; bloco “débitos que sujeitam ao corte” é pendência citando mês, valor e previsão de corte.</li>
-          <li><b>Limites honestos:</b> anotação manuscrita é detecção best-effort pelo texto lido (ex.: “Pg via pix” transcrito pelo OCR) — manuscrito pode não ser lido, e <b>nunca limpa débito</b>: com sinal de anotação, peça o comprovante. Layout novo de distribuidora entra pelo modelo genérico e pode pedir mais confirmações; cada conta nova que a equipe mandar vira modelo aprendido. Tudo continua local: nenhum documento sai do aparelho, sem armazenamento local, painel só durante a validação e concluir apaga tudo.</li>
+          <li><b>v8 — assinaturas novas:</b> Desconto Social Lei 15.235/2025 (faixas “Energia até 120” + “acima de 120” ou “acima de 121”, cabeçalho “Fatura com redução para aplicação do desconto social”, hífen/quebra normalizados antes da busca); Tarifa Social só no aviso com valor reprova, cabeçalho genérico da Lei 10.438 sem valor não reprova sozinho; Baixa Renda com subvenção; reclassificação detectada sem reprovar pelo aviso. Layout de <b>reimpressão Cemig</b> (P&amp;B/PDF “REIMPRESSÃO”, sem origem de leitura, com “NOTIFICAÇÃO DE DÉBITO(S)”) é variante do modelo Cemig. “Bandeira Amarela - Já Incluído” com valor é informativo e fica fora da soma dos itens. Tolerâncias: ICMS truncado por item (±R$ 0,01/item), média kWh/dia truncada (±0,3 kWh) e dias de faturamento de 15 a 44 aceitos quando média×dias fecha. Rasura/manuscrito são sinalizados pedindo confirmação; manuscrito de pagamento nunca quita débito.</li>
+          <li><b>Limites honestos:</b> anotação manuscrita/rasura é detecção best-effort pelo texto lido (ex.: “Pg via pix” transcrito pelo OCR) — manuscrito pode não ser lido, e <b>nunca limpa débito</b>: com sinal de anotação, peça o comprovante. Layout novo de distribuidora entra pelo modelo genérico e pode pedir mais confirmações; cada conta nova que a equipe mandar vira modelo aprendido. Tudo continua local: nenhum documento sai do aparelho, sem armazenamento local, painel só durante a validação e concluir apaga tudo.</li>
         </ul>
       </div>
 
       <div class="card refcard">
         <h3>Testar o extrator de texto (conta sintética)</h3>
-        <p class="hint">Roda o identificador sobre uma conta fictícia (nome e código de instalação de teste, trifásica com média de 180 kWh) e confere extração do painel do cliente, mascaramento do texto OCR, resumos sem dados pessoais e a frase do motivo — sem nenhum dado real.</p>
+        <p class="hint">Roda o identificador sobre contas sintéticas (titulares fictícios; layout/valores dos casos reais C01–C10, réplicas v8 C12/C15/C17/C25/C27/C30/C33/C35/C40/C43/C45/C47/C51/C53/C55/C56, kit A–D e escada de degradação N1–N7) e confere extração, dicionário, mascaramento, resumos sem dados pessoais e vereditos — com contagens de extrator e de motor separadas, sem nenhum dado real.</p>
         <div class="btnrow">
           <button type="button" class="primary" id="btn-parsertest">Rodar teste do extrator</button>
         </div>
@@ -955,9 +960,9 @@ var BENEFICIOS = [
   {field:"energiaReativa", nome:"Energia reativa", pergunta:"Tem cobrança de energia reativa?",
    motivoFail:"Energia reativa cobrada reprova o perfil — não cadastrar.",
    cliente:"sua conta tem cobrança de energia reativa, e nesse perfil o desconto da Conexão Green não entra"},
-  {field:"geracaoPropria", nome:"Geração própria", pergunta:"Tem geração própria com compensação (placa solar etc.)?",
-   motivoFail:"Geração própria com compensação na conta reprova o perfil — não cadastrar.",
-   cliente:"sua conta já tem geração própria com compensação, e nesse caso o desconto da Conexão Green não entra"}
+  {field:"geracaoPropria", nome:"Geração própria (GD/SCEE)", pergunta:"Tem geração própria com compensação (GD/SCEE, placa solar etc.)?",
+   motivoFail:"UC com geração própria — confirmar adesão e base da média com o Luan/sistema antes de enviar (pergunta aberta; não reprova automático).",
+   cliente:"preciso confirmar uma regra da sua conta (geração própria/compensação) para fechar a conferência"}
 ];
 
 /* ============================================================
@@ -980,11 +985,11 @@ var BENEFICIOS = [
 function descontosPadrao(){
   return [
     {id:"tarifa-social", nome:"Tarifa Social", ativo:true,
-     padroes:"Tarifa Social\nbaixa renda\nTSEE",
+     padroes:"Tarifa Social\nbaixa renda\nTSEE\n0 a 120 + 100.00%\nsubvenção tarifaria\ncrédito subvenção",
      onde:["classificacao","itens","avisos","cabecalho"],
      criterioTipo:"", criterioValor:""},
     {id:"desconto-social", nome:"Desconto Social", ativo:true,
-     padroes:"Desconto Social\nConsumo 0 a 120 kWh + Consumo Maior a 120 kWh\nredução Desconto Social Lei 15.235",
+     padroes:"Desconto Social\nConsumo 0 a 120 kWh + Consumo Maior a 120 kWh\nEnergia até 120 + Energia acima de 120\nEnergia até 120 + Energia acima de 121\nFatura com redução para aplicação do desconto social\nFatura com redução pela aplicação do desconto social\nredução Desconto Social Lei 15.235",
      onde:["classificacao","itens","avisos","cabecalho"],
      criterioTipo:"", criterioValor:""}
   ];
@@ -1134,13 +1139,27 @@ function evaluate(s){
     add("Cobertura","ok",distLabel(dist)+" está na lista de cobertura"+(cfg.cota==="aberta"?" e a cota consta aberta.":" (cota ainda a confirmar na tabela do Luan)."));
   }
 
-  /* --- consumo / média líquida --- */
-  var consumos = parseConsumos(s.consumos);
+  /* --- consumo / média líquida ---
+     13ª linha de histórico fica guardada/exibida no painel;
+     a média usa os 12 meses mais recentes (v8). */
+  var consumosTodos = parseConsumos(s.consumos);
+  var consumos = consumosTodos.slice(0,12);
   var soma = consumos.reduce(function(a,b){return a+b;},0);
   var meses = consumos.length;
   var mediaBruta = meses ? soma/meses : null;
   var calc = {consumos:consumos,soma:soma,meses:meses,mediaBruta:mediaBruta,
+              mesesInformados:consumosTodos.length,
+              decimoTerceiro:consumosTodos.length>12?consumosTodos[12]:null,
               desconto:null,mediaLiquida:null,minimo:minimo,brutoMinimo:null,cenarios:null};
+  var nota13 = calc.decimoTerceiro!==null
+    ? " 13ª linha ("+fmtInt(calc.decimoTerceiro)+" kWh) guardada e exibida no painel, fora da média de 12."
+    : "";
+  /* histórico curto/pré-ligação (v8): com truncamento ou cenários
+     divergentes, o consumo não decide sozinho — INCERTO com
+     sensibilidade, nunca completar com zero */
+  var histCurto = (s.historicoCurto && typeof s.historicoCurto==="object")
+    ? s.historicoCurto : null;
+  var histCurtoTrava = !!(histCurto && (histCurto.truncado || histCurto.cenariosDivergem));
 
   if(!meses){
     add("Consumo (média líquida)","inc","Sem histórico de consumo em kWh — peça a conta completa com o histórico para calcular a média.",
@@ -1149,12 +1168,17 @@ function evaluate(s){
     var desc = DESCONTO[s.connection];
     var liq = mediaBruta - desc;
     calc.desconto = desc; calc.mediaLiquida = liq; calc.brutoMinimo = minimo + desc;
-    if(liq >= minimo){
+    if(histCurtoTrava){
+      add("Consumo (média líquida)","inc",
+        "Média parcial dos meses faturados: bruta "+fmt1(mediaBruta)+" kWh − "+desc+
+        " = "+fmt1(liq)+" kWh líquidos — mas o histórico é curto/pré-ligação e a média oficial de 12 meses não está comprovada (ver sensibilidade abaixo)."+nota13,
+        "preciso confirmar o histórico completo de consumo da sua conta para fechar a média");
+    } else if(liq >= minimo){
       add("Consumo (média líquida)","ok",
-        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, acima do mínimo de "+fmtInt(minimo)+".");
+        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, acima do mínimo de "+fmtInt(minimo)+"."+nota13);
     } else {
       add("Consumo (média líquida)","fail",
-        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, abaixo do mínimo de "+fmtInt(minimo)+". Bruto mínimo necessário: "+fmtInt(calc.brutoMinimo)+" kWh/mês.",
+        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, abaixo do mínimo de "+fmtInt(minimo)+". Bruto mínimo necessário: "+fmtInt(calc.brutoMinimo)+" kWh/mês."+nota13,
         "sua média é de "+fmt1(mediaBruta)+" kWh por mês e, descontando o mínimo da sua ligação ("+desc+" kWh), sobram "+fmt1(liq)+" kWh — abaixo do mínimo da sua região");
     }
   } else {
@@ -1229,6 +1253,44 @@ function evaluate(s){
     }
   }
 
+  /* --- histórico curto / pré-ligação (v8): sensibilidade ---
+     Menos de 12 meses impressos ou meses pré-ligação (0 dias):
+     INCERTO com o X dos faltantes e os dois cenários (com e sem
+     os meses pré-ligação). Se os dois cenários passam, só sinaliza. */
+  if(histCurto){
+    var hc = histCurto;
+    var partesHC = [];
+    if(hc.mesesFaturados!==undefined && hc.mesesFaturados!==null){
+      partesHC.push(hc.mesesFaturados+" mês(es) faturado(s) visível(is)"+
+        (hc.mesesPreLigacao ? " e "+hc.mesesPreLigacao+" mês(es) pré-ligação (Dias de Faturam. 0)" : ""));
+    }
+    if(hc.mediaComLiquida!==null && hc.mediaComLiquida!==undefined){
+      partesHC.push("contando os meses pré-ligação/zerados na janela de 12: líquida "+
+        fmt1Arredonda(hc.mediaComLiquida)+" kWh ("+(hc.mediaComLiquida>=minimo?"passa":"não passa")+")");
+    }
+    if(hc.mediaSemLiquida!==null && hc.mediaSemLiquida!==undefined){
+      partesHC.push("sem os meses pré-ligação: líquida "+
+        fmt1Arredonda(hc.mediaSemLiquida)+" kWh ("+(hc.mediaSemLiquida>=minimo?"passa":"não passa")+")");
+    }
+    if(hc.xPorMes!==null && hc.xPorMes!==undefined && hc.mesesFaltantes>0){
+      partesHC.push(hc.xPorMes<=0
+        ? "mesmo com 0 kWh nos "+hc.mesesFaltantes+" meses faltantes a média de 12 fecha o corte"
+        : "os "+hc.mesesFaltantes+" meses faltantes precisariam de média de pelo menos "+
+          fmt1Arredonda(hc.xPorMes)+" kWh/mês para a bruta de 12 meses atingir "+
+          fmtInt(hc.brutoMinimo||0)+" kWh (sensibilidade X calculada, nunca completar com zero)");
+    }
+    if(histCurtoTrava){
+      add("Histórico curto / pré-ligação","inc",
+        "Histórico curto/pré-ligação — "+partesHC.join("; ")+
+        ". Se UC nova/histórico curto entra e como os meses pré-ligação contam é regra a confirmar com o Luan/sistema antes de enviar.",
+        "preciso confirmar o histórico completo de consumo da sua conta para fechar a média");
+    } else if(partesHC.length){
+      add("Histórico curto / pré-ligação (atenção)","ok",
+        "Meses pré-ligação identificados — "+partesHC.join("; ")+
+        ". Os dois cenários ficam do mesmo lado do corte, então não muda o veredito.");
+    }
+  }
+
   /* --- grupo / classe --- */
   if(s.group==="B1"||s.group==="B3"){
     add("Grupo / classe","ok","Grupo "+s.group+" compatível.");
@@ -1239,7 +1301,7 @@ function evaluate(s){
       add("Grupo / classe","fail","Rural B2 não aceito na configuração desta distribuidora — não cadastrar.",
           "contas rurais (B2) não estão entrando na sua região no momento");
     } else {
-      add("Grupo / classe","inc","Rural B2 não reprova automático — depende da distribuidora/usina. Confirmar aceite antes de enviar.",
+      add("Grupo / classe","inc","Classe rural B2 — confirmar aceite com o Luan/sistema antes de enviar (não reprova automático; depende da distribuidora/usina).",
           "sua conta é rural (B2) e preciso confirmar o aceite na sua região para fechar a conferência");
     }
   } else if(s.group==="A"){
@@ -1261,7 +1323,27 @@ function evaluate(s){
   BENEFICIOS.forEach(function(b){
     if(b.field==="tarifaSocial" && s.descontosVerificados) return;
     var v = s[b.field];
-    if(v==="sim"){
+    if(v==="sim" && b.field==="geracaoPropria"){
+      /* v8: GD detectada -> INCERTO (pergunta ao Luan embutida) */
+      var gdDet = (s.gdDetalhe && typeof s.gdDetalhe==="object") ? s.gdDetalhe : null;
+      var gdTexto = "UC com geração própria — confirmar adesão e base da média";
+      if(gdDet){
+        if(gdDet.sinais && gdDet.sinais.length){
+          gdTexto += " (sinais: "+gdDet.sinais.join(", ")+")";
+        }
+        if(gdDet.consumoBruto!==null && gdDet.consumoBruto!==undefined &&
+           gdDet.consumoFaturado!==null && gdDet.consumoFaturado!==undefined){
+          gdTexto += ". Consumo bruto do mês (histórico/medição): "+
+            fmtInt(gdDet.consumoBruto)+" kWh; faturado após compensação: "+
+            fmtInt(gdDet.consumoFaturado)+" kWh — a média usa o histórico bruto até o Luan confirmar a base";
+        }
+        if(gdDet.saldoGeracao){
+          gdTexto += ". Saldo de geração impresso: "+gdDet.saldoGeracao;
+        }
+      }
+      add(b.nome,"inc",gdTexto+". Não reprova automático e crédito de GD não é desconto social.",
+          b.cliente);
+    } else if(v==="sim"){
       add(b.nome,"fail",b.motivoFail,b.cliente);
     } else if(v==="nao"){
       add(b.nome,"ok","Não consta na conta.");
@@ -1270,6 +1352,21 @@ function evaluate(s){
           "preciso confirmar um item da sua conta ("+b.nome.toLowerCase()+") para fechar a conferência");
     }
   });
+
+  /* --- reclassificação Baixa Renda -> Residencial (v8) ---
+     O aviso não reprova: benefício decide-se por classe + itens.
+     Sem benefício ativo, fica INCERTO (carência a confirmar). */
+  if(s.reclassificado){
+    var beneficioAtivoReclass = s.tarifaSocial==="sim" ||
+      (Array.isArray(s.descontosDetectados) && s.descontosDetectados.some(function(d){
+        return d.id==="tarifa-social" || d.id==="desconto-social";
+      }));
+    add("Reclassificação Baixa Renda → Residencial","inc",
+      beneficioAtivoReclass
+        ? "Aviso de reclassificação de Res. Baixa Renda para Residencial na fatura, mas o benefício está ativo nesta conta (classe/itens) — o aviso contraditório não muda a reprovação pelo benefício; reclassificado, carência a confirmar quando o benefício sair."
+        : "Reclassificado — carência a confirmar: a fatura anuncia reclassificação de Res. Baixa Renda para Residencial e o benefício não consta ativo na classe/itens desta conta (benefício encerrado). Não reprova pelo aviso; confirmar com o Luan se pode cadastrar de imediato ou há carência.",
+      "preciso confirmar uma regra da sua conta (reclassificação de tarifa) para fechar a conferência");
+  }
 
   /* --- motor de descontos: achado/não achado, reprova imediato --- */
   var deteccoesDesconto = Array.isArray(s.descontosDetectados)
@@ -1328,7 +1425,21 @@ function evaluate(s){
       add("ICMS","fail","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17% e sem exceção na configuração desta distribuidora — não cadastrar.",
           "o ICMS da sua conta fica abaixo do mínimo aceito na sua região");
     } else {
-      add("ICMS","inc","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%: regra geral reprova, mas há exceções por usina/distribuidora. Sem a tabela local, confirmar antes de enviar — nunca reprovar só pelo ICMS.",
+      var faixaTexto = "";
+      /* v8 caso-limite SP: faixa do mês x faixa da média lado a lado */
+      if(dist && dist.uf==="SP" && consumos.length && mediaBruta!==null){
+        function faixaIcmsSP(kwh){ return kwh<=90 ? 0 : (kwh<=200 ? 12 : 18); }
+        var mesAtualKwh = consumos[0];
+        var faixaMes = faixaIcmsSP(mesAtualKwh);
+        var faixaMedia = faixaIcmsSP(mediaBruta);
+        if(faixaMes!==faixaMedia){
+          faixaTexto = " Faixa do mês × faixa da média: mês atual de "+
+            fmtInt(mesAtualKwh)+" kWh → faixa de "+faixaMes+"% (alíquota impressa "+
+            fmt1(Number(s.icms))+"%); média bruta de "+fmt1Arredonda(mediaBruta)+
+            " kWh → faixa de "+faixaMedia+"%. A iGreen avalia a alíquota do mês ou a faixa da média? Confirmar com o Luan — mantido INCERTO.";
+        }
+      }
+      add("ICMS","inc","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%: regra geral reprova, mas há exceções por usina/distribuidora. Sem a tabela local, confirmar antes de enviar — nunca reprovar só pelo ICMS."+faixaTexto,
           "preciso confirmar uma regra da sua região (ICMS da fatura) para fechar a conferência");
     }
   } else {
@@ -1413,6 +1524,31 @@ function evaluate(s){
     add("Nota em contingência","inc",
       "A fatura indica emissão em contingência — confirme se há fatura autorizada/mais recente antes de enviar. Contingência sozinha não reprova o perfil.",
       "preciso confirmar um item da sua conta (nota emitida em contingência) para fechar a conferência");
+  }
+
+  /* suspensão consumada/rescisão (v8): pendência citando a data */
+  if(s.suspensaoConsumada){
+    var susp = (typeof s.suspensaoConsumada==="object") ? s.suspensaoConsumada : {};
+    add("Suspensão consumada / rescisão","pend",
+      susp.dataZerada
+        ? "Aviso de suspensão consumada com rescisão contratual (Art. 140) e data zerada “00/00/0000” na fatura — aviso válido sem data, não descartar. Pendência: regularização/comprovante de quitação antes de cadastrar."
+        : "Suspensão já consumada com rescisão contratual prevista"+
+          (susp.dataRescisao ? " até "+susp.dataRescisao : "")+
+          " (Art. 140) — pendência: regularização/comprovante de quitação antes de cadastrar; suspensão ativa pode inviabilizar o cadastro até resolver.",
+      "o comprovante de regularização/quitação do débito que gerou a suspensão da sua conta",
+      susp.dataRescisao || "suspensão consumada (data zerada na fatura)");
+  }
+  if(s.religacaoNormal){
+    add("Religação Normal (atenção)","ok",
+      "Item “Religação Normal” na fatura — sinal de corte anterior (religação após suspensão). Não trava sozinho, mas confirme se não restou débito do período do corte.");
+  }
+  if(s.rasura){
+    add("Rasura no bloco da conta (atenção)","ok",
+      "Bloco rasurado/manuscrito sinalizado na leitura — confirme o bloco rasurado (classe/ligação) na foto antes de enviar. Rasura não decide o veredito sozinha; se a ligação ficar incerta, os cenários de consumo já mostram a sensibilidade.");
+  }
+  if(s.casaFechada){
+    add("Casa fechada / acesso ao medidor (atenção)","ok",
+      "Aviso de casa fechada/liberar acesso ao medidor na fatura — leitura pode ter sido estimada. Sinal de atenção, sem travar sozinho; confirme o consumo do mês se ele decidir o caso.");
   }
 
   /* --- fatura --- */
@@ -1537,8 +1673,11 @@ var state = {
   icms:"", icmsUnknown:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
   debito:"", debitoDetalhe:"", atrasoFaturado:"", fatura:"", documento:"", assinatura:"",
   descontosDetectados:[], descontosVerificados:false,
-  /* julgamentos da v7 (vêm da leitura pelas fotos) */
-  mesFaltante:null, contingencia:false, anotacaoManuscrita:false
+  /* julgamentos da v7/v8 (vêm da leitura pelas fotos) */
+  mesFaltante:null, contingencia:false, anotacaoManuscrita:false,
+  gdDetalhe:null, reclassificado:false, historicoCurto:null,
+  suspensaoConsumada:null, religacaoNormal:false, rasura:false,
+  casaFechada:false
 };
 var jaIdentificou = false;
 var ultimoResultado = null;
@@ -1773,10 +1912,15 @@ function listaItensHTML(itens){
 }
 function listaHistoricoHTML(historico){
   if(!historico || !historico.length) return "";
-  return '<ul class="dic-lista">'+historico.map(function(h){
+  return '<ul class="dic-lista">'+historico.map(function(h, idx){
     var detalhe = [];
-    if(h.dias) detalhe.push(h.dias+" dias");
-    if(h.mediaDia) detalhe.push(h.mediaDia.toFixed(2).replace(".",",")+" kWh/dia");
+    if(h.dias!==null && h.dias!==undefined){
+      detalhe.push(h.dias+" dias"+(h.dias===0 ? " — pré-ligação" : ""));
+    }
+    if(h.mediaDia!==null && h.mediaDia!==undefined){
+      detalhe.push(h.mediaDia.toFixed(2).replace(".",",")+" kWh/dia");
+    }
+    if(idx>=12) detalhe.push("13ª linha — guardada/exibida, fora da média de 12");
     return '<li><span>'+esc(h.rotulo)+
       (detalhe.length ? '<span class="dic-sub">'+esc(detalhe.join(" · "))+"</span>" : "")+
       '</span><b>'+esc(fmtInt(h.kwh))+" kWh</b></li>";
@@ -2424,7 +2568,10 @@ function baseOk(){
     icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
     titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
     fatura:"sim", documento:"sim", assinatura:"sim",
-    descontosDetectados:[], descontosVerificados:false
+    descontosDetectados:[], descontosVerificados:false,
+    gdDetalhe:null, reclassificado:false, historicoCurto:null,
+    suspensaoConsumada:null, religacaoNormal:false, rasura:false,
+    casaFechada:false
   };
 }
 var EXEMPLOS = {
@@ -2859,6 +3006,17 @@ escreverFormulario();
 function normalizarTexto(t){
   return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .toLowerCase().replace(/[‐-―]/g,"-");
+}
+/* v8: hífen de quebra de palavra/linha ("de-sconto", "de- sconto",
+   "de-\nsconto") é juntado antes de qualquer busca — a classe
+   hifenizada da Cemig escondia o Desconto Social da busca simples.
+   Só junta letra-hífen-letra (intervalo "0 a 120", "B1 - Residencial"
+   e códigos com hífen não são tocados). */
+function juntarQuebraPalavra(t){
+  return String(t||"")
+    .replace(/([A-Za-zÀ-ú]{2,})-[ \t]*\r?\n[ \t]*([a-zà-ú]{2,})/g, "$1$2")
+    .replace(/([a-zà-ú]{2,})-\s+([a-zà-ú]{2,})/g, "$1$2")
+    .replace(/\b(de|descon|tarifa|benefi|residen|classifica)-(?=(?:sconto|to|social|cio|cial|cao)\b)/gi, "$1");
 }
 function mascararTexto(t){
   var s = String(t||"");
@@ -3716,7 +3874,8 @@ function parearHistoricoSolto(linhas, linhasNorm){
 }
 function parseDocumento(textoBruto, opcoes){
   opcoes = opcoes || {};
-  var semInstitucional = removerPaginasInstitucionais(String(textoBruto||""));
+  var semInstitucional = removerPaginasInstitucionais(
+    juntarQuebraPalavra(String(textoBruto||"")));
   var texto = semInstitucional.texto;
   var norm = normalizarTexto(texto);
   var linhas = texto.split(/\r?\n/);
@@ -4012,12 +4171,16 @@ function parseDocumento(textoBruto, opcoes){
         return ONDE_ROTULO[o]||o;
       }).join(", ")+") — reprova imediatamente, salvo critério da regra.");
   } else if(campos.tarifaSocial.valor==="sim"){
+    var fonteSocial = normalizarTexto(campos.tarifaSocial.fonte||"");
+    var notaSocial = normalizarTexto(campos.tarifaSocial.nota||"");
+    var ehTarifa = /tarifa social|baixa renda|subvencao/.test(fonteSocial+notaSocial) &&
+      !/desconto social/.test(fonteSocial);
+    var ondeSocial = /classificacao/.test(fonteSocial) ? "classificacao"
+      : /reducao|aviso/.test(fonteSocial+notaSocial) ? "avisos" : "itens";
     deteccoesDesconto.push({
-      id:"desconto-social", nome:"Desconto Social",
-      onde:/classificacao/.test(normalizarTexto(campos.tarifaSocial.fonte||""))
-        ? "classificacao" : "itens",
-      ondeTodos:[/classificacao/.test(normalizarTexto(campos.tarifaSocial.fonte||""))
-        ? "classificacao" : "itens"],
+      id:ehTarifa ? "tarifa-social" : "desconto-social",
+      nome:ehTarifa ? "Tarifa Social" : "Desconto Social",
+      onde:ondeSocial, ondeTodos:[ondeSocial],
       fonte:campos.tarifaSocial.fonte||"",
       confianca:campos.tarifaSocial.confianca, valorDesconto:null
     });
@@ -4026,9 +4189,26 @@ function parseDocumento(textoBruto, opcoes){
     /tarifa branca|modalidade tarifaria branca/, "Tarifa Branca");
   campos.energiaReativa = detectarBeneficio(linhas, linhasNorm,
     /energia reativa|reativo excedente|demanda reativa|\bufer\b/, "Energia reativa");
-  campos.geracaoPropria = detectarBeneficio(linhas, linhasNorm,
-    /geracao distribuida|microgeracao|minigeracao|\bscee\b|energia injetada|injecao de energia|energia compensada|compensacao de energia|saldo de creditos/,
-    "Geração própria/compensação");
+  /* v8 detector GD/SCEE: INCERTO, não reprovação automática */
+  var gdDetectado = detectarGD(linhas, linhasNorm, norm);
+  if(gdDetectado.detectada){
+    campos.geracaoPropria = campoDoc("sim",
+      gdDetectado.sinais.length>=2 ? "alto" : "medio",
+      gdDetectado.fonte,
+      "Detector GD/SCEE: "+gdDetectado.sinais.join(", ")+
+      " — UC com geração própria, confirmar adesão e base da média (INCERTO, pergunta ao Luan). Crédito de GD não é desconto social e o ICMS das linhas GD (0%) não é o ICMS da UC.");
+    campos.geracaoPropria.gd = gdDetectado;
+  } else {
+    campos.geracaoPropria = detectarBeneficio(linhas, linhasNorm,
+      /saldo de creditos/, "Geração própria/compensação");
+  }
+  /* v8 reclassificação: aviso não reprova; sem benefício ativo
+     na classe/itens, Tarifa Social fica "não" com a ressalva */
+  var reclassDetectada = detectarReclassificacao(linhas, linhasNorm, norm);
+  if(reclassDetectada.detectada && campos.tarifaSocial.valor!=="sim"){
+    campos.tarifaSocial = campoDoc("nao", "medio", reclassDetectada.fonte,
+      "Reclassificado de Res. Baixa Renda para Residencial: benefício encerrado nesta fatura (classe/itens sem benefício) — não reprova pelo aviso; carência a confirmar (INCERTO).");
+  }
 
   /* ----- ICMS ----- */
   campos.icms = extrairIcms(linhas, linhasNorm);
@@ -4190,7 +4370,8 @@ function parseDocumento(textoBruto, opcoes){
   campos.totalPagar = campoDoc("", "nao-encontrado", "", "Total a pagar não identificado.");
   var totalValor = null, fonteTotal = "";
   for(var ti=0;ti<linhasNorm.length;ti++){
-    if(/total a pagar|valor a pagar|total da fatura/.test(linhasNorm[ti])){
+    if(/total a pagar|valor a pagar|total da fatura/.test(linhasNorm[ti]) &&
+       !/ja incluido/.test(linhasNorm[ti])){
       var numsTotal = numerosDaLinha(linhasNorm[ti])
         .filter(function(x){ return x.valor>0 && x.valor<100000; });
       if(numsTotal.length){
@@ -4210,6 +4391,7 @@ function parseDocumento(textoBruto, opcoes){
   if(totalValor!==null){
     var itensValores = [];
     for(var ii=0;ii<linhasNorm.length;ii++){
+      if(/ja incluido|cde|escassez hidrica/.test(linhasNorm[ii])) continue;
       if(/\btusd\b|\bte\b|icms|pis|cofins|iluminacao|bandeira|disponibilidade/.test(linhasNorm[ii]) &&
          /r\$/.test(linhasNorm[ii])){
         var numsItemR = numerosDaLinha(linhasNorm[ii])
@@ -4330,8 +4512,8 @@ function extrairConsumos(linhas, linhasNorm, norm){
     for(var i=0;i<entradas.length;i++) if(entradas[i].chave===chave) return i;
     return -1;
   }
-  function adicionar(chave, valor, fonte){
-    if(!(valor>=5 && valor<=20000)) return;
+  function adicionar(chave, valor, fonte, permitirPequeno){
+    if(!((permitirPequeno ? valor>=0 : valor>=5) && valor<=20000)) return;
     var existente = jaTem(chave);
     if(existente>=0 && entradas.length-existente<10) return; /* repetição da mesma fatura */
     if(existente>=0) chave = chave+"#"+entradas.length;      /* mesmo mês, ano seguinte */
@@ -4451,7 +4633,21 @@ function extrairConsumos(linhas, linhasNorm, norm){
           ln.match(/\b(20\d{2})\b/);
         chave = (anoMes?anoMes[1]:"")+"-mes-"+MESES_DOC[mMes[1]];
       }
-      var valor = candidatoDaLinha(ln, pos);
+      var valor = null, valorPequeno = false;
+      /* v8 tabela Cemig: "MES/ANO kWh média/dia dias" — aceita
+         0 kWh pré-ligação (0 dias) e quase zerados com dias */
+      var numsCemig = numerosDaLinha(ln).filter(function(x){
+        return x.indice>=pos && !(x.valor>=2015 && x.valor<=2035 && /^\d{4}$/.test(x.token));
+      });
+      if(numsCemig.length>=3 && /[.,]/.test(numsCemig[1].token) &&
+         numsCemig[1].valor>=0 && numsCemig[1].valor<100 &&
+         numsCemig[2].valor>=0 && numsCemig[2].valor<=44 &&
+         Math.abs(numsCemig[1].valor*numsCemig[2].valor-numsCemig[0].valor)<=
+           Math.max(0.4, numsCemig[2].valor*0.011)){
+        valor = numsCemig[0].valor;
+        valorPequeno = valor<5;
+      }
+      if(valor===null) valor = candidatoDaLinha(ln, pos);
       if(valor===null){
         /* mês numa linha, valor na seguinte (colunas separadas pelo
            OCR/camada de texto, às vezes com brancos/barras no meio) */
@@ -4465,7 +4661,7 @@ function extrairConsumos(linhas, linhasNorm, norm){
           break;
         }
       }
-      if(valor!==null) adicionar(chave, valor, linhas[i].trim());
+      if(valor!==null) adicionar(chave, valor, linhas[i].trim(), valorPequeno);
     }
   }
 
@@ -4699,7 +4895,7 @@ function extrairGrupo(linhas, linhasNorm, norm){
    informativo "saiba como solicitar") e negação explícita
    ("não possui") não contam como desconto ativo. ============================================================ */
 function textoToleranteOCR(t){
-  return normalizarTexto(t)
+  return normalizarTexto(juntarQuebraPalavra(t))
     .replace(/([a-z])1(?=[a-z])/g, "$1i")
     .replace(/([a-z])0(?=[a-z])/g, "$1o")
     .replace(/\s+/g, " ");
@@ -4738,7 +4934,9 @@ function frasePresenteTolerante(frase, linhasTolerantes, textoTolerante, linhasN
   return null;
 }
 function ondeDaLinhaDesconto(ln, idx){
-  if(/criada pela lei|danf|documento auxiliar/.test(ln)) return "cabecalho";
+  if(/aviso importante|reducao de r\$|reducao pelo|reducao pela aplicacao/.test(ln) &&
+     !/fatura com reducao/.test(ln)) return "avisos";
+  if(/fatura com reducao|criada pela lei|danf|documento auxiliar/.test(ln)) return "cabecalho";
   if(/classificacao|classe|subclasse/.test(ln)) return "classificacao";
   if(/aviso|reducao|importante/.test(ln)) return "avisos";
   if(/consumo|tusd|\bte\b|kwh|r\$|desconto|beneficio|item/.test(ln)) return "itens";
@@ -4775,18 +4973,27 @@ function detectarDescontos(linhas, linhasNorm, norm){
       resultados.forEach(function(r){
         var ln = r.linha>=0 ? linhasNorm[r.linha] : "";
         var original = r.linha>=0 ? linhas[r.linha].trim() : "";
-        var generico = /criada pela lei|saiba|tem direito|para solicitar|como solicitar|requisitos|informac/.test(ln);
+        /* v8: frase de redução COM valor ("redução de R$ X ...
+           Tarifa Social ... Lei nº 10.438") é benefício ativo,
+           não menção genérica; cabeçalho genérico sem valor
+           continua não reprovando sozinho */
+        var reducaoComValor = /reducao de r\$|reducao[^a-z]{0,30}r\$\s*[\d.,]+|fatura com reducao/.test(ln);
+        var generico = /criada pela lei|saiba|tem direito|para solicitar|como solicitar|requisitos|informac/.test(ln) &&
+          !reducaoComValor;
         var negacao = /nao possui|nao tem|sem desconto|ausencia|nao se aplica|nao consta/.test(ln);
+        /* v8: aviso de reclassificação não é benefício ativo */
+        var reclassificacao = /reclassificad/.test(ln);
         achados.push({
           onde:ondeDaLinhaDesconto(ln, r.linha),
           linha:r.linha, fuzzy:r.fuzzy, generico:generico, negacao:negacao,
+          reclassificacao:reclassificacao,
           fonte:original, valorDesconto:valorDescontoDaLinha(original),
           conjunto:partes.length>1
         });
       });
     });
     var ativos = achados.filter(function(a){
-      if(a.negacao || a.generico) return false;
+      if(a.negacao || a.generico || a.reclassificacao) return false;
       if(regra.onde && regra.onde.length && a.onde!=="texto" &&
          regra.onde.indexOf(a.onde)<0) return false;
       return true;
@@ -4856,6 +5063,35 @@ function detectarTarifaSocial(linhas, linhasNorm, norm){
     return campoDoc("sim", "alto", trechoS(/desconto social/),
       "Desconto Social na linha de classificação da fatura — reprova o perfil.");
   }
+  /* v8 Desconto Social Lei 15.235/2025: cabeçalho de redução */
+  if(/fatura com reducao[^a-z]{0,60}(para|pela) aplicacao do desconto social/.test(norm) ||
+     /reducao[^a-z]{0,80}desconto social[^a-z]{0,60}lei[^a-z0-9]{0,20}15\.235/.test(norm) ||
+     /desconto social[^a-z]{0,60}lei[^a-z0-9]{0,20}15\.235/.test(norm)){
+    return campoDoc("sim", "alto", trechoS(/desconto social/),
+      "Cabeçalho/aviso de redução pelo Desconto Social (Lei 15.235/2025) — reprova o perfil.");
+  }
+  /* v8 Tarifa Social só no aviso: redução com valor aplicado */
+  if(/reducao de r\$\s*[\d.,]+[\s\S]{0,160}tarifa social/.test(norm) ||
+     /tarifa social[\s\S]{0,120}reducao de r\$/.test(norm)){
+    return campoDoc("sim", "alto", trechoS(/reducao de r\$/),
+      "Aviso de redução com valor pela Tarifa Social (Lei nº 10.438) — benefício ativo, reprova o perfil. Cabeçalho genérico da lei sem valor não reprovaria sozinho.");
+  }
+  /* v8 Baixa Renda com subvenção: faixa 100% + subvenção/crédito */
+  if(/0 a 120[^\n]{0,40}100[.,]00\s*%/.test(norm) &&
+     /subvencao|credito subvencao/.test(norm)){
+    return campoDoc("sim", "alto", trechoS(/subvencao|0 a 120/),
+      "Baixa Renda com subvenção: itens “0 a 120 [kWh] 100.00%” + subvenção/crédito negativo — reprova o perfil.");
+  }
+  if(/subvencao tarifaria/.test(norm) && /credito subvencao|subvencao[^\n]{0,60}-\s*[\d.,]+/.test(norm)){
+    return campoDoc("sim", "medio", trechoS(/subvencao/),
+      "Subvenção tarifária com crédito negativo na fatura — assinatura de benefício social, reprova o perfil.");
+  }
+  /* v8 faixas Cemig do Desconto Social: até 120 + acima de 120/121 */
+  if(/energia ate 120/.test(norm) &&
+     /energia acima de 12[01]/.test(norm)){
+    return campoDoc("sim", "alto", trechoS(/energia ate 120|energia acima de 12[01]/),
+      "Faixas “Energia até 120” + “Energia acima de 120/121” (Desconto Social Lei 15.235/2025) — reprova o perfil.");
+  }
   if(/reducao[\s\S]{0,160}desconto social/.test(norm) ||
      /desconto social[\s\S]{0,80}(lei|reducao)/.test(norm) &&
      !/tarifa social de energia eletrica criada pela lei/.test(
@@ -4866,14 +5102,15 @@ function detectarTarifaSocial(linhas, linhasNorm, norm){
         "Aviso da fatura menciona redução por Desconto Social — reprova o perfil.");
     }
   }
-  var temFaixaBaixa = /consumo 0 a 120|0 a 120 kwh/.test(norm);
-  var temFaixaAlta = /consumo maior a 120|maior a 120 kwh|acima de 120 kwh/.test(norm);
+  var temFaixaBaixa = /consumo 0 a 120|0 a 120 kwh|energia ate 120/.test(norm);
+  var temFaixaAlta = /consumo maior a 120|maior a 120 kwh|acima de 120 kwh|energia acima de 12[01]/.test(norm);
   if(temFaixaBaixa && temFaixaAlta){
     return campoDoc("sim", "medio", trechoS(/0 a 120|maior a 120/),
       "Faixas de consumo 0–120 e maior que 120 kWh (assinatura do Desconto Social) — confirme com 1 toque.");
   }
   for(var j=0;j<linhasNorm.length;j++){
     var lj = linhasNorm[j];
+    if(/reclassificad/.test(lj)) continue; /* v8: aviso de reclassificação não reprova */
     if(!/tarifa social|baixa renda|desconto social|beneficio social|\btsee\b/.test(lj)) continue;
     if(/criada pela lei|informac|saiba|tem direito|para solicitar|como solicitar|requisitos/.test(lj)){
       continue; /* menção genérica/cabeçalho */
@@ -4914,11 +5151,53 @@ function detectarBeneficio(linhas, linhasNorm, regex, nome){
     nome+" não encontrado no texto — confirme na fatura (não encontrado não é “não”).");
 }
 
+/* v8 detector de GD/SCEE: geração própria com compensação.
+   Sinais: itens SCEE/compensada GD, saldo de geração, sistema
+   de compensação. Crédito de GD nunca é desconto social. */
+function detectarGD(linhas, linhasNorm, norm){
+  var sinais = [], fonte = "";
+  var PADROES_GD = [
+    [/energia scee/, "Energia SCEE s/ ICMS"],
+    [/energia compensada gd|compensada gd\s*i\b/, "Energia compensada GD I"],
+    [/saldo atual de geracao|saldo de geracao/, "SALDO ATUAL DE GERAÇÃO"],
+    [/sistema de compensacao/, "sistema de compensação de energia"],
+    [/geracao distribuida|microgeracao|minigeracao/, "geração distribuída"],
+    [/energia injetada|injecao de energia/, "energia injetada"]
+  ];
+  PADROES_GD.forEach(function(par){
+    if(par[0].test(norm)){
+      sinais.push(par[1]);
+      if(!fonte){
+        for(var i=0;i<linhasNorm.length;i++){
+          if(par[0].test(linhasNorm[i])){ fonte = linhas[i].trim(); break; }
+        }
+      }
+    }
+  });
+  var saldo = null;
+  var mSaldo = norm.match(/saldo atual de geracao\s*:?\s*([\d.,]+\s*kwh[^\n]{0,40})/);
+  if(mSaldo) saldo = mSaldo[1].trim();
+  return {detectada:sinais.length>0, sinais:sinais, fonte:fonte,
+          saldoGeracao:saldo, consumoBruto:null, consumoFaturado:null};
+}
+function detectarReclassificacao(linhas, linhasNorm, norm){
+  var m = norm.match(/reclassificad[ao]\s+de\s*:?\s*[^\n]{0,60}baixa renda[^\n]{0,60}para\s*:?\s*residencial/) ||
+    norm.match(/reclassificacao[^\n]{0,80}baixa renda/);
+  if(!m) return {detectada:false, fonte:""};
+  var fonte = "";
+  for(var i=0;i<linhasNorm.length;i++){
+    if(/reclassificad/.test(linhasNorm[i])){ fonte = linhas[i].trim(); break; }
+  }
+  return {detectada:true, fonte:fonte};
+}
+
 function extrairIcms(linhas, linhasNorm){
   var candidatos = [];
   for(var i=0;i<linhasNorm.length;i++){
     var ln = linhasNorm[i];
     if(!/icms/.test(ln)) continue;
+    /* v8: linhas GD/SCEE têm ICMS 0% — nunca são o ICMS da UC */
+    if(/scee|compensada gd|s\/\s*icms|saldo.*geracao/.test(ln)) continue;
     var posIcms = ln.indexOf("icms");
     numerosDaLinha(ln).forEach(function(x){
       var depois = ln.slice(x.fim, x.fim+3);
@@ -4943,6 +5222,7 @@ function extrairIcms(linhas, linhasNorm){
       var contagem = {}, fonteTabela = "";
       linhasNorm.forEach(function(l, idx){
         if(!/consumo|tusd|\bte\b/.test(l)) return;
+        if(/scee|compensada gd/.test(l)) return;
         numerosDaLinha(l).forEach(function(x){
           if(/^(12|17|18|19|20|25)[.,]00$/.test(x.token)){
             contagem[x.valor] = (contagem[x.valor]||0)+1;
@@ -4976,6 +5256,27 @@ function extrairDebito(linhas, linhasNorm, norm){
     for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
     return "";
   }
+  /* sinais v8 que acompanham o campo em qualquer caminho */
+  var suspensaoConsumada = null;
+  var mSusp = norm.match(/regularize o motivo da suspensao ate\s*(\d{2}\/\d{2}\/\d{4}|00\/00\/0000)/) ||
+    norm.match(/suspensao[^a-z]{0,40}rescisao contratual[^a-z]{0,60}art\.?\s*140/);
+  if(mSusp || (/rescisao contratual/.test(norm) && /art\.?\s*140/.test(norm))){
+    var dataSusp = mSusp && mSusp[1] ? mSusp[1] : "";
+    suspensaoConsumada = {
+      dataRescisao:dataSusp && dataSusp!=="00/00/0000" ? dataSusp : "",
+      dataZerada:dataSusp==="00/00/0000"
+    };
+  }
+  var religacaoNormal = /religacao normal/.test(norm);
+  var casaFechada = /casa fechada|liberar acesso ao medidor/.test(norm);
+  var carimboCorte = /vamos juntos evitar o corte/.test(norm);
+  function anexarSinais(campo){
+    campo.suspensaoConsumada = suspensaoConsumada;
+    campo.religacaoNormal = religacaoNormal;
+    campo.casaFechada = casaFechada;
+    campo.carimboCorte = carimboCorte;
+    return campo;
+  }
   /* itens que travam (caso C02): conta do mês anterior cobrada de
      novo e parcelamento ativo do Art. 321/323 = débito aberto/
      parcelado -> PENDÊNCIA, citando o item encontrado */
@@ -4984,42 +5285,106 @@ function extrairDebito(linhas, linhasNorm, norm){
   if(mParcela){
     travados.push("parcelamento ativo (Parcela Art. 321/323 "+
       mParcela[1]+"/"+mParcela[2]+")");
-  } else if(/parcelamento|parcela\s+art/.test(norm)){
-    travados.push("parcelamento ativo nos itens da fatura");
+  } else {
+    /* v8 Cemig: "Parcela 0001 / 0002" sem citar o artigo */
+    var mParcelaCemig = norm.match(/\bparcela\s+(0*\d{1,4})\s*\/\s*(0*\d{1,4})\b/);
+    if(mParcelaCemig){
+      travados.push("parcelamento ativo (Parcela "+
+        mParcelaCemig[1]+"/"+mParcelaCemig[2]+")");
+    } else if(/parcelamento|parcela\s+art/.test(norm)){
+      travados.push("parcelamento ativo nos itens da fatura");
+    }
   }
   if(/conta mes anterior/.test(norm)){
     travados.push("“Conta Mês Anterior” cobrada nos itens");
   }
-  /* bloco de reaviso (caso C05 Cemig): "Débitos que sujeitam
-     ao corte: 08/2026 154,74 13/10/2026" = pendência citando
-     mês, valor e previsão. Anotação manuscrita de pagamento
-     ("Pg via pix") nunca limpa este débito. */
-  var mReavisoDebito = norm.match(/debitos que sujeitam ao corte[^0-9]{0,90}(\d{2}\/\d{4})\s+([\d.]+,\d{2})(?:\s+(\d{2}\/\d{2}\/\d{4}))?/);
-  if(mReavisoDebito){
-    travados.push("débito sujeito a corte de "+mReavisoDebito[1]+
-      " (R$ "+mReavisoDebito[2]+
-      (mReavisoDebito[3] ? ", previsão de corte "+mReavisoDebito[3] : "")+")");
-  } else if(/sujeito a corte|sujeitam ao corte|previsao de corte/.test(norm)){
+  /* bloco de reaviso (caso C05 Cemig; v8: múltiplas linhas e
+     previsão textual "Imediata"): "Débitos que sujeitam ao
+     corte: 08/2026 154,74 13/10/2026" = pendência citando mês,
+     valor e previsão. Anotação manuscrita nunca limpa débito. */
+  var debitosCorte = [];
+  var reLinhaCorte = /(\d{2}\/\d{4})\s+(?:r\$\s*)?([\d.]+,\d{2})(?:\s+(?:prev\.?\s*corte\s*)?(\d{2}\/\d{2}\/\d{4}|imediata))?/g;
+  var temBlocoCorte = /debitos que sujeitam ao corte|notificacao de debito/.test(norm);
+  if(temBlocoCorte){
+    var mCorte;
+    var trechoBloco = norm.slice(Math.max(0,
+      norm.search(/debitos que sujeitam ao corte|notificacao de debito/)));
+    while((mCorte = reLinhaCorte.exec(trechoBloco)) !== null &&
+          debitosCorte.length<6){
+      debitosCorte.push({mes:mCorte[1], valor:mCorte[2],
+        previsao:mCorte[3]||""});
+      if(trechoBloco.slice(reLinhaCorte.lastIndex).search(
+           /\d{2}\/\d{4}\s+[\d.]+,\d{2}/)>220) break;
+    }
+  }
+  if(debitosCorte.length){
+    debitosCorte.forEach(function(d){
+      travados.push("débito sujeito a corte de "+d.mes+
+        " (R$ "+d.valor+
+        (d.previsao ? ", previsão de corte "+
+          (/imediata/i.test(d.previsao) ? "Imediata" : d.previsao) : "")+")");
+    });
+  } else if(/sujeito a corte|sujeitam ao corte|previsao de corte/.test(norm) &&
+            !casaFechada){
     travados.push("débito sujeito a corte no bloco de reaviso");
   }
+  /* v8 CPFL: "CONSTA DÉBITO: 1 DOCTO(S)" + débitos mais antigos */
+  var mConsta = norm.match(/consta debito[^0-9]{0,40}(\d+)\s*docto/);
+  var mAntigos = norm.match(/debitos mais antigos\s*:?\s*(\d{2}\/\d{2}\/\d{4})\s*(?:r\$\s*)?([\d.]+,\d{2})?/);
+  if(mAntigos){
+    travados.push("débito antigo listado de "+mAntigos[1]+
+      (mAntigos[2] ? " (R$ "+mAntigos[2]+")" : ""));
+  } else if(mConsta){
+    travados.push("débito vencido consta na fatura ("+mConsta[1]+" documento(s))");
+  }
+  var mEvite = norm.match(/evite suspensao do fornecimento a partir (?:do dia\s*)?(\d{2}\/\d{2}\/\d{4})/);
+  if(mEvite && !mConsta && !mAntigos){
+    travados.push("débito vencido com suspensão a partir de "+mEvite[1]);
+  }
+  if(suspensaoConsumada){
+    travados.push(suspensaoConsumada.dataZerada
+      ? "suspensão consumada/rescisão (Art. 140) com data zerada 00/00/0000"
+      : "suspensão consumada/rescisão (Art. 140)"+
+        (suspensaoConsumada.dataRescisao
+          ? " até "+suspensaoConsumada.dataRescisao : ""));
+  }
+  if(carimboCorte && (mConsta || mAntigos || mEvite)){
+    travados.push("carimbo “VAMOS JUNTOS EVITAR O CORTE?” no quadro de avisos");
+  }
   /* atraso já faturado (caso C03): juros/multa/atualização
-     sozinhos são sinal de atenção, não pendência automática */
-  var atrasoItens = [];
-  if(/juros de mora/.test(norm)) atrasoItens.push("juros de mora");
-  if(/multa por atraso/.test(norm)) atrasoItens.push("multa por atraso");
-  if(/atualizacao monetaria/.test(norm)) atrasoItens.push("atualização monetária");
+     sozinhos são sinal de atenção, não pendência automática.
+     v8: encargos com "pg dd/mm" são de conta já paga. */
+  var atrasoItens = [], encargosPagos = [];
+  linhasNorm.forEach(function(ln){
+    var rotulo = null;
+    if(/juros de mora|juros 1%|juros[^a-z]{0,20}sobre conta/.test(ln)) rotulo = "juros de mora";
+    else if(/multa por atraso|multa 2%|multa[^a-z]{0,20}sobre conta/.test(ln)) rotulo = "multa por atraso";
+    else if(/atualizacao monetaria|correcao ipca|correcao[^a-z]{0,20}s\/ conta/.test(ln)) rotulo = "atualização monetária";
+    if(!rotulo) return;
+    if(/\bpg\.?\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/.test(ln)){
+      if(encargosPagos.indexOf(rotulo)<0) encargosPagos.push(rotulo);
+    } else if(atrasoItens.indexOf(rotulo)<0){
+      atrasoItens.push(rotulo);
+    }
+  });
   var atrasoFaturado = atrasoItens.length
     ? atrasoItens.join(" + ")+" faturados" : "";
+  if(encargosPagos.length){
+    atrasoFaturado = (atrasoFaturado ? atrasoFaturado+"; " : "")+
+      "encargos de conta já paga ("+encargosPagos.join(" + ")+
+      " com “pg dd/mm”) — não é débito aberto";
+  }
 
   if(travados.length){
     var campoTravado = campoDoc("sim-sem", "alto",
-      trechoD(/parcela\s+art|conta mes anterior|parcelamento|sujeitam ao corte|sujeito a corte/),
+      trechoD(/parcela|conta mes anterior|parcelamento|sujeitam ao corte|sujeito a corte|consta debito|debitos mais antigos|regularize o motivo da suspensao/),
       "Débito/parcelamento nos itens: "+travados.join(" e ")+
       " — pendência: pedir quitação/comprovante ou confirmar a regra local com o Luan."+
       (atrasoFaturado ? " Também há "+atrasoFaturado+"." : ""));
     campoTravado.debitoDetalhe = travados.join(" e ");
     campoTravado.atrasoFaturado = atrasoFaturado;
-    return campoTravado;
+    campoTravado.debitosCorte = debitosCorte;
+    return anexarSinais(campoTravado);
   }
   if(/nada consta|sem debitos?|sem pendencias|nao possui debitos|nao ha debitos|nao constam debitos|nao consta debito|debitos vencidos nao|sem faturas vencidas/.test(norm)){
     var campoSem = campoDoc("nao", "medio",
@@ -5027,7 +5392,7 @@ function extrairDebito(linhas, linhasNorm, norm){
       "Fatura indica ausência de débitos."+
       (atrasoFaturado ? " Atenção: há "+atrasoFaturado+" (atraso já cobrado)." : ""));
     campoSem.atrasoFaturado = atrasoFaturado;
-    return campoSem;
+    return anexarSinais(campoSem);
   }
   var forte = /debito em aberto|debitos em aberto|possui debito|faturas? em atraso|conta vencida|pendencia financeira|valor em atraso|debitos anteriores|aviso de corte|suspensao do fornecimento por falta de pagamento/;
   if(forte.test(norm)){
@@ -5035,33 +5400,51 @@ function extrairDebito(linhas, linhasNorm, norm){
       "Sinal de débito/atraso na fatura — trate como débito sem comprovante até confirmar o pagamento.");
     campoForte.debitoDetalhe = "sinal de débito em aberto na fatura";
     campoForte.atrasoFaturado = atrasoFaturado;
-    return campoForte;
+    return anexarSinais(campoForte);
   }
   if(atrasoFaturado){
     /* só juros/multa/atualização (e, se houver, serviço de
        terceiro): não é débito aberto — segue, com atenção */
     var campoAtraso = campoDoc("nao", "medio",
-      trechoD(/juros de mora|multa por atraso|atualizacao monetaria/),
+      trechoD(/juros|multa|atualizacao monetaria|correcao/),
       "Só "+atrasoFaturado+" nos itens: atraso já cobrado nesta conta, sem "+
       "“Conta Mês Anterior” nem parcelamento — não trava sozinho; confirme se não há outra conta vencida."+
       (/debitos? de outros servicos/.test(norm)
         ? " “Débitos de outros serviços” é serviço de terceiro, fora da trava." : ""));
     campoAtraso.atrasoFaturado = atrasoFaturado;
-    return campoAtraso;
+    return anexarSinais(campoAtraso);
+  }
+  if(carimboCorte){
+    /* sinal fraco isolado: não prova débito, pede confirmação */
+    return anexarSinais(campoDoc("nao-sei", "baixo",
+      trechoD(/vamos juntos evitar o corte/),
+      "Carimbo “VAMOS JUNTOS EVITAR O CORTE?” é sinal fraco de débito — confirme se há débito vencido antes de enviar."));
+  }
+  if(religacaoNormal){
+    return anexarSinais(campoDoc("nao-sei", "baixo",
+      trechoD(/religacao normal/),
+      "“Religação Normal” indica corte anterior — confirme se não restou débito do período do corte."));
   }
   if(/debitos? de outros servicos/.test(norm) &&
      !/\bdebito\b|\batraso\b|pendencia/.test(
        norm.replace(/debitos? de outros servicos/g,""))){
     /* item de terceiro na fatura CPFL — não é débito de energia */
-    return campoDoc("nao-sei", "baixo", trechoD(/debitos? de outros servicos/),
-      "“Débitos de outros serviços” é serviço de terceiro, não débito de energia — confirme se há débito de energia aberto.");
+    return anexarSinais(campoDoc("nao-sei", "baixo", trechoD(/debitos? de outros servicos/),
+      "“Débitos de outros serviços” é serviço de terceiro, não débito de energia — confirme se há débito de energia aberto."));
   }
   if(/\bdebito\b|\batraso\b|pendencia/.test(norm)){
-    return campoDoc("nao-sei", "baixo", trechoD(/debito|atraso|pendencia/),
-      "Menção ambígua a débito/atraso (pode ser texto padrão da fatura) — confirme com o cliente/distribuidora.");
+    return anexarSinais(campoDoc("nao-sei", "baixo", trechoD(/debito|atraso|pendencia/),
+      "Menção ambígua a débito/atraso (pode ser texto padrão da fatura) — confirme com o cliente/distribuidora."));
   }
-  return campoDoc("nao-sei", "nao-encontrado", "",
-    "Débito não identificado no texto — confirme se há débito aberto.");
+  if(/consumo \/ kwh|historico de consumo/.test(norm) &&
+     /\btusd\b|energia eletrica|energia ate 120/.test(norm) &&
+     /total a pagar/.test(norm)){
+    /* fatura completa sem reaviso, parcela nem encargos: limpa */
+    return anexarSinais(campoDoc("nao", "medio", "",
+      "Sem reaviso de corte, parcelamento nem encargos de atraso nesta fatura completa — confirme se não há outra conta vencida fora dela."));
+  }
+  return anexarSinais(campoDoc("nao-sei", "nao-encontrado", "",
+    "Débito não identificado no texto — confirme se há débito aberto."));
 }
 
 function extrairData(linhas, linhasNorm, regexRotulo){
@@ -5262,24 +5645,32 @@ function rotuloMesAno(mes, ano){ return MESES_ROTULO[mes-1]+"/"+ano; }
    "SET/2026 119 3,84 31" (kWh, média/dia, dias). */
 function extrairHistoricoDetalhado(linhas, linhasNorm){
   var porChave = {}, ordem = [];
+  function diasValidos(d){
+    /* v8: 0 = pré-ligação; 15–44 aceitos (média×dias confere) */
+    return (d===0 || (d>=15 && d<=44)) ? d : null;
+  }
   function adicionar(mes, ano, kwh, dias, mediaDia){
     if(!(mes>=1 && mes<=12) || !(ano>=2020 && ano<=2035)) return;
-    if(!(kwh>=5 && kwh<=20000)) return;
+    if(!(kwh>=0 && kwh<=20000)) return;
+    if(kwh<5 && diasValidos(dias)===null &&
+       !(mediaDia!==null && mediaDia!==undefined && mediaDia>=0)) return;
     var chave = ano*12+mes;
     if(porChave[chave]){
       /* linha de item pode ter criado o mes sem dias; a linha do
          grafico/tabela com dias/media vence */
-      if((dias || mediaDia) && !porChave[chave].dias){
+      if((dias!==null && dias!==undefined || mediaDia) &&
+         (porChave[chave].dias===null || porChave[chave].dias===undefined)){
         porChave[chave].kwh = Math.round(kwh*10)/10;
-        porChave[chave].dias = (dias>=28 && dias<=33)?dias:null;
-        porChave[chave].mediaDia = (mediaDia>0 && mediaDia<100)?mediaDia:null;
+        porChave[chave].dias = diasValidos(dias);
+        porChave[chave].mediaDia = (mediaDia>=0 && mediaDia<100)?mediaDia:null;
       }
       return;
     }
     porChave[chave] = {chave:chave, mes:mes, ano:ano,
       rotulo:rotuloMesAno(mes,ano), kwh:Math.round(kwh*10)/10,
-      dias:(dias>=28 && dias<=33)?dias:null,
-      mediaDia:(mediaDia>0 && mediaDia<100)?mediaDia:null};
+      dias:diasValidos(dias),
+      mediaDia:(mediaDia!==null && mediaDia!==undefined &&
+        mediaDia>=0 && mediaDia<100)?mediaDia:null};
     ordem.push(chave);
   }
   for(var i=0;i<linhasNorm.length;i++){
@@ -5309,17 +5700,17 @@ function extrairHistoricoDetalhado(linhas, linhasNorm){
       var antes = ln.slice(Math.max(0,x.indice-4), x.indice);
       var depois = ln.slice(x.fim, x.fim+3);
       if(/r\$\s*$/.test(antes) || /^\s*%/.test(depois)) return false;
-      return x.valor>0 && x.valor<=20000;
+      return x.valor>=0 && x.valor<=20000;
     });
     if(!nums.length) continue;
     var kwh = null, dias = null, mediaDia = null;
     if(nums.length>=3 && /[.,]/.test(nums[1].token) &&
-       nums[1].valor>0 && nums[1].valor<100 &&
-       nums[2].valor>=28 && nums[2].valor<=33){
-      /* Cemig: kWh, média kWh/dia, dias */
+       nums[1].valor>=0 && nums[1].valor<100 &&
+       (nums[2].valor===0 || (nums[2].valor>=15 && nums[2].valor<=44))){
+      /* Cemig: kWh, média kWh/dia, dias (0 dias = pré-ligação) */
       kwh = nums[0].valor; mediaDia = nums[1].valor; dias = nums[2].valor;
-    } else if(nums.length>=2 && nums[nums.length-1].valor>=28 &&
-              nums[nums.length-1].valor<=33 && nums[0].valor>=10){
+    } else if(nums.length>=2 && nums[nums.length-1].valor>=15 &&
+              nums[nums.length-1].valor<=44 && nums[0].valor>=10){
       kwh = nums[0].valor; dias = nums[nums.length-1].valor;
       if(nums.length>=3 && /[.,]/.test(nums[1].token) && nums[1].valor<100){
         mediaDia = nums[1].valor;
@@ -5371,16 +5762,25 @@ function extrairHistoricoDetalhado(linhas, linhasNorm){
 function extrairItensFatura(linhas, linhasNorm){
   var itens = [];
   var TIPOS = [
-    ["parcela", /parcela\s+art/, "Parcela Art. 321/323"],
+    ["parcela", /parcela\s+art|\bparcela\s+0*\d{1,4}\s*\/\s*0*\d{1,4}\b/, "Parcela / parcelamento"],
     ["contaMesAnterior", /conta mes anterior/, "Conta Mês Anterior"],
+    ["bandeiraJaIncluido", /bandeira[^a-z]{0,30}ja incluido|ja incluido no valor a pagar/, "Bandeira — já incluído no valor a pagar (informativo)"],
+    ["gdScee", /energia scee/, "Energia SCEE s/ ICMS (GD)"],
+    ["gdCompensada", /energia compensada gd|compensada gd\s*i\b/, "Energia compensada GD I"],
+    ["creditoSubvencao", /credito subvencao/, "Crédito Subvenção Tarifária"],
+    ["subvencao", /subvencao tarifaria/, "Subvenção Tarifária"],
+    ["religacao", /religacao normal/, "Religação Normal"],
+    ["energiaFaixa120", /energia ate 120|consumo 0 a 120/, "Energia até 120 kWh (faixa social)"],
+    ["energiaAcima120", /energia acima de 12[01]|consumo maior a 120/, "Energia acima de 120/121 kWh (faixa social)"],
     ["cde", /cde|escassez hidrica/, "CDE / Escassez Hídrica"],
     ["tusd", /\btusd\b/, "Consumo TUSD (uso do sistema)"],
     ["te", /consumo\s*-\s*te\b|\bte\b[^a-z]{0,12}kwh|energia eletrica[^a-z]{0,20}kwh/, "Consumo TE (energia)"],
     ["bandeira", /adicional de bandeira|bandeira (amarela|vermelha|verde)/, "Bandeira tarifária"],
-    ["iluminacao", /iluminacao publica|custeio[^a-z]{0,30}publica|contribuicao[^a-z]{0,30}iluminacao/, "Contribuição de iluminação pública"],
+    ["iluminacao", /iluminacao publica|ilum\.?[^a-z]{0,8}publica|custeio[^a-z]{0,30}publica|contribuicao[^a-z]{0,30}iluminacao|contrib\.?[^a-z]{0,14}ilum/, "Contribuição de iluminação pública"],
     ["multa", /\bmulta\b/, "Multa por atraso"],
     ["juros", /\bjuros\b/, "Juros de mora"],
     ["atualizacao", /atualizacao monetaria/, "Atualização monetária"],
+    ["correcao", /correcao (ipca|igpm|monetaria)/, "Correção monetária (IPCA/IGPM)"],
     ["outrosServicos", /debitos de outros servicos|outros servicos/, "Débitos de outros serviços"],
     ["disponibilidade", /custo de disponibilidade/, "Custo de disponibilidade"],
     ["desconto", /desconto social|tarifa social|beneficio social/, "Desconto/benefício"]
@@ -5406,16 +5806,31 @@ function extrairItensFatura(linhas, linhasNorm){
       return /^\d{1,3}(?:\.\d{3})*,\d{2}$/.test(x.token) || /^\d+\.\d{2}$/.test(x.token);
     }).map(function(x){ return x.valor; });
     var quantidade = null, tarifa = null;
-    var mQtd = ln.match(/\bkwh\s+(\d+(?:[.,]\d+)?)\b/) ||
-      ln.match(/(\d+(?:[.,]\d+)?)\s*kwh\b/);
+    var mAntesKwh = ln.match(/(?:^|[^0-9\/])(\d+(?:[.,]\d+)?)\s*kwh\b/);
+    var mDepoisKwh = ln.match(/\bkwh\s+(\d+(?:[.,]\d+)?)\b/);
+    /* Cemig: "51 kWh 59,12" quantidade antes; CPFL tabela:
+       "DEZ/26 kWh 206,0000" quantidade depois do rótulo */
+    var mQtd = (mAntesKwh && !/\(tusd\)|\(te\)|\[kwh\]/.test(ln))
+      ? mAntesKwh : (mDepoisKwh || mAntesKwh);
     if(mQtd){
       var q = parseNumeroBR(mQtd[1]);
-      if(q>=5 && q<=20000 && !/0 a 120|maior a 120/.test(ln)) quantidade = q;
-      if(/0 a 120|maior a 120/.test(ln)){
-        var numsFaixa = nums.filter(function(x){
-          return /[.,]/.test(x.token) && x.valor>=5 && x.valor<=20000;
-        });
-        if(numsFaixa.length) quantidade = numsFaixa[0].valor;
+      var ehFaixaOuGD = /0 a 120|maior a 120|ate 120|acima de 12[01]|scee|compensada gd/.test(ln);
+      if(q>=5 && q<=20000 && !ehFaixaOuGD) quantidade = q;
+      if(ehFaixaOuGD){
+        if(/\(tusd\)|\(te\)|\[kwh\]\s*(tusd|te)/.test(ln)){
+          /* CPFL: rótulo traz o limite (120); quantidade faturada
+             vem depois — fora limite, percentual e tarifa longa */
+          var numsFaixa = nums.filter(function(x){
+            var depoisX = ln.slice(x.fim, x.fim+3);
+            return x.valor>=5 && x.valor<=20000 &&
+              !/^(120|121)$/.test(x.token) && !/^\s*%/.test(depoisX) &&
+              !/[.,]\d{3,}/.test(x.token);
+          });
+          if(numsFaixa.length) quantidade = numsFaixa[0].valor;
+        } else if(q>=5 && q<=20000){
+          /* Cemig/GD: "Energia até 120 120 kWh", "SCEE 196 kWh" */
+          quantidade = q;
+        }
       }
     }
     if(quantidade!==null){
@@ -5439,27 +5854,50 @@ function extrairItensFatura(linhas, linhasNorm){
         valor = doisDecimais[doisDecimais.length-1];
       }
     }
-    if(tipo[0]==="desconto" && valor===null) continue;
+    /* v8: compensação GD e crédito de subvenção são negativos */
+    if(valor!==null && valor>0 &&
+       (tipo[0]==="gdCompensada" || tipo[0]==="creditoSubvencao" ||
+        /-\s*[\d.]+,\d{2}\s*$/.test(ln))){
+      valor = -valor;
+    }
+    if(tipo[0]==="desconto" && (valor===null ||
+       /fatura com reducao|aviso importante|reducao de r\$|criada pela lei/.test(ln))) continue;
     if(valor===null && quantidade===null) continue;
     var descricao = tipo[2];
     var detalhe = "";
-    var mParcelaItem = ln.match(/parcela\s+art\.?\s*32[13]\s*\/\s*32[13]\s*(\d{1,4})\s*\/\s*(\d{1,4})/);
-    if(mParcelaItem) descricao += " "+mParcelaItem[1]+"/"+mParcelaItem[2];
+    var mParcelaItem = ln.match(/parcela\s+art\.?\s*32[13]\s*\/\s*32[13]\s*(\d{1,4})\s*\/\s*(\d{1,4})/) ||
+      ln.match(/\bparcela\s+(0*\d{1,4})\s*\/\s*(0*\d{1,4})\b/);
+    if(mParcelaItem){
+      descricao = /art/.test(ln)
+        ? "Parcela Art. 321/323 "+mParcelaItem[1]+"/"+mParcelaItem[2]
+        : "Parcela "+mParcelaItem[1]+"/"+mParcelaItem[2];
+    }
     var mMesItem = ln.match(new RegExp(RE_MES.source+"\\s*[\\/ ]\\s*(\\d{2,4})"));
     if(mMesItem && tipo[0]!=="tusd" && tipo[0]!=="te"){
       detalhe = "ref. "+mMesItem[1].toUpperCase()+"/"+mMesItem[2];
     }
     var mCor = ln.match(/bandeira\s+(amarela|vermelha(?:\s*(?:i|ii|1|2))?|verde)/);
     if(mCor) descricao = "Bandeira "+mCor[1];
-    if(/0 a 120/.test(ln)) detalhe = "faixa 0 a 120 kWh";
-    if(/maior a 120|acima de 120/.test(ln)) detalhe = "faixa maior que 120 kWh";
+    if(/0 a 120|ate 120/.test(ln)) detalhe = "faixa até 120 kWh";
+    if(/maior a 120|acima de 120/.test(ln)) detalhe = "faixa acima de 120 kWh";
+    if(/acima de 121/.test(ln)) detalhe = "faixa acima de 121 kWh";
+    if(/100[.,]00\s*%/.test(ln)) detalhe = (detalhe?detalhe+" · ":"")+"100,00% (Baixa Renda)";
+    if(tipo[0]==="gdScee" || tipo[0]==="gdCompensada"){
+      detalhe = "geração própria GD/SCEE — ICMS 0% desta linha não é o ICMS da UC";
+    }
+    if(tipo[0]==="bandeiraJaIncluido"){
+      detalhe = "informativo, fora da soma dos itens";
+    }
+    if(tipo[0]==="religacao"){
+      detalhe = "sinal de corte anterior";
+    }
     if(tipo[0]==="cde" && valoresRS.length>1){
       detalhe = "TUSD "+fmtMoedaDic(valoresRS[0])+" · TE "+fmtMoedaDic(valoresRS[1])+
         " (informativo, fora da soma)";
     }
     itens.push({tipo:tipo[0], descricao:descricao, detalhe:detalhe,
       quantidade:quantidade, tarifa:tarifa, valor:valor,
-      informativo:tipo[0]==="cde"});
+      informativo:tipo[0]==="cde" || tipo[0]==="bandeiraJaIncluido"});
   }
   return itens;
 }
@@ -5502,6 +5940,25 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   var distId = camposDoc.distribuidora ? camposDoc.distribuidora.valor : "";
   var dic = dicionarioVazio(distId);
   var C = dic.campos;
+  /* v8: sinais que viram julgamentos/avisos (54 campos intactos) */
+  var gdDic = detectarGD(linhas, linhasNorm, norm);
+  var reclassDic = detectarReclassificacao(linhas, linhasNorm, norm);
+  var debitoDic = camposDoc.debito || {};
+  dic.sinaisV8 = {
+    gd:gdDic.detectada ? gdDic : null,
+    reclassificado:reclassDic.detectada,
+    reimpressao:/reimpressao|notificacao de debito/.test(norm),
+    suspensaoConsumada:debitoDic.suspensaoConsumada || null,
+    religacaoNormal:!!debitoDic.religacaoNormal || /religacao normal/.test(norm),
+    casaFechada:!!debitoDic.casaFechada || /casa fechada|liberar acesso ao medidor/.test(norm),
+    carimboCorte:!!debitoDic.carimboCorte || /vamos juntos evitar o corte/.test(norm),
+    rasura:/rasurad|rasura|mono[.…]{2,}sico|bi[.…]{2,}sico|classe[^a-z]{0,30}ilegivel/.test(norm)
+  };
+  if(dic.sinaisV8.reimpressao && dic.modelo==="cemig"){
+    dic.modeloNome = "Cemig reimpressão (variante P&B/PDF “REIMPRESSÃO”, sem origem de leitura, com NOTIFICAÇÃO DE DÉBITO(S))";
+  } else if(dic.sinaisV8.reimpressao){
+    dic.modeloNome += " · reimpressão";
+  }
   function trechoDic(re){
     for(var i=0;i<linhasNorm.length;i++) if(re.test(linhasNorm[i])) return linhas[i].trim();
     return "";
@@ -5608,7 +6065,8 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   }
   var totalDicNum = null, totalDicConf = "medio", totalDicNota = "";
   for(var tt=0;tt<linhasNorm.length;tt++){
-    if(/total a pagar|valor a pagar|total da fatura/.test(linhasNorm[tt])){
+    if(/total a pagar|valor a pagar|total da fatura/.test(linhasNorm[tt]) &&
+       !/ja incluido/.test(linhasNorm[tt])){
       var mTotalDic = linhas[tt].match(/r\$\s*(-?[\d.]+,\d{2})/i) ||
         linhas[tt].match(/(-?[\d.]+,\d{2})\s*$/);
       if(!mTotalDic && linhas[tt+1]){
@@ -5827,13 +6285,19 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   if(dLeituraAnterior) C.dataLeituraAnterior = campoDic(dLeituraAnterior, "medio", "Data da leitura anterior.");
   if(dProxima) C.dataProximaLeitura = campoDic(dProxima, "medio", "Data prevista da próxima leitura.");
   var mOrigem = norm.match(/origem da leitura\s*:?\s*(lida|estimada|media|informada)/) ||
-    norm.match(/leitura (estimada|lida)\b/);
+    norm.match(/leitura (estimada|lida)\b/) ||
+    (/faturamento pela media/.test(norm) ? [null,"estimada"] : null);
   if(mOrigem){
     C.origemLeitura = campoDic(
-      mOrigem[1].charAt(0).toUpperCase()+mOrigem[1].slice(1), "medio",
+      mOrigem[1]==="estimada" && /faturamento pela media/.test(norm)
+        ? "Estimada (faturamento pela média)"
+        : mOrigem[1].charAt(0).toUpperCase()+mOrigem[1].slice(1), "medio",
       /estimada|media/.test(mOrigem[1])
         ? "Leitura estimada/média — consumo do mês pode não refletir o uso real."
         : "Leitura realizada no medidor.");
+  } else if(dic.sinaisV8 && dic.sinaisV8.reimpressao){
+    C.origemLeitura = campoDic("Não consta na reimpressão", "medio",
+      "Layout de reimpressão Cemig não traz origem da leitura — não é leitura faltante; confira pela foto original se a origem decidir o caso.");
   }
   var consumoMesValor = fontesMes.valor;
   if((consumoMesValor===null || consumoMesValor===undefined) &&
@@ -5895,7 +6359,33 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
         kwh:v, dias:null, mediaDia:null};
     });
   }
-  if(dic.historico.length && !C.diasFaturamento.valor && dic.historico[0].dias){
+  /* v8 GD: consumo bruto (histórico/medição) separado do faturado */
+  if(dic.sinaisV8 && dic.sinaisV8.gd){
+    var gdSinal = dic.sinaisV8.gd;
+    var itemEnergiaGD = dic.itens.filter(function(it){
+      return (it.tipo==="te" || it.tipo==="tusd") &&
+        it.quantidade!==null && it.quantidade!==undefined;
+    })[0];
+    var brutoGD = dic.historico.length ? dic.historico[0].kwh
+      : (leituraAnt!==null && leituraAtu!==null && leituraAtu>leituraAnt
+          ? (leituraAtu-leituraAnt)*(constante||1) : null);
+    var faturadoGD = itemEnergiaGD ? itemEnergiaGD.quantidade
+      : (fontesMes.te!==null && fontesMes.te!==undefined ? fontesMes.te : null);
+    gdSinal.consumoBruto = brutoGD;
+    gdSinal.consumoFaturado = faturadoGD;
+    if(brutoGD!==null && brutoGD!==undefined){
+      C.consumoMes = campoDic(fmtInt(brutoGD)+" kWh (bruto)", "medio",
+        "UC com GD/SCEE: consumo bruto do mês (histórico/medição) "+
+        fmtInt(brutoGD)+" kWh"+
+        (faturadoGD!==null && faturadoGD!==undefined
+          ? "; faturado após compensação "+fmtInt(faturadoGD)+
+            " kWh. A média usa o histórico bruto até o Luan confirmar a base."
+          : "."),
+        brutoGD);
+    }
+  }
+  if(dic.historico.length && !C.diasFaturamento.valor &&
+     dic.historico[0].dias!==null && dic.historico[0].dias!==undefined){
     C.diasFaturamento = campoDic(dic.historico[0].dias+" dias", "medio",
       "Dias do período do mês atual (histórico).", dic.historico[0].dias);
   }
@@ -5907,12 +6397,31 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   }
 
   /* ----- Débitos e avisos ----- */
-  var mReaviso = norm.match(/debitos que sujeitam ao corte[^0-9]{0,90}(\d{2}\/\d{4})\s+([\d.]+,\d{2})(?:\s+(\d{2}\/\d{2}\/\d{4}))?/);
-  if(mReaviso){
-    dic.debitos.push({tipo:"reaviso-corte",
-      descricao:"Débito sujeito a corte de "+mReaviso[1],
-      valor:parseNumeroBR(mReaviso[2]),
-      previsaoCorte:mReaviso[3]||""});
+  var debitosCorteDic = (camposDoc.debito && camposDoc.debito.debitosCorte) || [];
+  if(debitosCorteDic.length){
+    debitosCorteDic.forEach(function(d){
+      dic.debitos.push({tipo:"reaviso-corte",
+        descricao:"Débito sujeito a corte de "+d.mes,
+        valor:parseNumeroBR(d.valor),
+        previsaoCorte:/imediata/i.test(d.previsao||"") ? "Imediata" : (d.previsao||"")});
+    });
+  } else {
+    var mReaviso = norm.match(/debitos que sujeitam ao corte[^0-9]{0,90}(\d{2}\/\d{4})\s+([\d.]+,\d{2})(?:\s+(\d{2}\/\d{2}\/\d{4}|imediata))?/);
+    if(mReaviso){
+      dic.debitos.push({tipo:"reaviso-corte",
+        descricao:"Débito sujeito a corte de "+mReaviso[1],
+        valor:parseNumeroBR(mReaviso[2]),
+        previsaoCorte:/imediata/i.test(mReaviso[3]||"") ? "Imediata" : (mReaviso[3]||"")});
+    }
+  }
+  if(dic.sinaisV8 && dic.sinaisV8.suspensaoConsumada){
+    var suspDic = dic.sinaisV8.suspensaoConsumada;
+    dic.debitos.push({tipo:"suspensao-consumada",
+      descricao:"Suspensão consumada / rescisão contratual (Art. 140)",
+      valor:null,
+      previsaoCorte:suspDic.dataZerada
+        ? "data zerada 00/00/0000 na fatura (aviso válido sem data)"
+        : (suspDic.dataRescisao || "")});
   }
   dic.itens.forEach(function(it){
     if(it.tipo==="parcela" || it.tipo==="contaMesAnterior"){
@@ -5931,7 +6440,29 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
       "Aviso de débito com previsão/sujeição a corte."],
     [/contingencia/, "Nota emitida em contingência."],
     [/ibs[^a-z]{0,30}cbs|lc 214/,
-      "Valores simulados de IBS/CBS sem cobrança (reforma tributária)."]
+      "Valores simulados de IBS/CBS sem cobrança (reforma tributária)."],
+    [/energia scee|energia compensada gd|saldo atual de geracao|sistema de compensacao/,
+      "Detector GD/SCEE: UC com geração própria — confirmar adesão e base da média (INCERTO)."],
+    [/reclassificad[^a-z]{0,60}baixa renda/,
+      "Reclassificação Baixa Renda → Residencial: benefício decide-se por classe + itens; carência a confirmar (INCERTO)."],
+    [/fatura com reducao[^a-z]{0,60}desconto social|energia ate 120/,
+      "Desconto Social Lei 15.235/2025 (cabeçalho/faixas até 120 + acima de 120/121)."],
+    [/reducao de r\$[^a-z]{0,80}tarifa social/,
+      "Tarifa Social com redução em R$ no aviso (Lei nº 10.438) — benefício ativo."],
+    [/subvencao tarifaria/,
+      "Baixa Renda com subvenção tarifária/crédito negativo."],
+    [/regularize o motivo da suspensao|rescisao contratual/,
+      "Suspensão consumada/rescisão (Art. 140) — pendência citando a data (ou data zerada)."],
+    [/religacao normal/,
+      "Religação Normal: sinal de corte anterior."],
+    [/vamos juntos evitar o corte/,
+      "Carimbo “VAMOS JUNTOS EVITAR O CORTE?” — sinal de débito no quadro de avisos."],
+    [/casa fechada|liberar acesso ao medidor/,
+      "Casa fechada/liberar acesso ao medidor — leitura pode ter sido estimada."],
+    [/reimpressao|notificacao de debito/,
+      "Layout de reimpressão (Cemig P&B/PDF): sem origem de leitura, com NOTIFICAÇÃO DE DÉBITO(S)."],
+    [/bandeira[^a-z]{0,30}ja incluido/,
+      "Bandeira já incluído no valor a pagar: informativo, fora da soma dos itens."]
   ];
   AVISOS_TIPOS.forEach(function(av){
     if(av[0].test(norm) && dic.avisos.indexOf(av[1])<0) dic.avisos.push(av[1]);
@@ -5952,7 +6483,7 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
      texto de pagamento fora do impresso são o sinal. Nunca
      limpa débito; limite declarado na nota. */
   var sinalManuscrito = "";
-  var mPgPix = norm.match(/\bpg\.?\s*(?:via\s*)?pix\b|\bpago\s+via\s+pix\b|\bpaguei\b/);
+  var mPgPix = norm.match(/\bpg\.?\s*(?:via\s*)?pix\b|\bpago\s+(?:via\s+)?pix\b|\bpaguei\b|\bpg\s+\d{1,2}\/\d{1,2}\b[^\n]{0,20}pix/);
   if(mPgPix) sinalManuscrito = "texto de pagamento anotado (“"+mPgPix[0]+"”)";
   var mDataImpossivel = norm.match(/\b(3[01]|[12]\d|0?[1-9])\/(0?[1-9]|1[0-2])\/(20\d{2})\b/g);
   if(mDataImpossivel){
@@ -6014,14 +6545,20 @@ function finalizarDicionario(dic, ctx){
       "Faltam leituras anterior/atual ou consumo do mês nesta leitura.");
   }
   /* média kWh/dia × dias = kWh (tabela Cemig) */
-  var comMedia = dic.historico.filter(function(h){ return h.mediaDia && h.dias; });
+  var comMedia = dic.historico.filter(function(h){
+    return h.mediaDia!==null && h.mediaDia!==undefined &&
+      h.dias!==null && h.dias!==undefined && h.dias>0;
+  });
   if(comMedia.length){
+    /* v8: média/dia truncada (±0,3 kWh) e dias 15–44 aceitos
+       quando média×dias fecha dentro do truncamento */
     var divergentesMedia = comMedia.filter(function(h){
-      return Math.abs(h.mediaDia*h.dias-h.kwh)>2;
+      var produto = h.mediaDia*h.dias;
+      return h.kwh < produto-0.35 || h.kwh > produto+h.dias*0.01+0.35;
     });
     if(!divergentesMedia.length){
       conferir("Média kWh/dia × dias", "ok",
-        comMedia.length+" mês(es) conferem (ex.: "+comMedia[0].rotulo+" "+
+        comMedia.length+" mês(es) conferem com média/dia truncada (±0,3 kWh; dias de faturamento 15–44 aceitos) (ex.: "+comMedia[0].rotulo+" "+
         fmt1(comMedia[0].mediaDia)+" × "+comMedia[0].dias+" = "+
         fmtInt(comMedia[0].mediaDia*comMedia[0].dias)+" ≈ "+fmtInt(comMedia[0].kwh)+" kWh).");
     } else {
@@ -6032,9 +6569,31 @@ function finalizarDicionario(dic, ctx){
         }).join("; ")+" — confira os valores do histórico.");
     }
   }
+  /* v8 GD: bruto = faturado + compensado */
+  var sinaisFin = dic.sinaisV8 || {};
+  if(sinaisFin.gd && sinaisFin.gd.consumoBruto!==null &&
+     sinaisFin.gd.consumoBruto!==undefined){
+    var itemComp = dic.itens.filter(function(it){
+      return it.tipo==="gdCompensada" && it.quantidade;
+    })[0];
+    var faturadoFin = sinaisFin.gd.consumoFaturado;
+    if(itemComp && faturadoFin!==null && faturadoFin!==undefined &&
+       Math.abs(faturadoFin+itemComp.quantidade-sinaisFin.gd.consumoBruto)<=1){
+      conferir("GD: bruto = faturado + compensado", "ok",
+        "Faturado "+fmtInt(faturadoFin)+" + compensado GD "+
+        fmtInt(itemComp.quantidade)+" = bruto "+fmtInt(sinaisFin.gd.consumoBruto)+
+        " kWh (histórico/medição). ICMS da UC vem da linha de energia, nunca das linhas GD (0%).");
+    } else {
+      conferir("GD: bruto × faturado", "ok",
+        "Consumo bruto "+fmtInt(sinaisFin.gd.consumoBruto)+" kWh"+
+        (faturadoFin!==null && faturadoFin!==undefined
+          ? " × faturado após compensação "+fmtInt(faturadoFin)+" kWh" : "")+
+        " — média pelo histórico bruto até o Luan confirmar a base.");
+    }
+  }
   /* TUSD = TE = consumo = medidor */
   var fontes = dic._fontesMes;
-  if(fontes && fontes.concordantes>=2){
+  if(fontes && fontes.concordantes>=2 && !sinaisFin.gd){
     if(!fontes.divergente){
       conferir("TUSD = TE = medidor", "ok",
         "Quantidade TUSD"+(fontes.tusd!==null?" "+fmtInt(fontes.tusd):"")+
@@ -6059,7 +6618,9 @@ function finalizarDicionario(dic, ctx){
     if(Math.abs(somaItens-C.totalPagarDic.numero)<=0.02){
       conferir("Soma dos itens = total", "ok",
         itensComValor.length+" itens somam "+fmtMoedaDic(somaItens)+
-        ", igual ao total a pagar — dígitos validados.");
+        ", igual ao total a pagar — dígitos validados"+
+        (dic.itens.some(function(it){ return it.tipo==="bandeiraJaIncluido"; })
+          ? " (“Bandeira - Já Incluído” fora da soma)" : "")+".");
     } else {
       conferir("Soma dos itens = total", "diverge",
         itensComValor.length+" itens somam "+fmtMoedaDic(somaItens)+
@@ -6105,10 +6666,11 @@ function finalizarDicionario(dic, ctx){
         valor = C[par[0]+"Valor"].numero;
     if(base!==null && aliq!==null && valor!==null){
       var esperado = base*aliq/100;
-      if(Math.abs(esperado-valor)<=Math.max(0.05, valor*0.01)){
+      /* v8: ICMS/tributo truncado por item (±R$ 0,01/item) */
+      if(Math.abs(esperado-valor)<=0.02){
         conferir(par[1]+" base × alíquota", "ok",
           fmtMoedaDic(base)+" × "+fmt1(aliq)+"% = "+fmtMoedaDic(esperado)+
-          " ≈ "+fmtMoedaDic(valor)+".");
+          " ≈ "+fmtMoedaDic(valor)+" (truncamento por item ±R$ 0,01).");
       } else {
         conferir(par[1]+" base × alíquota", "diverge",
           fmtMoedaDic(base)+" × "+fmt1(aliq)+"% = "+fmtMoedaDic(esperado)+
@@ -6206,8 +6768,58 @@ function finalizarDicionario(dic, ctx){
         ": só muda o veredito se for menor que "+fmtInt(Math.ceil(x))+" kWh.";
     }
   }
+  /* v8 histórico curto / pré-ligação com sensibilidade */
+  if(hist.length && desconto!==null){
+    var janela12 = hist.slice(0,12);
+    var preLig = janela12.filter(function(h){ return h.dias===0; });
+    var faturados = janela12.filter(function(h){ return h.dias!==0; });
+    var somaFaturados = faturados.reduce(function(a,h){ return a+h.kwh; },0);
+    var somaJanela = janela12.reduce(function(a,h){ return a+h.kwh; },0);
+    var mesesFaltantesHC = Math.max(0, 12-faturados.length);
+    var brutoMinHC = minimo+desconto;
+    var xTotalHC = 12*brutoMinHC-somaFaturados;
+    var mediaComHC = somaJanela/12-desconto;
+    var mediaSemHC = faturados.length
+      ? somaFaturados/faturados.length-desconto : null;
+    var truncadoHC = faturados.length<10;
+    var cenariosDivergemHC = preLig.length>0 && mediaSemHC!==null &&
+      ((mediaComHC>=minimo) !== (mediaSemHC>=minimo));
+    if(truncadoHC || preLig.length){
+      julg.historicoCurto = {
+        truncado:truncadoHC,
+        cenariosDivergem:cenariosDivergemHC,
+        mesesFaturados:faturados.length,
+        mesesPreLigacao:preLig.length,
+        mesesFaltantes:mesesFaltantesHC,
+        somaAtual:somaFaturados,
+        brutoMinimo:brutoMinHC,
+        xPorMes:mesesFaltantesHC>0
+          ? Math.ceil((xTotalHC/mesesFaltantesHC)*10)/10 : null,
+        mediaComLiquida:preLig.length ? mediaComHC : null,
+        mediaSemLiquida:mediaSemHC
+      };
+      if(C.historicoResumo.valor){
+        C.historicoResumo.nota += " Sensibilidade de histórico curto: "+
+          faturados.length+" mês(es) faturado(s)"+
+          (preLig.length ? ", "+preLig.length+" pré-ligação (0 dias)" : "")+
+          (mesesFaltantesHC>0
+            ? "; faltantes precisariam de média ≥ "+
+              fmt1Arredonda(Math.max(0,xTotalHC/mesesFaltantesHC))+
+              " kWh/mês para fechar 12m (nunca completar com zero)"
+            : "")+".";
+      }
+    }
+  }
   julg.contingencia = /^Sim/.test(C.contingencia.valor||"");
   julg.anotacaoManuscrita = /^Possível/.test(C.anotacaoManuscrita.valor||"");
+  var sinaisJulg = dic.sinaisV8 || {};
+  julg.gd = sinaisJulg.gd || null;
+  julg.reclassificado = !!sinaisJulg.reclassificado;
+  julg.reimpressao = !!sinaisJulg.reimpressao;
+  julg.suspensaoConsumada = sinaisJulg.suspensaoConsumada || null;
+  julg.religacaoNormal = !!sinaisJulg.religacaoNormal;
+  julg.rasura = !!sinaisJulg.rasura;
+  julg.casaFechada = !!sinaisJulg.casaFechada;
   dic.julgamentos = julg;
 
   /* ----- completude ----- */
@@ -6454,6 +7066,22 @@ function mesclarParse(resultados){
   });
   dicMesclado.historico.sort(function(a,b){ return b.chave-a.chave; });
   dicMesclado.historico = dicMesclado.historico.slice(0,13);
+  /* v8: união dos sinais entre fotos da mesma conta */
+  dicMesclado.sinaisV8 = {gd:null, reclassificado:false, reimpressao:false,
+    suspensaoConsumada:null, religacaoNormal:false, casaFechada:false,
+    carimboCorte:false, rasura:false};
+  contas.forEach(function(r){
+    var sv = r.dicionario && r.dicionario.sinaisV8;
+    if(!sv) return;
+    if(sv.gd && !dicMesclado.sinaisV8.gd) dicMesclado.sinaisV8.gd = sv.gd;
+    ["reclassificado","reimpressao","religacaoNormal","casaFechada",
+     "carimboCorte","rasura"].forEach(function(k){
+      if(sv[k]) dicMesclado.sinaisV8[k] = true;
+    });
+    if(sv.suspensaoConsumada && !dicMesclado.sinaisV8.suspensaoConsumada){
+      dicMesclado.sinaisV8.suspensaoConsumada = sv.suspensaoConsumada;
+    }
+  });
   /* espelho do cliente mesclado nos campos do dicionário */
   Object.keys(cliente).forEach(function(k){
     if(cliente[k] && cliente[k].valor && dicMesclado.campos[k]){
@@ -6712,7 +7340,23 @@ function fundirTentativas(resultados){
     dicFundido.avisos = tentativaDic.parse.dicionario.avisos || [];
     dicFundido._fontesMes = tentativaDic.parse.dicionario._fontesMes;
     dicFundido._notaChave = tentativaDic.parse.dicionario._notaChave;
+    dicFundido.sinaisV8 = tentativaDic.parse.dicionario.sinaisV8 || null;
   }
+  uteis.forEach(function(r){
+    var svF = r.parse.dicionario && r.parse.dicionario.sinaisV8;
+    if(!svF) return;
+    if(!dicFundido.sinaisV8) dicFundido.sinaisV8 = svF;
+    else {
+      if(svF.gd && !dicFundido.sinaisV8.gd) dicFundido.sinaisV8.gd = svF.gd;
+      ["reclassificado","reimpressao","religacaoNormal","casaFechada",
+       "carimboCorte","rasura"].forEach(function(k){
+        if(svF[k]) dicFundido.sinaisV8[k] = true;
+      });
+      if(svF.suspensaoConsumada && !dicFundido.sinaisV8.suspensaoConsumada){
+        dicFundido.sinaisV8.suspensaoConsumada = svF.suspensaoConsumada;
+      }
+    }
+  });
   Object.keys(dicFundido.campos).forEach(function(k){
     var votadoDic = votar(function(p){
       return p.dicionario ? p.dicionario.campos[k] : null;
@@ -8919,12 +9563,22 @@ function estadoDaRevisao(){
   novo.documento = documento==="nao-sei" ? "" : documento;
   var assinatura = $("rev-assinatura").value;
   novo.assinatura = assinatura==="nao-sei" ? "" : assinatura;
-  /* julgamentos da v7 vindos do dicionário da leitura */
+  /* julgamentos da v7/v8 vindos do dicionário da leitura */
   var julgDic = docResultado && docResultado.dicionario
     ? docResultado.dicionario.julgamentos : null;
   novo.mesFaltante = julgDic && julgDic.mesFaltante ? julgDic.mesFaltante : null;
   novo.contingencia = !!(julgDic && julgDic.contingencia);
   novo.anotacaoManuscrita = !!(julgDic && julgDic.anotacaoManuscrita);
+  novo.gdDetalhe = (julgDic && julgDic.gd && novo.geracaoPropria==="sim")
+    ? julgDic.gd : null;
+  novo.reclassificado = !!(julgDic && julgDic.reclassificado);
+  novo.historicoCurto = julgDic && julgDic.historicoCurto
+    ? julgDic.historicoCurto : null;
+  novo.suspensaoConsumada = julgDic && julgDic.suspensaoConsumada
+    ? julgDic.suspensaoConsumada : null;
+  novo.religacaoNormal = !!(julgDic && julgDic.religacaoNormal);
+  novo.rasura = !!(julgDic && julgDic.rasura);
+  novo.casaFechada = !!(julgDic && julgDic.casaFechada);
   novo.operator = operador;
   novo.code = codigo;
   novo._distAmbigua = ambigua;
@@ -9822,15 +10476,667 @@ function rodarTesteExtrator(){
   function campoDic05Contingencia(dic){
     return campoDicOk(dic,"contingencia","Sim — emitida em contingência");
   }
+  /* ----- v8: réplicas sintéticas C12–C56 + C06–C10 + kit A–D
+     + escada de degradação N1–N7. Titulares fictícios; layout e
+     valores dos casos reais do treinamento de 17/12/2026. ----- */
+  function estadoDoParse(parse, extra){
+    var julg = parse.dicionario ? parse.dicionario.julgamentos : {};
+    var base = casoBase({
+      distributor:parse.campos.distribuidora.valor,
+      connection:parse.campos.ligacao.valor,
+      consumos:(parse.campos.consumos.valor||[]).join(", "),
+      group:parse.campos.grupo.valor,
+      tarifaSocial:parse.campos.tarifaSocial.valor==="sim"?"sim":"nao",
+      tarifaBranca:parse.campos.tarifaBranca.valor==="sim"?"sim":"nao",
+      energiaReativa:parse.campos.energiaReativa.valor==="sim"?"sim":"nao",
+      geracaoPropria:parse.campos.geracaoPropria.valor==="sim"?"sim":"nao",
+      descontosDetectados:parse.descontos, descontosVerificados:true,
+      icms:parse.campos.icms.valor===null||parse.campos.icms.valor===undefined
+        ? "" : String(parse.campos.icms.valor),
+      debito:parse.campos.debito.valor,
+      debitoDetalhe:parse.campos.debito.debitoDetalhe||"",
+      atrasoFaturado:parse.campos.debito.atrasoFaturado||"",
+      mesFaltante:julg.mesFaltante||null,
+      contingencia:!!julg.contingencia,
+      anotacaoManuscrita:!!julg.anotacaoManuscrita,
+      gdDetalhe:julg.gd||null,
+      reclassificado:!!julg.reclassificado,
+      historicoCurto:julg.historicoCurto||null,
+      suspensaoConsumada:julg.suspensaoConsumada||null,
+      religacaoNormal:!!julg.religacaoNormal,
+      rasura:!!julg.rasura,
+      casaFechada:!!julg.casaFechada
+    });
+    Object.keys(extra||{}).forEach(function(k){ base[k] = extra[k]; });
+    return base;
+  }
+  function itemStatus(res, nome, status){
+    return res.items.some(function(i){
+      return i.nome===nome && i.status===status;
+    });
+  }
+  function linhasHistCemig(valores, diasArr, inicioMes, inicioAno){
+    return valores.map(function(v, i){
+      var total = inicioAno*12+inicioMes-1-i;
+      var mes = total%12+1, ano = Math.floor(total/12);
+      var dias = diasArr && diasArr[i]!==undefined ? diasArr[i] : 30;
+      var media = dias ? Math.floor(v/dias*100)/100 : 0;
+      return MESES_ROTULO[mes-1]+"/"+ano+" "+v+" "+
+        media.toFixed(2).replace(".",",")+" "+dias;
+    });
+  }
+  function textoCemigV8(op){
+    return [
+      "CEMIG",
+      "MARIA TESTE V8",
+      "RUA EXEMPLO 100",
+      "BAIRRO EXEMPLO",
+      "CIDADE EXEMPLO - MG",
+      "CEP: 37000-000",
+      "CPF: ***.***.***-**",
+      "Nº da Unidade Consumidora 1.222.333.444-55",
+      "Referente a "+op.ref,
+      "Vencimento: "+(op.venc||"17/12/2026"),
+      "Total a pagar: R$ "+op.total,
+      "Classificacao: "+op.classe,
+      "Ligacao: "+op.ligacao
+    ].concat(op.topo||[]).concat(op.itens||[]).concat([
+      "Tributos",
+      "ICMS "+op.icmsBase+" "+op.icmsAliq+" "+op.icmsValor
+    ]).concat(op.avisos||[]).concat(["Historico de Consumo"])
+      .concat(op.historico).join("\n");
+  }
+  function linhasHistCpfl(valores, inicioMes, inicioAno){
+    return valores.map(function(v, i){
+      var total = inicioAno*12+inicioMes-1-i;
+      var mes = total%12+1, ano = Math.floor(total/12);
+      return MESES_ROTULO[mes-1]+"/"+String(ano).slice(2)+" "+v+" 30";
+    });
+  }
+  function textoCpflV8(op){
+    var linhas = [
+      "CPFL ENERGIA",
+      "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+      "Companhia Paulista de Forca e Luz",
+      "Titular: JOAO TESTE V8   CPF: ***.***.***-00",
+      "Rua Exemplo de Teste, 300 - Centro",
+      "Cidade Exemplo - SP - CEP 14000-000",
+      "Classificacao: "+op.classe,
+      "Tipo de Fornecimento: "+op.ligacaoTexto,
+      "TENSAO NOMINAL EM VOLTS: 127",
+      "Tarifa Social de Energia Eletrica criada pela Lei n 10.438",
+      "Numero da UC",
+      "3.000.000.000-00",
+      "NOTA FISCAL Nº 123456781 - SÉRIE 0 / DATA DE EMISSÃO: 10/12/2026",
+      "Ref: mes/ano   Vencimento   Total a pagar",
+      op.ref+"   16/12/2026   R$ "+op.total
+    ].concat(op.aviso||[]);
+    if(op.itensCustom){
+      linhas = linhas.concat(op.itensCustom);
+    } else {
+      linhas = linhas.concat([
+        "Consumo Uso Sistema [KWh]-TUSD "+op.refCurta+" kWh "+op.atual+",0000 0,44925000 "+op.tusdValor+" "+op.tusdValor+" "+op.icmsAliq+" 10,00 1,00 5,00",
+        "Consumo - TE "+op.refCurta+" kWh "+op.atual+",0000 0,29020000 "+op.teValor+" "+op.teValor+" "+op.icmsAliq+" 8,00 0,80 4,00"
+      ]);
+    }
+    linhas = linhas.concat(op.itensExtra||[]).concat([
+      "Tributo Base de Calc. (R$) Aliquota (%) Valor (R$)",
+      "ICMS "+op.icmsBase+" "+op.icmsAliq+" "+op.icmsValor,
+      "Consumo / kWh"
+    ]).concat(linhasHistCpfl(op.valores, op.inicioMes, op.inicioAno))
+      .concat([
+        "Energia Ativa-kWh unico 10000 "+(10000+op.atual)+" 1,00 "+op.atual
+      ]);
+    return linhas.join("\n");
+  }
+  var dias30 = [30,30,30,30,30,30,30,30,30,30,30,30,30];
+
+  /* C12: Desconto Social foto (de-sconto) + GD + pré-ligação */
+  var parseC12 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"194,04",
+    classe:"Bifasico - Residencial de- sconto social - Tarifa Convencional",
+    ligacao:"Bifasica",
+    topo:["FATURA COM REDUCAO PELA APLICACAO DO DESCONTO SOCIAL, CRIADO PELA LEI N. 15.235, DE 08 DE OUTUBRO DE 2025"],
+    itens:["Energia ate 120 120 kWh 113,76",
+      "Energia acima de 121 67 kWh 78,14",
+      "Energia SCEE s/ ICMS 86 kWh 40,87",
+      "Energia compensada GD I -86 kWh -38,72"],
+    icmsBase:"191,92", icmsAliq:"18,00", icmsValor:"34,53",
+    avisos:["SALDO ATUAL DE GERAÇÃO: 0,00 kWh",
+      "Unidade faz parte de sistema de compensacao de energia",
+      "EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig([272,273,160,0,0,0,0,0,0,0,0,0,0],
+      [30,30,15,0,0,0,0,0,0,0,0,0,0],11,2026)
+  }), {});
+  var resC12 = evaluate(estadoDoParse(parseC12));
+
+  /* C15: Desconto Social ativo + aviso de reclassificação contraditório */
+  var parseC15 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"459,73",
+    classe:"Monofasico - Residencial desconto social - Tarifa Convencional",
+    ligacao:"Monofasica",
+    topo:["Fatura com reducao pela aplicacao do desconto social, criado pela Lei n. 15.235/2025"],
+    itens:["Energia ate 120 120 kWh 113,75",
+      "Energia acima de 121 285 kWh 331,42",
+      "Multa 2% sobre conta de 10/2026 9,77",
+      "Correcao IPCA/IGPM s/ conta 09/26 pg 03/11/26 2,13",
+      "Juros 1% am sobre conta 09/26 pg 03/11/26 2,66"],
+    icmsBase:"445,20", icmsAliq:"18,00", icmsValor:"80,12",
+    avisos:["Esta unidade consumidora foi reclassificada de: Res. Baixa Renda para: Residencial, o que implicara na elevacao da tarifa aplicada",
+      "Debitos que sujeitam ao corte:",
+      "10/2026 498,54 03/12/2026",
+      "EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig(
+      [405,439,487,398,390,344,339,267,295,323,319,326,297],dias30,11,2026)
+  }), {});
+  var resC15 = evaluate(estadoDoParse(parseC15));
+
+  /* C17: quase zerados com dias reais x pré-ligação na 13ª linha */
+  var parseC17 = parseDocumento(textoCemigV8({
+    ref:"DEZ/2026", total:"223,75",
+    classe:"Bifasico - Residencial - Tarifa Convencional",
+    ligacao:"Bifasica",
+    itens:["Energia Eletrica 193 kWh 223,75"],
+    icmsBase:"223,75", icmsAliq:"18,00", icmsValor:"40,27",
+    avisos:["EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig([193,186,188,189,72,2,5,18,29,10,9,14,0],
+      [31,30,31,30,30,32,30,30,30,30,28,41,0],12,2026)
+  }), {});
+  var resC17 = evaluate(estadoDoParse(parseC17));
+
+  /* C25: GD/SCEE + reimpressão Cemig, bruto 247 x faturado 51 */
+  var parseC25 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"95,97",
+    classe:"Bifasico - Residencial - Convencional B1",
+    ligacao:"Bifasica",
+    topo:["REIMPRESSAO"],
+    itens:["Energia Eletrica 51 kWh 59,12",
+      "Energia SCEE s/ ICMS 196 kWh 129,11",
+      "Energia compensada GD I -196 kWh -122,30",
+      "Contrib. Ilum. Publica Municipal 27,32",
+      "Multa 2% sobre conta de 09/2026 1,32",
+      "Juros 1% am sobre conta 09/26 pg 07/10/26 1,23",
+      "Correcao IPCA/IGPM s/ conta 09/26 pg 07/10/26 0,07",
+      "Atualizacao Monetaria 0,10"],
+    icmsBase:"59,12", icmsAliq:"18,00", icmsValor:"10,64",
+    avisos:["SALDO ATUAL DE GERAÇÃO: 141,56 kWh",
+      "Unidade faz parte de sistema de compensacao de energia"],
+    historico:linhasHistCemig(
+      [247,256,251,242,304,263,270,230,283,261,206,239,190],dias30,11,2026)
+  }), {});
+  var resC25 = evaluate(estadoDoParse(parseC25));
+
+  /* C27: UC nova, 2 meses faturados + pré-ligação */
+  var parseC27 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"180,23",
+    classe:"Bifasico - RESIDENCIAL - Tarifa Convencional",
+    ligacao:"Bifasica",
+    itens:["Energia Eletrica 155 kWh 180,23"],
+    icmsBase:"180,23", icmsAliq:"18,00", icmsValor:"32,44",
+    avisos:["EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig([155,154,0,0,0,0,0,0,0,0,0,0,0],
+      [30,34,0,0,0,0,0,0,0,0,0,0,0],11,2026)
+  }), {});
+  var resC27 = evaluate(estadoDoParse(parseC27));
+
+  /* C30: Desconto Social PDF (acima de 120) + bandeira já incluído */
+  var parseC30 = parseDocumento(textoCemigV8({
+    ref:"OUT/2026", total:"156,37",
+    classe:"Monofasico - Residencial - Desconto Social - Convencional B1",
+    ligacao:"Monofasica",
+    topo:["FATURA COM REDUCAO PELA APLICACAO DO DESCONTO SOCIAL, CRIADO PELA LEI N. 15.235, DE 08 DE OUTUBRO DE 2025"],
+    itens:["Energia ate 120 120 kWh 114,78",
+      "Energia acima de 120 16 kWh 18,74",
+      "Contrib Ilum Publica Municipal 22,85",
+      "Bandeira Amarela - Ja Incluido no valor a pagar 0,86"],
+    icmsBase:"133,52", icmsAliq:"18,00", icmsValor:"24,03",
+    historico:linhasHistCemig(
+      [136,124,93,141,101,116,133,109,119,131,127,108,132],
+      [30,30,24,30,30,30,30,30,30,30,30,30,30],10,2026)
+  }), {});
+  var resC30 = evaluate(estadoDoParse(parseC30));
+
+  /* C33: rasura + casa fechada + encargos pg + débito de corte */
+  var parseC33 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"318,56",
+    classe:"Mono…sico - Residencial - Tarifa Convencional (rasurado a caneta)",
+    ligacao:"Mono…sica",
+    itens:["Energia Eletrica 226 kWh 262,81",
+      "Contrib Custeio Ilum. Publica 47,69",
+      "Multa 2% sobre conta de 10/2026 6,01",
+      "Correcao IPCA/IGPM s/ conta 09/26 pg 26/10/26 0,97",
+      "Juros 1% am sobre conta 09/26 pg 26/10/26 1,08"],
+    icmsBase:"262,81", icmsAliq:"18,00", icmsValor:"47,30",
+    avisos:["Debitos que sujeitam ao corte:",
+      "10/2026 358,38 02/12/2026",
+      "CASA FECHADA/LIBERAR ACESSO AO MEDIDOR/SUJEITO A CORTE",
+      "Origem da Leitura Estimada",
+      "EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig(
+      [226,260,215,142,243,231,225,223,269,246,230,228,207],dias30,11,2026)
+  }), {});
+  var resC33 = evaluate(estadoDoParse(parseC33));
+
+  /* C35: reclassificado sem benefício ativo + parcela 1/2 + zeros */
+  var parseC35 = parseDocumento(textoCemigV8({
+    ref:"OUT/2026", total:"279,65",
+    classe:"Monofasico - RESIDENCIAL - Tarifa Convencional",
+    ligacao:"Monofasica",
+    itens:["Energia Eletrica 150 kWh 174,80",
+      "Parcela 0001 / 0002 104,85"],
+    icmsBase:"174,80", icmsAliq:"18,00", icmsValor:"31,46",
+    avisos:["Esta unidade consumidora foi reclassificada de: Res. Baixa Renda para: Residencial, o que implicara na elevacao da tarifa aplicada",
+      "EMITIDA EM CONTINGENCIA - PENDENTE DE AUTORIZACAO"],
+    historico:linhasHistCemig(
+      [150,135,147,396,0,0,150,168,160,210,243,204,269],
+      [30,30,31,31,0,0,30,30,30,30,30,30,30],10,2026)
+  }), {});
+  var resC35 = evaluate(estadoDoParse(parseC35));
+
+  /* C40: reimpressão Cemig + notificação de débito + bandeira incluído */
+  var parseC40 = parseDocumento(textoCemigV8({
+    ref:"OUT/2026", total:"840,99",
+    classe:"Bifasico - Classe Residencial - Subclasse Residencial - Modalidade Convencional B1",
+    ligacao:"Bifasica",
+    topo:["REIMPRESSAO","NOTIFICAÇÃO DE DÉBITO(S)"],
+    itens:["Energia Eletrica 488 kWh 571,49",
+      "Multa 2% sobre conta de 09/2026 10,54",
+      "Juros 1% am sobre conta 08/26 pg 07/10/26 5,19",
+      "Parcela 0002 / 0003 253,77",
+      "Bandeira Amarela - Ja incluido no valor a pagar 2,75"],
+    icmsBase:"571,49", icmsAliq:"18,00", icmsValor:"102,87",
+    avisos:["Debitos que sujeitam ao corte:",
+      "09/2026 545,83 16/11/2026"],
+    historico:linhasHistCemig(
+      [488,492,517,507,466,882,520,86,419,705,460,464,471],
+      [30,30,30,30,30,30,40,30,30,30,30,30,30],10,2026)
+  }), {});
+  var resC40 = evaluate(estadoDoParse(parseC40));
+
+  /* C43: caso-limite ICMS SP (mês 197 = 12% x média 217,5 = 18%) */
+  var parseC43 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", total:"185,93", atual:197,
+    tusdValor:"109,62", teValor:"70,82",
+    icmsBase:"180,44", icmsAliq:"12,00", icmsValor:"21,65",
+    aviso:["VAMOS JUNTOS EVITAR O CORTE? Tem aviso importante para voce neste quadro",
+      "CONSTA DEBITO: 1 DOCTO(S) 23/11/2026 R$ 242,66",
+      "EVITE SUSPENSAO DO FORNECIMENTO A PARTIR DO DIA 25/12/2026"],
+    itensExtra:["Juros de Mora OUT/26 0,93",
+      "Multa por Atraso Pgto OUT/26 4,35",
+      "Atualizacao Monetaria OUT/26 0,21"],
+    valores:[197,246,227,204,229,217,214,248,208,191,184,245,261],
+    inicioMes:12, inicioAno:2026
+  }), {});
+  var resC43 = evaluate(estadoDoParse(parseC43));
+  var itemIcmsC43 = resC43.items.filter(function(i){ return i.nome==="ICMS"; })[0];
+
+  /* C45: suspensão consumada/rescisão Art. 140 com data */
+  var parseC45 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", total:"175,56", atual:156,
+    tusdValor:"86,81", teValor:"56,08",
+    icmsBase:"142,89", icmsAliq:"12,00", icmsValor:"17,15",
+    aviso:["Informacoes dos debitos mais antigos: 28/10/2026 R$ 148,97",
+      "REGULARIZE O MOTIVO DA SUSPENSAO ATE 02/02/2027, CASO CONTRARIO A RESCISAO CONTRATUAL PODERA OCORRER, CONFORME ART. 140 DA RESOLUCAO 1000/2021 DA ANEEL"],
+    itensExtra:["Parcela Art. 321/323 0002 / 0006 26,02",
+      "Juros de Mora SET/26 3,03",
+      "Multa por Atraso Pgto SET/26 2,90",
+      "Atualizacao Monetaria SET/26 0,72"],
+    valores:[156,153,176,159,176,189,138,175,148,157,132,126,152],
+    inicioMes:12, inicioAno:2026
+  }), {});
+  var resC45 = evaluate(estadoDoParse(parseC45));
+
+  /* C47: Tarifa Social só no aviso com valor */
+  var parseC47 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"169,63", atual:183,
+    tusdValor:"90,00", teValor:"70,27",
+    icmsBase:"160,27", icmsAliq:"12,00", icmsValor:"19,23",
+    aviso:["Aviso importante: reducao de R$ 4,00, pela aplicacao da Tarifa Social de Energia Eletrica, criada pela Lei n 10.438, de 26 de abril de 2002"],
+    itensExtra:["Juros de Mora SET/26 3,00",
+      "Multa por Atraso Pgto SET/26 5,00",
+      "Atualizacao Monetaria SET/26 1,36"],
+    valores:[183,183,183,183,183,183,183,183,183,183,183,183],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC47 = evaluate(estadoDoParse(parseC47));
+
+  /* C51: Desconto Social CPFL (classificação + faixas + aviso) */
+  var parseC51 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial - Desconto Social",
+    ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"400,56", atual:399,
+    icmsBase:"356,66", icmsAliq:"18,00", icmsValor:"64,20",
+    aviso:["Fatura com reducao de R$ 21,82, pela aplicacao do Desconto Social criado pela Lei n 15.235, de 8 de outubro de 2025"],
+    itensCustom:[
+      "Consumo 0 a 120 kWh (TUSD) kWh 120,00 60,00 18,00 10,80",
+      "Consumo Maior a 120 kWh (TUSD) kWh 279,00 180,00 18,00 32,40",
+      "Consumo 0 a 120 kWh (TE) kWh 120,00 40,00 18,00 7,20",
+      "Consumo Maior a 120 kWh (TE) kWh 279,00 76,66 18,00 13,80"],
+    itensExtra:["Debitos de outros servicos 43,90"],
+    valores:[399,404,380,383,318,318,348,403,398,397,473,441,418],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC51 = evaluate(estadoDoParse(parseC51));
+
+  /* C53: suspensão com data zerada 00/00/0000 */
+  var parseC53 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"262,56", atual:272,
+    tusdValor:"159,52", teValor:"103,04",
+    icmsBase:"262,56", icmsAliq:"18,00", icmsValor:"47,28",
+    aviso:["Informacoes dos debitos mais antigos: 13/10/2026 R$ 279,83",
+      "REGULARIZE O MOTIVO DA SUSPENSAO ATE 00/00/0000; CASO CONTRARIO A RESCISAO CONTRATUAL PODERA OCORRER, CONFORME ART. 140 DA RESOLUCAO 1000/2021 DA ANEEL"],
+    valores:[272,317,279,301,277,241,233,268,245,257,258,291,278],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC53 = evaluate(estadoDoParse(parseC53));
+
+  /* C55: histórico truncado (5 meses) + religação + parcela */
+  var parseC55 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Bifasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", total:"438,34", atual:293,
+    tusdValor:"174,98", teValor:"113,03",
+    icmsBase:"288,01", icmsAliq:"18,00", icmsValor:"51,85",
+    itensExtra:["Parcela Art. 321/323 0001 / 0002 145,54",
+      "Religacao Normal 4,79"],
+    valores:[293,256,284,248,260],
+    inicioMes:12, inicioAno:2026
+  }), {});
+  var resC55 = evaluate(estadoDoParse(parseC55));
+
+  /* C56: Baixa Renda com subvenção 100% + crédito negativo */
+  var parseC56 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial - Baixa Renda",
+    ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"161,46", atual:297,
+    icmsBase:"204,40", icmsAliq:"18,00", icmsValor:"36,79",
+    aviso:["Fatura com reducao de R$ 42,94, pela aplicacao da Tarifa Social de Energia Eletrica, criada pela Lei n 10.438, de 26 de abril de 2002"],
+    itensCustom:[
+      "Consumo 0 a 120 [kWh]TUSD 100.00% 80 kWh 0,00",
+      "Consumo Maior a 120 [kWh]TUSD 217 kWh 78,59",
+      "Consumo 0 a 120 [kWh]TE 100.00% 80 kWh 0,00",
+      "Consumo Maior a 120 [kWh]TE 217 kWh 73,45",
+      "Subvencao Tarifaria - TE - Com ICMS 25,30",
+      "Subvencao Tarifaria - TUSD - Com ICMS 27,06",
+      "Credito Subvencao Tarifaria - TE -42,94"],
+    valores:[297,405,256,358,358,359,420,415,298,292,330,317,98],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC56 = evaluate(estadoDoParse(parseC56));
+
+  /* C06–C10: regressão dos casos da conversa (titulares fictícios) */
+  var parseC06 = parseDocumento(textoCemigV8({
+    ref:"NOV/2026", total:"779,70",
+    classe:"Bifasico - Residencial - Tarifa Convencional",
+    ligacao:"Bifasica",
+    itens:["Energia Eletrica 196 kWh 227,92",
+      "Contrib Ilum Publica Municipal 36,76",
+      "Multa 2% sobre conta de 10/2026 16,33",
+      "Parcela Art. 321/323 0022 / 0024 498,69"],
+    icmsBase:"227,92", icmsAliq:"18,00", icmsValor:"41,03",
+    historico:linhasHistCemig(
+      [196,226,191,227,179,203,203,213,202,215,309,0],dias30,11,2026)
+  }), {});
+  var resC06 = evaluate(estadoDoParse(parseC06));
+  var parseC07 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"DEZ/2026", refCurta:"DEZ/26", total:"201,71", atual:197,
+    tusdValor:"110,00", teValor:"70,00",
+    icmsBase:"180,00", icmsAliq:"12,00", icmsValor:"21,60",
+    itensExtra:["Juros de Mora OUT/26 0,50",
+      "Multa por Atraso Pgto OUT/26 2,00"],
+    valores:[197,208,199,150,128,156,145,134,149,154,142,150],
+    inicioMes:12, inicioAno:2026
+  }), {});
+  var resC07 = evaluate(estadoDoParse(parseC07));
+  var parseC08 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Trifasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"148,73", atual:162,
+    tusdValor:"85,00", teValor:"55,00",
+    icmsBase:"140,00", icmsAliq:"12,00", icmsValor:"16,80",
+    valores:[162,166,170,181,191,145,156,167,156,141,160,188],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC08 = evaluate(estadoDoParse(parseC08));
+  var parseC09 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Monofasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"253,86", atual:263,
+    tusdValor:"145,00", teValor:"95,00",
+    icmsBase:"240,00", icmsAliq:"18,00", icmsValor:"43,20",
+    valores:[263,213,222,233,232,261,208,212,251,224,204,243,234],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC09 = evaluate(estadoDoParse(parseC09, {documento:"nao"}));
+  var parseC10 = parseDocumento(textoCpflV8({
+    classe:"Convencional B1 Residencial", ligacaoTexto:"Bifasico",
+    ref:"NOV/2026", refCurta:"NOV/26", total:"329,44", atual:300,
+    tusdValor:"180,00", teValor:"120,00",
+    icmsBase:"300,00", icmsAliq:"18,00", icmsValor:"54,00",
+    aviso:["CONSTA DEBITO: 1 DOCTO(S) R$ 287,98",
+      "EVITE SUSPENSAO DO FORNECIMENTO A PARTIR DO DIA 10/12/2026"],
+    valores:[300,290,285,275,270,280,275,285,270,275,280,275],
+    inicioMes:11, inicioAno:2026
+  }), {});
+  var resC10 = evaluate(estadoDoParse(parseC10, {fatura:"desatualizada"}));
+
+  function julgDe(parse){ return parse.dicionario.julgamentos || {}; }
+  checagens.push(
+    ["v8 extrator C12: de-sconto + faixas até120/acima121 detectam Desconto Social",
+      parseC12.campos.tarifaSocial.valor==="sim" &&
+      (parseC12.descontos||[]).some(function(d){ return d.id==="desconto-social"; }), "extrator"],
+    ["v8 extrator C12: detector GD/SCEE + ICMS 18% (não o 0% das linhas GD)",
+      parseC12.campos.geracaoPropria.valor==="sim" &&
+      parseC12.campos.icms.valor===18 &&
+      parseC12.dicionario.historico.length===13 &&
+      parseC12.dicionario.historico[3].dias===0, "extrator"],
+    ["v8 motor C12: NÃO PASSA pelo benefício, GD como INCERTO",
+      resC12.verdict==="fail" &&
+      itemStatus(resC12,"Geração própria (GD/SCEE)","inc"), "motor"],
+    ["v8 motor C15: benefício ativo reprova apesar do aviso de reclassificação",
+      resC15.verdict==="fail" &&
+      itemStatus(resC15,"Reclassificação Baixa Renda → Residencial","inc") &&
+      /encargos de conta já paga/.test(parseC15.campos.debito.atrasoFaturado||""), "motor"],
+    ["v8 extrator C17: quase zerados com dias reais + 13ª pré-ligação (0 dias)",
+      parseC17.dicionario.historico.length===13 &&
+      parseC17.dicionario.historico[5].kwh===2 &&
+      parseC17.dicionario.historico[5].dias===32 &&
+      parseC17.dicionario.historico[12].dias===0, "extrator"],
+    ["v8 motor C17: NÃO PASSA nos dois períodos (líquida 12m 26,3)",
+      resC17.verdict==="fail" &&
+      Math.abs(resC17.calc.mediaLiquida-26.25)<0.6, "motor"],
+    ["v8 extrator C25: GD bruto 247 x faturado 51 + reimpressão sem origem",
+      julgDe(parseC25).gd && julgDe(parseC25).gd.consumoBruto===247 &&
+      julgDe(parseC25).gd.consumoFaturado===51 &&
+      parseC25.campos.icms.valor===18 &&
+      /reimpressão/i.test(parseC25.dicionario.modeloNome) &&
+      campoDicOk(parseC25.dicionario,"origemLeitura","Não consta na reimpressão") &&
+      conferenciaOk(parseC25.dicionario,"Soma dos itens = total","ok"), "extrator"],
+    ["v8 motor C25: INCERTO GD (confirmar adesão e base da média)",
+      resC25.verdict==="inc" &&
+      itemStatus(resC25,"Geração própria (GD/SCEE)","inc") &&
+      itemStatus(resC25,"Consumo (média líquida)","ok"), "motor"],
+    ["v8 extrator C27: pré-ligação 0 dias separado de mês zerado faturado",
+      parseC27.dicionario.historico[2].dias===0 &&
+      !!(julgDe(parseC27).historicoCurto &&
+         julgDe(parseC27).historicoCurto.mesesFaturados===2 &&
+         julgDe(parseC27).historicoCurto.mesesPreLigacao===10), "extrator"],
+    ["v8 motor C27: INCERTO histórico curto, sensibilidade X=149,1 e cenários -24,3 x 104,5",
+      resC27.verdict==="inc" &&
+      itemStatus(resC27,"Histórico curto / pré-ligação","inc") &&
+      Math.abs(julgDe(parseC27).historicoCurto.xPorMes-149.1)<0.2 &&
+      Math.abs(julgDe(parseC27).historicoCurto.mediaSemLiquida-104.5)<0.1 &&
+      Math.abs(julgDe(parseC27).historicoCurto.mediaComLiquida-(-24.25))<0.1, "motor"],
+    ["v8 extrator C30: Desconto Social PDF acima de 120 + bandeira já incluído fora da soma",
+      parseC30.campos.tarifaSocial.valor==="sim" &&
+      parseC30.dicionario.itens.some(function(it){
+        return it.tipo==="bandeiraJaIncluido" && it.informativo; }) &&
+      conferenciaOk(parseC30.dicionario,"Soma dos itens = total","ok") &&
+      parseC30.dicionario.historico.length===13, "extrator"],
+    ["v8 motor C30: NÃO PASSA (benefício + média abaixo)",
+      resC30.verdict==="fail", "motor"],
+    ["v8 extrator C33: rasura + casa fechada sinalizadas, encargos pg pagos",
+      julgDe(parseC33).rasura===true && julgDe(parseC33).casaFechada===true &&
+      /encargos de conta já paga/.test(parseC33.campos.debito.atrasoFaturado||"") &&
+      parseC33.campos.debito.valor==="sim-sem", "extrator"],
+    ["v8 motor C33: débito de corte é PENDÊNCIA; rasura/casa fechada só atenção",
+      itemStatus(resC33,"Débito aberto","pend") &&
+      itemStatus(resC33,"Rasura no bloco da conta (atenção)","ok") &&
+      itemStatus(resC33,"Casa fechada / acesso ao medidor (atenção)","ok"), "motor"],
+    ["v8 extrator C35: reclassificação sem benefício ativo (tarifaSocial = não)",
+      parseC35.campos.tarifaSocial.valor==="nao" &&
+      julgDe(parseC35).reclassificado===true &&
+      !(parseC35.descontos||[]).length, "extrator"],
+    ["v8 motor C35: INCERTO reclassificado (não NÃO PASSA) + parcela 1/2 pendência",
+      resC35.verdict==="inc" &&
+      itemStatus(resC35,"Reclassificação Baixa Renda → Residencial","inc") &&
+      itemStatus(resC35,"Débito aberto","pend") &&
+      itemStatus(resC35,"Histórico curto / pré-ligação (atenção)","ok"), "motor"],
+    ["v8 extrator C40: reimpressão Cemig + notificação de débito + soma sem bandeira incluído",
+      /reimpressão/i.test(parseC40.dicionario.modeloNome) &&
+      campoDicOk(parseC40.dicionario,"origemLeitura","Não consta na reimpressão") &&
+      parseC40.dicionario.debitos.some(function(d){
+        return d.tipo==="reaviso-corte" && d.previsaoCorte==="16/11/2026"; }) &&
+      conferenciaOk(parseC40.dicionario,"Soma dos itens = total","ok"), "extrator"],
+    ["v8 motor C40: PENDÊNCIA (débito notificado + parcela 2/3), média passa",
+      resC40.verdict==="pend" &&
+      itemStatus(resC40,"Consumo (média líquida)","ok"), "motor"],
+    ["v8 motor C43: ICMS faixa do mês 197→12% x faixa da média 217,5→18% lado a lado, INCERTO",
+      resC43.verdict==="inc" && !!itemIcmsC43 &&
+      /mês atual de 197 kWh → faixa de 12%/.test(itemIcmsC43.motivo) &&
+      /média bruta de 217,5 kWh → faixa de 18%/.test(itemIcmsC43.motivo) &&
+      itemStatus(resC43,"Débito aberto","pend"), "motor"],
+    ["v8 motor C45: suspensão consumada PENDÊNCIA citando rescisão 02/02/2027",
+      itemStatus(resC45,"Suspensão consumada / rescisão","pend") &&
+      resC45.items.some(function(i){
+        return i.nome==="Suspensão consumada / rescisão" &&
+          /02\/02\/2027/.test(i.motivo); }) &&
+      resC45.verdict==="inc", "motor"],
+    ["v8 extrator C47: Tarifa Social só no aviso com valor detectada",
+      parseC47.campos.tarifaSocial.valor==="sim" &&
+      (parseC47.descontos||[]).some(function(d){ return d.id==="tarifa-social"; }), "extrator"],
+    ["v8 motor C47: NÃO PASSA; contraprova cabeçalho Lei 10.438 sozinho não reprova (C03)",
+      resC47.verdict==="fail" && !(parseC03.descontos||[]).length &&
+      resultadoC03.verdict==="pass", "motor"],
+    ["v8 motor C51: Desconto Social CPFL NÃO PASSA mesmo com média alta",
+      resC51.verdict==="fail" &&
+      parseC51.campos.tarifaSocial.valor==="sim" &&
+      resC51.calc.mediaLiquida>300, "motor"],
+    ["v8 motor C53: data 00/00/0000 não descarta suspensão — PENDÊNCIA",
+      resC53.verdict==="pend" &&
+      itemStatus(resC53,"Suspensão consumada / rescisão","pend") &&
+      resC53.items.some(function(i){
+        return /00\/00\/0000/.test(i.motivo); }), "motor"],
+    ["v8 extrator C55: histórico truncado de 5 meses, nunca completar com zero",
+      parseC55.dicionario.historico.length===5 &&
+      !!(julgDe(parseC55).historicoCurto &&
+         julgDe(parseC55).historicoCurto.truncado &&
+         Math.abs(julgDe(parseC55).historicoCurto.xPorMes-65.6)<0.2), "extrator"],
+    ["v8 motor C55: INCERTO histórico curto X=65,6 + religação atenção + parcela pendência",
+      resC55.verdict==="inc" &&
+      itemStatus(resC55,"Histórico curto / pré-ligação","inc") &&
+      itemStatus(resC55,"Religação Normal (atenção)","ok") &&
+      itemStatus(resC55,"Débito aberto","pend"), "motor"],
+    ["v8 extrator C56: Baixa Renda 0 a 120 100.00% (qtd 80) + subvenção/crédito negativo",
+      parseC56.campos.tarifaSocial.valor==="sim" &&
+      parseC56.dicionario.itens.some(function(it){
+        return it.tipo==="energiaFaixa120" && it.quantidade===80; }) &&
+      parseC56.dicionario.itens.some(function(it){
+        return it.tipo==="creditoSubvencao" && it.valor<0; }) &&
+      conferenciaOk(parseC56.dicionario,"Soma dos itens = total","ok"), "extrator"],
+    ["v8 motor C56: NÃO PASSA pelo benefício mesmo com média alta",
+      resC56.verdict==="fail" && resC56.calc.mediaLiquida>300, "motor"],
+    ["v8 regressão C06: Cemig bifásica líquida 147 + parcela 22/24 = PENDÊNCIA",
+      resC06.verdict==="pend" &&
+      Math.abs(resC06.calc.mediaLiquida-147)<0.6 &&
+      itemStatus(resC06,"Débito aberto","pend"), "motor"],
+    ["v8 regressão C07: ICMS 12% de faixa = INCERTO, líquida 129,3",
+      resC07.verdict==="inc" &&
+      Math.abs(resC07.calc.mediaLiquida-129.3)<0.6, "motor"],
+    ["v8 regressão C08: trifásica líquida 65,2 = NÃO PASSA",
+      resC08.verdict==="fail" &&
+      Math.abs(resC08.calc.mediaLiquida-65.2)<0.6, "motor"],
+    ["v8 regressão C09: média/ICMS passam, só documento pendente",
+      resC09.verdict==="pend" &&
+      itemStatus(resC09,"Consumo (média líquida)","ok") &&
+      itemStatus(resC09,"ICMS","ok") &&
+      itemStatus(resC09,"Documento","pend"), "motor"],
+    ["v8 regressão C10: débito vencido vira PENDÊNCIA de comprovante + talão antigo",
+      resC10.verdict==="pend" &&
+      itemStatus(resC10,"Débito aberto","pend") &&
+      itemStatus(resC10,"Fatura","pend") &&
+      itemStatus(resC10,"Consumo (média líquida)","ok"), "motor"],
+    ["v8 kit A–D: A passa (C03) · B não passa (C01) · C pendência (C02) · D incerto GD (C25)",
+      resultadoC03.verdict==="pass" && resultadoC01.verdict==="fail" &&
+      resultadoC02.verdict==="pend" && resC25.verdict==="inc", "motor"]
+  );
+
+  /* escada de degradação N1–N7 sobre a réplica C01 */
+  var textoN = textoC01;
+  var parseN1 = parseDocumento(textoN, {});
+  var parseN2 = parseDocumento(textoN.toLowerCase(), {});
+  var parseN3 = parseDocumento(
+    textoN.replace(/Desconto Social/g, "De-sconto Soc1al"), {});
+  var parseN4 = parseDocumento(textoN.split("\n").filter(function(l){
+    return !/^(OUT|SET|AGO|JUL|JUN|MAI|ABR|MAR|FEV|JAN|DEZ|NOV)\b/.test(l);
+  }).join("\n"), {});
+  var parseN5 = parseDocumento(textoN.replace(/18,00/g, ""), {});
+  var linhasN6 = textoN.split("\n");
+  var idxHistN6 = linhasN6.indexOf("Consumo / kWh");
+  var parseN6 = parseDocumento(
+    linhasN6.slice(0, idxHistN6+7).join("\n"), {});
+  var parseN7 = parseDocumento(
+    "consurno kwn vencirnento desconto social 152 148 161", {confiancaOCR:44});
+  function temDescontoSocial(parse){
+    return (parse.descontos||[]).some(function(d){
+      return d.id==="desconto-social" || d.id==="tarifa-social";
+    }) || parse.campos.tarifaSocial.valor==="sim";
+  }
+  checagens.push(
+    ["v8 degradação N1: réplica íntegra = conta + desconto detectado",
+      parseN1.classificacao==="conta" && temDescontoSocial(parseN1), "extrator"],
+    ["v8 degradação N2: caixa baixa/sem acento mantém detecção",
+      temDescontoSocial(parseN2), "extrator"],
+    ["v8 degradação N3: ruído OCR (De-sconto Soc1al) mantém detecção",
+      temDescontoSocial(parseN3), "extrator"],
+    ["v8 degradação N4: sem histórico continua conta + desconto (mês inferido das faixas)",
+      parseN4.classificacao!=="outro" && temDescontoSocial(parseN4), "extrator"],
+    ["v8 degradação N5: sem ICMS na tabela, desconto ainda decide",
+      temDescontoSocial(parseN5), "extrator"],
+    ["v8 degradação N6: histórico parcial (6 meses) mantém conta + desconto",
+      parseN6.classificacao!=="outro" && temDescontoSocial(parseN6) &&
+      (parseN6.campos.consumos.valor||[]).length>=6, "extrator"],
+    ["v8 degradação N7: sinais fracos = conta/conta provável, nunca ignorada",
+      parseN7.classificacao==="conta" ||
+      parseN7.classificacao==="conta-provavel", "extrator"]
+  );
+
   var acertos = checagens.filter(function(c){return c[1];}).length;
   var box = $("parsertestout");
   box.classList.add("show");
+  var motorAuto = rodarAutoteste();
+  var autoOk = motorAuto.filter(function(t){ return t.ok; }).length;
+  function tipoCheck(c){
+    if(c[2]) return c[2];
+    return /veredito|NÃO PASSA|PASSA na|PENDÊNCIA citando|INCERTO|Frase/.test(c[0])
+      ? "motor" : "extrator";
+  }
+  var extChecks = checagens.filter(function(c){ return tipoCheck(c)==="extrator"; });
+  var motChecks = checagens.filter(function(c){ return tipoCheck(c)==="motor"; });
+  var extOk = extChecks.filter(function(c){ return c[1]; }).length;
+  var motOk = motChecks.filter(function(c){ return c[1]; }).length;
   box.innerHTML = "<p style='font-weight:900;margin:0 0 8px'>"+acertos+"/"+checagens.length+
-    " conferências do extrator</p><ul>"+
+    " conferências · Extrator: "+extOk+"/"+extChecks.length+
+    " · Motor (casos sintéticos): "+motOk+"/"+motChecks.length+
+    " · Autoteste do motor: "+autoOk+"/"+motorAuto.length+"</p><ul>"+
     checagens.map(function(c){
       return "<li>"+esc(c[0])+" "+(c[1]?'<span class="pass-t">✓</span>':'<span class="fail-t">✗ DIVERGE</span>')+"</li>";
-    }).join("")+"</ul><p style='color:var(--muted);font-size:14px'>"+esc(frase)+"</p>";
-  toast(acertos+"/"+checagens.length+" conferências do extrator.");
+    }).join("")+"</ul><p style='color:var(--muted);font-size:14px'>"+esc(frase)+"</p>"+
+    "<p style='color:var(--muted);font-size:14px'>Limites honestos: as réplicas C01–C10 e v8 são texto sintético com layout e valores dos casos reais e titular fictício; o OCR por região (foto → texto) não é exercitado ponta a ponta aqui. A prova real é rodar os originais C11–C56 no aparelho e comparar com o ledger.</p>";
+  toast(acertos+"/"+checagens.length+" conferências (extrator "+extOk+"/"+extChecks.length+
+    ", motor "+motOk+"/"+motChecks.length+").");
   return {acertos:acertos, total:checagens.length, frase:frase, parse:parse};
 }
 
