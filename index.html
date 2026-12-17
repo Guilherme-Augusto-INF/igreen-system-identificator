@@ -38,22 +38,11 @@
   :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
   /* ---------- topo ---------- */
-  header.top{padding:28px 0 8px}
+  header.top{padding:18px 0 4px}
   .brandline{display:flex;align-items:center;gap:10px;color:var(--green-ink);font-weight:800;letter-spacing:.02em;font-size:14px;text-transform:uppercase}
   .brandline .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(53,208,90,.18)}
-  h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:10px 0 8px;font-weight:900;letter-spacing:-.01em}
+  h1{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:8px 0 0;font-weight:900;letter-spacing:-.01em}
   h1 .hl{color:var(--green)}
-  .sub{color:var(--muted);max-width:640px;margin:0;font-size:17px}
-  .team{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .team span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
-  .team span b{color:var(--green-ink)}
-  .notice{
-    margin-top:18px;border:1px solid #4a3410;background:linear-gradient(180deg,#1d1608,#171106);
-    border-radius:var(--radius);padding:14px 16px;color:#f3ddba;font-size:15px;
-  }
-  .notice b{color:var(--amber)}
-  .notice p{margin:0}
-  .notice p+p{margin-top:6px}
 
   /* ---------- abas ---------- */
   nav.tabs{
@@ -137,7 +126,6 @@
     width:100%;min-height:48px;margin-top:10px;border-radius:12px;border:1px solid var(--line);
     background:transparent;color:var(--muted);font-weight:700;
   }
-  .privacy{color:var(--faint);font-size:13.5px;margin:14px 0 0;text-align:center}
 
   /* ---------- resultado ---------- */
   .result{position:static;scroll-margin-top:96px}
@@ -239,6 +227,9 @@
   .reflist{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:7px;font-size:15px}
   .reflist b{color:var(--ink)}
   .refcard h3{margin:0 0 12px;font-size:17px;font-weight:900;display:flex;gap:10px;align-items:center}
+  details.refcard summary{cursor:pointer;font-weight:900;font-size:16px;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px}
+  details.refcard summary::-webkit-details-marker{display:none}
+  details.refcard[open ] summary{margin-bottom:12px}
   .testout{margin-top:14px;display:none}
   .testout.show{display:block}
   .testout li{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--line);list-style:none}
@@ -261,20 +252,12 @@
   .verdict .vporque{margin:10px 0 0;font-size:16.5px;font-weight:700;line-height:1.45}
   .items .iporque{color:var(--ink);font-size:14.5px;margin-top:3px}
   .items .iporque b{color:var(--orange)}
-  .privacy-local{
-    border:1px solid #1e6b34;background:linear-gradient(180deg,#0d2013,#0a180e);
-    border-radius:var(--radius);padding:14px 16px;color:#cdeed4;font-size:15px;margin-bottom:16px;
-  }
-  .privacy-local b{color:var(--green-ink)}
-  .privacy-local p{margin:0}
-  .privacy-local p+p{margin-top:6px}
   .dropzone{
     border:2px dashed #3c5a3c;border-radius:20px;background:var(--bg2);
-    padding:28px 18px;text-align:center;transition:border-color .15s,background .15s;
+    padding:22px 18px;text-align:center;transition:border-color .15s,background .15s;
   }
   .dropzone.drag{border-color:var(--green);background:var(--green-d)}
-  .dropzone .dz-title{font-size:19px;font-weight:900;margin:0 0 6px}
-  .dropzone .dz-sub{color:var(--muted);margin:0 auto 16px;max-width:560px;font-size:15px}
+  .dropzone .dz-title{font-size:19px;font-weight:900;margin:0 0 14px}
   .dropzone .dz-formats{color:var(--faint);font-size:13.5px;margin:14px 0 0}
   .dz-btn{
     min-height:56px;border:0;border-radius:14px;background:var(--green);color:#04150a;
@@ -472,17 +455,8 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação · v8 — detector GD/SCEE, reclassificação e sensibilidade de histórico curto</div>
-    <h1>Identificador de contas: <span class="hl">passa ou não passa?</span></h1>
-    <p class="sub">Envie a conta de luz em PDF ou foto (JPEG, PNG e outros) para o sistema ler o texto aqui no navegador — ou preencha manualmente. Ele identifica cada informação do talão (cliente, conta, fornecimento, medição, itens, tributos, histórico, débitos e avisos), confere os números entre si e devolve o veredito com o motivo (“Não passa, porque…”), a conta da média líquida e as mensagens prontas para copiar. Na v8: <b>detector GD/SCEE</b> (geração própria vira INCERTO, não reprovação automática), <b>reclassificação Baixa Renda → Residencial</b> sem reprovar pelo aviso, e <b>sensibilidade de histórico curto/pré-ligação</b> com o X calculado dos meses faltantes.</p>
-    <div class="team" aria-label="Equipe">
-      <span><b>Guilherme</b></span><span><b>Arthur</b></span><span><b>Luan</b></span><span><b>Luddy</b></span>
-    </div>
-    <div class="notice" role="note">
-      <p><b>Como a equipe compartilha:</b> cada pessoa abre a sua cópia desta página no celular, sem login. Não existe histórico central compartilhado — o registro da equipe é o <b>resumo da triagem copiado para o WhatsApp</b> (botão no resultado).</p>
-      <p><b>Documento do cliente não sai deste aparelho:</b> a leitura (PDF e OCR da foto) acontece 100% no navegador. Os dados do cliente (nome, endereço, código de instalação) aparecem <b>só durante a validação</b>, no painel próprio, e são <b>apagados ao concluir</b> — nunca entram nos textos copiáveis. CPF/CNPJ ficam sempre mascarados.</p>
-      <p>A configuração por distribuidora vale só nesta sessão e neste aparelho; para a equipe usar a mesma, copie o texto de exportação na aba <b>Configuração</b> e cada um importa no seu aparelho.</p>
-    </div>
+    <div class="brandline"><span class="dot" aria-hidden="true"></span> Conexão Green · pré-validação · v8</div>
+    <h1>Passa ou <span class="hl">não passa?</span></h1>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Seções">
@@ -496,24 +470,16 @@
   <section class="view active" id="view-doc" role="tabpanel" aria-labelledby="tab-doc">
     <div class="concluido hidden" id="concluido-box" aria-live="polite"></div>
     <div class="card">
-      <h2>Identificar só pelas fotos</h2>
-      <p class="hint">Fotografe a conta (pode ser em várias fotos: frente, histórico de consumo, verso) ou envie PDF/print. Os campos se preenchem sozinhos pela imagem — o dicionário completo do talão: titular, endereço/CEP, UC, referência, vencimento, total, fatura/chave/protocolo, classe, tensão, medidor e leituras, todos os itens, tributos, histórico mês a mês, débitos e avisos — com selo de confiança, conferências cruzadas e medidor de completude. Se os campos críticos estiverem nítidos, o veredito sai direto, com o motivo. O formulário manual vira só correção/fallback.</p>
-
-      <div class="privacy-local" role="note">
-        <p><b>O documento não sai deste aparelho.</b> PDF e foto são lidos só no navegador (nenhum arquivo é enviado para servidor). Só as bibliotecas públicas de leitura são baixadas por CDN, na primeira leitura.</p>
-        <p>Nome do titular, endereço/CEP, código da UC, número da fatura, medidor e todo o dicionário de campos aparecem no painel agrupado <b>“Dados do cliente — só durante a validação”</b>, para você conferir a conta inteira, e são <b>apagados ao concluir a validação</b> (ou ao limpar / iniciar nova triagem). Eles <b>não entram</b> no resumo da equipe, na mensagem ao cliente nem no checklist. CPF/CNPJ ficam sempre mascarados; código de barras, chave de acesso e protocolo aparecem só com os últimos 4 dígitos; QR Pix só registra presença. Se enviar RG/CNH, os dados pessoais <b>não são extraídos nem exibidos</b> — o sistema só marca “documento enviado” e estima a legibilidade.</p>
-      </div>
 
       <div class="dropzone" id="dropzone">
-        <p class="dz-title">Fotografe a conta de luz</p>
-        <p class="dz-sub">Uma foto da fatura inteira ou várias fotos da mesma conta (frente + histórico + verso), e o documento do titular junto se quiser. Um cliente por triagem. A leitura começa sozinha e os campos se preenchem pela imagem.</p>
+        <p class="dz-title">Conta de luz — foto ou PDF</p>
         <div class="dz-btns">
           <button type="button" class="dz-btn camera" id="btn-doc-camera">Fotografar agora</button>
           <button type="button" class="dz-btn secondary" id="btn-doc-pick">Escolher fotos / PDF</button>
         </div>
         <input type="file" id="doc-camera" accept="image/*" capture="environment" class="hidden" aria-label="Fotografar a conta de luz com a câmera">
         <input type="file" id="doc-input" accept="image/*,application/pdf" multiple class="hidden" aria-label="Enviar conta de luz ou documento em PDF ou imagem">
-        <p class="dz-formats">Ou arraste e solte aqui · PDF, JPEG, PNG, WebP, BMP e GIF · foto de WhatsApp comprimida também entra: o sistema amplia, endireita, reforça contraste/nitidez e tenta várias leituras — conta difícil vira “conta provável” para você confirmar, nunca é descartada sozinha</p>
+        <p class="dz-formats">ou arraste aqui</p>
       </div>
 
       <div class="file-list" id="doc-files" aria-live="polite"></div>
@@ -521,7 +487,7 @@
       <div class="doc-actions">
         <button type="button" class="primary" id="btn-doc-read" disabled>Ler documentos</button>
         <button type="button" class="ghost hidden" id="btn-doc-cancel">Cancelar leitura</button>
-        <button type="button" class="danger" id="btn-doc-clear">Apagar documentos, texto e dados do cliente</button>
+        <button type="button" class="danger" id="btn-doc-clear">Apagar tudo</button>
       </div>
       <div class="progress-wrap" id="doc-progress-wrap">
         <div class="progress-track"><div class="progress-bar" id="doc-progress-bar"></div></div>
@@ -530,24 +496,22 @@
       <p class="doc-status" id="doc-status" role="status" aria-live="polite"></p>
 
       <div class="review hidden" id="doc-review">
-        <h3>Autocomplete pela imagem — o que foi lido</h3>
-        <p class="hint">Campo com <b>confiança alta</b> já está aceito automaticamente. Confiança média é sugestão: confirme com 1 toque. Baixa/não encontrado fica em destaque para você escolher tocando, sem digitar. Cada campo mostra o trecho de origem (mascarado) e de qual foto veio. Os dados pessoais legíveis ficam só no painel do cliente, abaixo.</p>
+        <h3>O que foi lido</h3>
         <div class="quality" id="doc-quality"></div>
         <div id="doc-cliente"></div>
         <div class="confirm-box hidden" id="doc-confirm-box"></div>
         <div class="btnrow" style="margin-bottom:14px">
-          <button type="button" id="btn-doc-sem-beneficios">Conferi a fatura: nenhum benefício impeditivo nem geração própria (Tarifa Social/Branca, reativa, GD/SCEE)</button>
+          <button type="button" id="btn-doc-sem-beneficios">Conferi: sem benefício impeditivo nem GD</button>
         </div>
         <div class="review-grid" id="doc-review-fields"></div>
 
         <div class="doc-actions">
           <button type="button" class="primary" id="btn-doc-apply">Ver veredito</button>
-          <button type="button" class="ghost" id="btn-doc-apply-only">Só preencher o formulário manual</button>
+          <button type="button" class="ghost" id="btn-doc-apply-only">Só preencher formulário</button>
         </div>
 
         <div style="margin-top:20px">
-          <button type="button" class="helperbtn" id="btn-doc-text-toggle" aria-expanded="false" style="margin-bottom:0">Mostrar texto extraído (mascarado — fica neste aparelho)</button>
-          <p class="help" style="color:var(--faint);font-size:13.5px;margin:8px 0 0">Aviso: nome, endereço, CPF/CNPJ e códigos estão mascarados aqui — os dados legíveis ficam só no painel do cliente, durante a validação. Este texto nunca entra no resumo da equipe nem na mensagem ao cliente. Documento pessoal (RG/CNH) não aparece aqui.</p>
+          <button type="button" class="helperbtn" id="btn-doc-text-toggle" aria-expanded="false" style="margin-bottom:0">Texto extraído (mascarado)</button>
           <pre class="doc-text hidden" id="doc-text"></pre>
         </div>
       </div>
@@ -558,20 +522,18 @@
   <section class="view" id="view-triagem" role="tabpanel" aria-labelledby="tab-triagem">
     <div class="grid">
       <div class="card">
-        <h2>Dados da conta</h2>
-        <p class="hint">Preencha manualmente ou use a aba <b>Pelas fotos</b> para o sistema preencher a partir da fatura. Neste formulário manual, só o que decide a elegibilidade — nome, endereço e código de instalação aparecem apenas no painel do cliente da leitura pelas fotos, durante a validação, e são apagados ao concluir.</p>
 
         <div class="examples">
-          <span class="lbl">Exemplos de teste — toque para preencher e ver o veredito</span>
-          <button type="button" data-example="guia">Exemplo do guia → PASSA</button>
-          <button type="button" data-example="tri180">Trifásica 180 kWh → NÃO PASSA</button>
+          <span class="lbl">Exemplos</span>
+          <button type="button" data-example="guia">Guia → PASSA</button>
+          <button type="button" data-example="tri180">Tri 180 → NÃO PASSA</button>
           <button type="button" data-example="icms12">ICMS 12% → INCERTO</button>
-          <button type="button" data-example="pendencia">Débito + doc. só frente → PENDÊNCIA</button>
+          <button type="button" data-example="pendencia">Pendência</button>
         </div>
 
         <form id="form" novalidate>
           <fieldset>
-            <legend><span class="n">1</span> Quem está triando e qual é a conta</legend>
+            <legend><span class="n">1</span> Conta</legend>
             <div class="row2">
               <div class="field">
                 <label for="f-operator">Operador</label>
@@ -584,9 +546,8 @@
                 </select>
               </div>
               <div class="field">
-                <label for="f-code">Código interno da triagem <span style="color:var(--faint);font-weight:600">(opcional)</span></label>
+                <label for="f-code">Código da triagem (opcional)</label>
                 <input type="text" id="f-code" placeholder="Ex.: 2026-12-16-01" autocomplete="off">
-                <p class="help">Se deixar vazio, o resumo gera um código com data e hora.</p>
               </div>
             </div>
             <div class="field">
@@ -601,22 +562,21 @@
                 <button type="button" data-value="tri" aria-pressed="false">Trifásica<br><small>abate 100</small></button>
                 <button type="button" data-value="nao-sei" class="warn" aria-pressed="false">Não sei</button>
               </div>
-              <p class="help">Está escrito na fatura. Se não souber, o sistema calcula os 3 cenários.</p>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend><span class="n">2</span> Consumo do histórico</legend>
+            <legend><span class="n">2</span> Consumo</legend>
             <div class="field">
               <label for="f-consumos">Consumos mensais em kWh</label>
-              <textarea id="f-consumos" placeholder="Cole a sequência do histórico da fatura. Ex.:&#10;150, 160, 170, 145, 155, 165" autocomplete="off"></textarea>
-              <p class="help"><span class="warnline">kWh, não R$.</span> Aceita vírgula, espaço ou uma linha por mês. Não arredonde para cima — digite como está na fatura.</p>
+              <textarea id="f-consumos" placeholder="Ex.: 150, 160, 170, 145, 155, 165" autocomplete="off"></textarea>
+              <p class="help"><span class="warnline">kWh, não R$.</span></p>
               <div class="consumo-preview" id="consumo-preview" aria-live="polite"></div>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend><span class="n">3</span> Perfil da conta</legend>
+            <legend><span class="n">3</span> Perfil</legend>
             <div class="field">
               <label for="f-group">Grupo / classe</label>
               <select id="f-group">
@@ -645,7 +605,7 @@
           </fieldset>
 
           <fieldset>
-            <legend><span class="n">4</span> Titular, débito e documentos</legend>
+            <legend><span class="n">4</span> Titular e documentos</legend>
             <div class="row2">
               <div class="field">
                 <label for="f-titular">Tipo de titular</label>
@@ -695,7 +655,6 @@
                 <button type="button" data-value="desatualizada" class="warn" aria-pressed="false">Desatualizada</button>
                 <button type="button" data-value="nao" class="warn" aria-pressed="false">Não tenho</button>
               </div>
-              <p class="help">Prefira o PDF do app/site da distribuidora — foto cortada ou borrada gera devolutiva.</p>
             </div>
             <div class="field">
               <span class="flabel" id="lbl-documento">Documento frente e verso (e complementares, se PJ/procuração)?</span>
@@ -715,23 +674,15 @@
             </div>
           </fieldset>
 
-          <button type="button" class="helperbtn" id="btn-padrao-ok">Já conferi na fatura e está tudo ok nos itens 3 e 4 — marcar padrão</button>
+          <button type="button" class="helperbtn" id="btn-padrao-ok">Itens 3 e 4 ok — marcar padrão</button>
           <button type="submit" class="identify" id="btn-identificar">Identificar conta</button>
-          <button type="button" class="clearbtn" id="btn-limpar">Nova triagem — apagar dados do cliente e limpar</button>
-          <p class="privacy">Nada do que você digita ou envia aqui sai do aparelho ou fica salvo. Ao concluir a validação, documentos, imagens, texto OCR, painel do cliente e campos são apagados; restam só os textos anonimizados para copiar. O registro da equipe é o resumo copiado (sem nome, endereço nem código de instalação).</p>
+          <button type="button" class="clearbtn" id="btn-limpar">Nova triagem — apagar tudo</button>
         </form>
       </div>
 
       <div class="card result" id="result-card" aria-live="polite">
         <div class="placeholder" id="result-placeholder">
-          <p class="big">O veredito aparece aqui</p>
-          <p>Fotografe a conta na aba <b>Pelas fotos</b>, revise os campos e toque em <b>Usar na triagem</b> — ou preencha manualmente e toque em <b>Identificar conta</b>. Você recebe:</p>
-          <ul class="reflist">
-            <li><b>PASSA</b>, <b>NÃO PASSA</b>, <b>PENDÊNCIA</b> ou <b>INCERTO</b>, com a conta da média líquida;</li>
-            <li>a conferência item a item, mesmo quando um item já decide;</li>
-            <li>o próximo passo e 3 textos prontos para copiar: resumo da equipe, mensagem ao cliente e checklist do que falta.</li>
-          </ul>
-          <p class="disclaimer">Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora.</p>
+          <p class="big">Veredito aqui</p>
         </div>
         <div id="result-body" class="hidden"></div>
       </div>
@@ -741,9 +692,8 @@
   <!-- ================= CONFIGURAÇÃO ================= -->
   <section class="view" id="view-config" role="tabpanel" aria-labelledby="tab-config">
     <div class="card">
-      <h2>Configuração por distribuidora</h2>
-      <p class="hint">Hoje tudo nasce com a referência geral do guia — <b>mínimo de 100 kWh líquidos/mês</b> — e o selo <span class="badge">regra geral — aguardando tabela do Luan</span>. Quando a tabela chegar, preencha aqui: a triagem passa a usar a regra local, sem reconstruir nada. A regra local vence a geral.</p>
-      <p class="hint">A configuração vale só nesta sessão e neste aparelho (não sincroniza sozinha entre celulares). Para a equipe inteira usar a mesma, exporte o texto abaixo, mande no grupo e cada um importa na sua cópia.</p>
+      <h2>Configuração</h2>
+      <p class="hint">Regra local vence a geral (100 kWh líquidos). Vale só nesta sessão.</p>
 
       <div class="cfg-tools">
         <div class="field" style="margin:0">
@@ -753,17 +703,16 @@
       </div>
       <div class="cfg-list" id="cfg-list"></div>
 
-      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Descontos e benefícios</h3>
-      <p class="hint">Cada desconto abaixo é procurado no texto da conta (tolerante a acento, caixa e ruído de OCR, ex.: “DESCONTO SOC1AL”). <b>Identificou, reprova imediatamente</b> — a não ser que a regra tenha um <b>critério</b> preenchido: aí só reprova se o critério for atendido. Sem critério = reprova na hora ao identificar. Escreva os padrões do jeito que aparecem na conta, um por linha; use <b>+</b> quando duas frases precisam aparecer juntas (ex.: as duas faixas de consumo). Padrões novos valem para as próximas leituras de foto/PDF.</p>
+      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Descontos</h3>
+      <p class="hint">Identificado = reprova, salvo critério. Um padrão por linha; <b>+</b> = frases juntas.</p>
       <div id="desc-list"></div>
       <div class="btnrow" style="margin-bottom:8px">
         <button type="button" id="btn-desc-add">Adicionar desconto</button>
       </div>
 
-      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Exportar / importar para a equipe</h3>
-      <p class="hint">Exporte, copie e mande no WhatsApp da equipe. Quem receber cola no campo de importação e toca em aplicar — a configuração fica igual no aparelho dela. A exportação leva <b>as distribuidoras e a tabela de descontos</b> juntas.</p>
+      <h3 style="margin:26px 0 8px;font-size:17px;font-weight:900">Exportar / importar</h3>
       <div class="field">
-        <label for="cfg-export">Configuração atual (texto para copiar)</label>
+        <label for="cfg-export">Configuração atual</label>
         <textarea id="cfg-export" readonly></textarea>
       </div>
       <div class="btnrow" style="margin-bottom:18px">
@@ -771,11 +720,11 @@
         <button type="button" class="danger" id="btn-cfg-reset">Voltar tudo à regra geral</button>
       </div>
       <div class="field">
-        <label for="cfg-import">Colar configuração recebida da equipe</label>
-        <textarea id="cfg-import" placeholder="Cole aqui o texto exportado por outro aparelho…"></textarea>
+        <label for="cfg-import">Configuração recebida</label>
+        <textarea id="cfg-import" placeholder="Cole o texto exportado…"></textarea>
       </div>
       <div class="btnrow">
-        <button type="button" class="primary" id="btn-cfg-import">Aplicar configuração colada</button>
+        <button type="button" class="primary" id="btn-cfg-import">Aplicar</button>
       </div>
     </div>
   </section>
@@ -784,119 +733,67 @@
   <section class="view" id="view-ref" role="tabpanel" aria-labelledby="tab-ref">
     <div class="refgrid">
       <div class="card refcard">
-        <h3>A regra da média líquida</h3>
-        <p class="hint" style="margin-bottom:10px">Média líquida = média bruta do histórico − custo de disponibilidade do padrão. Com o mínimo líquido de referência de <b>100 kWh/mês</b>:</p>
+        <h3>Média líquida</h3>
         <table>
           <thead><tr><th>Ligação</th><th>Abater</th><th>Bruto mínimo</th></tr></thead>
           <tbody>
-            <tr><td>Monofásica</td><td><b>30 kWh</b></td><td><b>130 kWh/mês</b></td></tr>
-            <tr><td>Bifásica</td><td><b>50 kWh</b></td><td><b>150 kWh/mês</b></td></tr>
-            <tr><td>Trifásica</td><td><b>100 kWh</b></td><td><b>200 kWh/mês</b></td></tr>
+            <tr><td>Monofásica</td><td><b>30</b></td><td><b>130 kWh/mês</b></td></tr>
+            <tr><td>Bifásica</td><td><b>50</b></td><td><b>150 kWh/mês</b></td></tr>
+            <tr><td>Trifásica</td><td><b>100</b></td><td><b>200 kWh/mês</b></td></tr>
           </tbody>
         </table>
-        <ul class="reflist" style="margin-top:14px">
-          <li><b>kWh, não R$</b> — tarifa, imposto e iluminação pública mudam o valor sem aumentar o consumo elegível.</li>
-          <li><b>Nunca arredonde para cima</b> para “fazer passar”.</li>
-          <li>Exemplo do guia: 1.900 kWh em 12 meses → média bruta 158,3 → bifásica sobra <b>108,3 (passa)</b>; trifásica sobra <b>58,3 (não passa)</b>.</li>
-          <li>O mínimo e o período de histórico variam por distribuidora — a regra local vence a geral.</li>
-        </ul>
+        <p class="hint" style="margin:12px 0 0">Mínimo líquido: 100 kWh/mês (regra geral). kWh, não R$.</p>
       </div>
 
-      <div class="card refcard">
-        <h3><span class="tag fail">NÃO PASSA</span> Reprovação de perfil — não cadastrar</h3>
+      <details class="card refcard">
+        <summary><span class="tag fail">NÃO PASSA</span> Não cadastrar</summary>
         <ul class="reflist">
-          <li>Distribuidora fora da cobertura — no APN de dez/2026: <b>Enel SP, CPFL Piratininga SP e DF</b>.</li>
-          <li>Média líquida abaixo do mínimo da distribuidora.</li>
-          <li><b>Grupo A</b> (alta tensão) ou <b>B optante</b> / transformador próprio.</li>
-          <li><b>Tarifa Social</b> ou outro desconto social ativo.</li>
-          <li>Qualquer <b>desconto da tabela</b> (aba Configuração → Descontos e benefícios) identificado na conta: <b>reprova imediatamente</b>, salvo regra com critério preenchido — aí só reprova se o critério for atendido. O veredito cita o desconto e onde foi achado (classificação, itens, aviso ou cabeçalho), e o item a item lista cada desconto procurado, achado ou não achado.</li>
-          <li><b>Tarifa Branca</b> ou <b>energia reativa</b> cobrada.</li>
-          <li>Desconto Social da <b>Lei 15.235/2025</b> (cabeçalho de redução, classe — mesmo hifenizada, “de-sconto” — e faixas “Energia até 120” + “acima de 120/121”), Tarifa Social com <b>redução em R$ no aviso</b> (Lei 10.438) e Baixa Renda com itens “0 a 120 [kWh] 100.00%” + subvenção/crédito negativo.</li>
-          <li><b>CNPJ</b> baixado, inativo ou inapto.</li>
+          <li>Fora da cobertura: <b>Enel SP, CPFL Piratininga SP, DF</b>.</li>
+          <li>Média líquida abaixo do mínimo.</li>
+          <li><b>Grupo A</b> ou <b>B optante</b>.</li>
+          <li><b>Tarifa/Desconto Social</b>, <b>Tarifa Branca</b>, <b>energia reativa</b> ou desconto da tabela identificado.</li>
+          <li><b>CNPJ</b> baixado/inativo/inapto.</li>
           <li>Titular <b>falecido</b> ou <b>sem assinatura digital</b>.</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card refcard">
-        <h3><span class="tag pend">PENDÊNCIA</span> Devolutiva corrigível — corrigir e reenviar</h3>
+      <details class="card refcard">
+        <summary><span class="tag pend">PENDÊNCIA</span> Corrigir e reenviar</summary>
         <ul class="reflist">
-          <li>Fatura cortada, borrada, incompleta, desatualizada ou sem histórico — pedir o <b>PDF do app/site da distribuidora</b>.</li>
-          <li>Documento só pela frente — pedir <b>frente e verso</b>.</li>
-          <li>Falta documento complementar de PJ, procuração, igreja ou condomínio.</li>
-          <li><b>Débito aberto</b> sem comprovante de pagamento — incluindo <b>“Conta Mês Anterior”</b>, <b>parcelamento ativo (Parcela Art. 321/323 ou Parcela 0001/0002)</b>, bloco “Débitos que sujeitam ao corte” (inclusive previsão “Imediata”), “CONSTA DÉBITO” e débitos mais antigos listados: pedir quitação/comprovante ou confirmar a regra local. Encargos com “pg dd/mm” são de conta já paga — não são débito aberto.</li>
-          <li><b>Suspensão já consumada</b> (“regularize o motivo da suspensão… rescisão contratual, Art. 140”): pendência citando a data de rescisão — inclusive quando a data vem zerada (“00/00/0000”, aviso válido sem data). <b>“Religação Normal”</b> nos itens é sinal de corte anterior no item a item.</li>
-          <li><b>Juros de mora, multa por atraso e atualização monetária</b> sozinhos são atraso já faturado nesta conta: sinal de atenção no item a item, não pendência automática. <b>“Débitos de outros serviços”</b> (terceiro) fica fora da trava.</li>
-          <li>Cliente não concluiu o link de <b>assinatura/token</b>.</li>
-          <li>Cada devolutiva pode reiniciar o prazo — corrija tudo de uma vez antes de reenviar.</li>
+          <li>Fatura incompleta/desatualizada — pedir o <b>PDF da distribuidora</b>.</li>
+          <li>Documento só pela frente — <b>frente e verso</b>.</li>
+          <li>Falta complementar (PJ, procuração, igreja, condomínio).</li>
+          <li><b>Débito/parcelamento</b> sem comprovante; <b>suspensão consumada</b> sem regularização.</li>
+          <li>Assinatura/token não concluído.</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card refcard">
-        <h3><span class="tag inc">INCERTO</span> Pausar e confirmar antes de enviar</h3>
+      <details class="card refcard">
+        <summary><span class="tag inc">INCERTO</span> Confirmar antes</summary>
         <ul class="reflist">
-          <li><b>ICMS abaixo de 17%</b> ou não informado — regra geral com exceções por usina/distribuidora; sem a tabela local, nunca reprova sozinho. Em SP, quando a faixa do mês e a faixa da média divergem (ex.: mês 197 kWh → 12%; média 217,5 → 18%), as duas aparecem lado a lado.</li>
-          <li><b>Geração própria GD/SCEE</b> (Energia SCEE s/ ICMS, Energia compensada GD I, saldo de geração, sistema de compensação): UC com geração própria — confirmar adesão e base da média (bruto do histórico × faturado). O ICMS da UC vem da linha de energia, nunca das linhas GD (0%).</li>
-          <li><b>Reclassificado</b> de Baixa Renda para Residencial: o aviso não reprova — benefício decide-se por classe + itens; fica INCERTO “reclassificado — carência a confirmar”.</li>
-          <li><b>Histórico curto / pré-ligação</b> (menos de 12 meses impressos, ou meses com “Dias de Faturam. 0”): INCERTO com sensibilidade numérica — média com e sem os meses pré-ligação e o X que os meses faltantes precisariam ter. Nunca completar com zero. A 13ª linha fica guardada/exibida; a média usa 12.</li>
-          <li>Conta <b>rural B2</b> — classe rural, confirmar aceite; não é reprovação automática.</li>
-          <li>Distribuidora “outra/não sei”, cota em espera ou <b>troca de titularidade obrigatória</b> a confirmar.</li>
-          <li>Qualquer item que não esteja claro na fatura (grupo, benefício, débito, ligação).</li>
-          <li>Na dúvida, pare e confirme com o Luan, a tabela vigente ou o sistema — não chute no cadastro.</li>
+          <li><b>ICMS &lt; 17%</b> ou não informado (SP: faixa do mês × faixa da média).</li>
+          <li><b>GD/SCEE</b> (geração própria).</li>
+          <li><b>Reclassificado</b> Baixa Renda → Residencial.</li>
+          <li><b>Histórico curto/pré-ligação</b>.</li>
+          <li>Rural <b>B2</b>; distribuidora/cota a confirmar.</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="card refcard">
-        <h3>Como falar com o cliente</h3>
+      <details class="card refcard">
+        <summary>Com o cliente</summary>
         <ul class="reflist">
-          <li>Diga <b>“passou na pré-análise”</b>, nunca “aprovado”.</li>
-          <li>Pré-validação não é aprovação final — <b>quem aprova é a análise da iGreen com a distribuidora</b>.</li>
-          <li>Peça a conta completa em PDF antes de pedir documento: primeiro confira se a conta entra.</li>
-          <li>Se não passar no consumo, explique a conta (média − mínimo da ligação) e deixe a porta aberta se o consumo subir.</li>
+          <li>“Passou na pré-análise” — nunca “aprovado”.</li>
+          <li>Quem aprova é a análise da iGreen com a distribuidora.</li>
         </ul>
-      </div>
+      </details>
 
       <div class="card refcard">
-        <h3>Pelas fotos: foto difícil e PDF</h3>
-        <ul class="reflist">
-          <li><b>Melhor entrada:</b> o PDF da fatura baixado do app/site da distribuidora — o texto já vem embutido e a leitura é exata. Se os valores do gráfico de histórico não estiverem na camada de texto, o sistema renderiza a página e lê o gráfico com OCR por região mesmo assim; sequência solta de números é pareada kWh×dias (28–33) e o mês atual é conferido contra TUSD = TE = medidor. A página institucional (verso genérico da CPFL) é ignorada na leitura.</li>
-          <li>PDF escaneado e foto passam por OCR em português aqui no aparelho, com ampliação, contraste e mais de uma tentativa quando a confiança fica baixa.</li>
-          <li>Foto tremida, escura, inclinada, com sombra/reflexo, de tela, cortada ou comprimida pelo WhatsApp: o sistema amplia até ~3.000 px, endireita a inclinação e a perspectiva da folha, e roda um <b>ensemble de tentativas</b> (contraste local, nitidez, limiar adaptativo, divisão de fundo, canal de cor, inversão, suavização anti-moiré, rotações, regiões do topo/histórico/itens e passes só de dígitos/meses/palavras-chave), fundindo por <b>votação por campo</b>. Campo dividido mostra as alternativas (“li 180 ou 130?”) para você tocar na certa. Com qualquer sinal de conta, ela entra como <b>conta provável</b> para confirmação de 1 toque — nunca é ignorada. Se mesmo assim não reconhecer, o botão <b>“É uma conta de luz”</b> no arquivo força a leitura.</li>
-          <li>Quando um bloco some na foto, o sistema cruza os outros: ligação pelo custo de disponibilidade (30/50/100) ou pela tensão, consumo do mês pelos itens TUSD/TE ou pelo medidor, distribuidora pela cidade/UF. Toda inferência vem marcada <b>“inferido — confirme”</b>, nunca silenciosa.</li>
-          <li>Se faltar um bloco (histórico, ligação, ICMS…), o sistema mantém o que leu e pede foto complementar só daquele bloco. Aproxime, foque no <b>histórico de consumo</b>, evite sombra e reflexo — ou peça o PDF ao cliente.</li>
-          <li>Sempre revise os campos extraídos: campo “não encontrado” vira <b>não sei</b> e o veredito fica incerto até você confirmar.</li>
-          <li>RG/CNH enviado junto — inclusive <b>CNH digital em PDF</b> (SENATRAN) e RG/CIN digital — só marca presença e legibilidade: nome, número e datas não são extraídos, exibidos nem copiados.</li>
-          <li>Da conta, nome do titular, endereço/cidade, código da UC, número/série/data de emissão da fatura aparecem no painel do cliente <b>só durante a validação</b> e são apagados ao concluir, limpar ou iniciar nova triagem. CPF/CNPJ sempre mascarados; código de barras só com os últimos 4 dígitos; nenhum dado pessoal entra nos textos copiáveis.</li>
-          <li><b>Titular, UC e fatura</b> são lidos por votação entre os blocos da conta (na CPFL, o nome aparece no topo e junto à classificação/CPF mascarado; a UC nova tem formato <b>d.ddd.ddd.ddd-dd</b> e também aparece no aviso de troca de código; o número da fatura confere com a <b>chave de acesso de 44 dígitos</b>). Número do medidor nunca vira UC. Campo abaixo de confiança alta pede confirmação de 1 toque mostrando o recorte lido, divergência vira alternativas para tocar, e campo não encontrado pede foto só daquele bloco — sem travar o veredito.</li>
-        </ul>
-      </div>
-
-      <div class="card refcard">
-        <h3>v8 — GD/SCEE, reclassificação e histórico curto (sobre o dicionário de 54 campos da v7)</h3>
-        <ul class="reflist">
-          <li><b>Grupos do painel:</b> Cliente (titular PF/PJ, endereço, cidade/UF, CEP, CPF/CNPJ mascarado) · Conta (distribuidora, UC nova e antiga, conta contrato, referência, vencimento, total, fatura/série/emissão, chave de acesso, protocolo, contingência, código de barras só últimos 4, QR Pix só presença) · Fornecimento (classe, subclasse, mono/bi/tri, tensão e limites, modalidade, grupo A/B, B optante) · Medição (medidor, leituras, constante, dias, datas, origem lida/estimada, consumo do mês) · Itens (TUSD, TE, bandeira e dias, iluminação pública, multa, juros, atualização, conta mês anterior, parcelas Art. 321/323, outros serviços, CDE/escassez hídrica, descontos, total da distribuidora) · Tributos (ICMS, PIS/PASEP e COFINS com base, alíquota e valor) · Histórico (mês/ano, kWh, dias, média kWh/dia) · Débitos/Avisos (reaviso de corte, avisos, troca de código UC REN 1095/24, IBS/CBS simulados sem cobrança). Cada campo tem selo de confiança; abaixo de alta, confirmação de 1 toque com o recorte; divergência vira alternativas para tocar.</li>
-          <li><b>Modelos por distribuidora:</b> CPFL Paulista DANF3E e Cemig aprendidos dos casos reais C01–C05; genérico DANF3E/NF3e como fallback; rótulos das demais (Enel, Neoenergia, Equatorial, Energisa, Copel, Celesc, EDP, Light, RGE/CEEE) reconhecidos — “Nº da Unidade Consumidora”, “Conta Contrato”, “Código do Cliente”, “Instalação”, histórico em tabela ou gráfico. Campo que falta pede foto do bloco certo pelo nome dele no layout da distribuidora, sem travar o veredito. O medidor de completude mostra “identificados X de Y campos; faltam: …”.</li>
-          <li><b>Conferências cruzadas:</b> leitura atual − anterior × constante = consumo do mês; média kWh/dia × dias = kWh (Cemig); TUSD = TE = consumo = medidor; soma dos itens = total (±R$ 0,02); nº da nota × chave de acesso; mês atual do histórico × itens; base × alíquota ≈ valor do tributo; histórico em meses decrescentes sem duplicar na fusão de várias fotos da mesma conta. Divergência nunca é chute silencioso: vira alternativa de 1 toque.</li>
-          <li><b>Julgamentos como regra:</b> mês faltante mostra a sensibilidade (“só muda o veredito se for menor que X kWh”, X calculado); médias de 12 e de 6 meses lado a lado quando divergem do corte (“período oficial a confirmar”); nota em contingência marcada para confirmação, sem reprovar sozinha; bloco “débitos que sujeitam ao corte” é pendência citando mês, valor e previsão de corte.</li>
-          <li><b>v8 — assinaturas novas:</b> Desconto Social Lei 15.235/2025 (faixas “Energia até 120” + “acima de 120” ou “acima de 121”, cabeçalho “Fatura com redução para aplicação do desconto social”, hífen/quebra normalizados antes da busca); Tarifa Social só no aviso com valor reprova, cabeçalho genérico da Lei 10.438 sem valor não reprova sozinho; Baixa Renda com subvenção; reclassificação detectada sem reprovar pelo aviso. Layout de <b>reimpressão Cemig</b> (P&amp;B/PDF “REIMPRESSÃO”, sem origem de leitura, com “NOTIFICAÇÃO DE DÉBITO(S)”) é variante do modelo Cemig. “Bandeira Amarela - Já Incluído” com valor é informativo e fica fora da soma dos itens. Tolerâncias: ICMS truncado por item (±R$ 0,01/item), média kWh/dia truncada (±0,3 kWh) e dias de faturamento de 15 a 44 aceitos quando média×dias fecha. Rasura/manuscrito são sinalizados pedindo confirmação; manuscrito de pagamento nunca quita débito.</li>
-          <li><b>Limites honestos:</b> anotação manuscrita/rasura é detecção best-effort pelo texto lido (ex.: “Pg via pix” transcrito pelo OCR) — manuscrito pode não ser lido, e <b>nunca limpa débito</b>: com sinal de anotação, peça o comprovante. Layout novo de distribuidora entra pelo modelo genérico e pode pedir mais confirmações; cada conta nova que a equipe mandar vira modelo aprendido. Tudo continua local: nenhum documento sai do aparelho, sem armazenamento local, painel só durante a validação e concluir apaga tudo.</li>
-        </ul>
-      </div>
-
-      <div class="card refcard">
-        <h3>Testar o extrator de texto (conta sintética)</h3>
-        <p class="hint">Roda o identificador sobre contas sintéticas (titulares fictícios; layout/valores dos casos reais C01–C10, réplicas v8 C12/C15/C17/C25/C27/C30/C33/C35/C40/C43/C45/C47/C51/C53/C55/C56, kit A–D e escada de degradação N1–N7) e confere extração, dicionário, mascaramento, resumos sem dados pessoais e vereditos — com contagens de extrator e de motor separadas, sem nenhum dado real.</p>
+        <h3>Testes</h3>
         <div class="btnrow">
-          <button type="button" class="primary" id="btn-parsertest">Rodar teste do extrator</button>
+          <button type="button" class="primary" id="btn-parsertest">Extrator + motor</button>
+          <button type="button" class="primary" id="btn-selftest">Motor (12 casos)</button>
         </div>
         <div class="testout" id="parsertestout" aria-live="polite"></div>
-      </div>
-
-      <div class="card refcard">
-        <h3>Testar o motor de regras</h3>
-        <p class="hint">Roda os 12 casos de validação da especificação (exemplo do guia, trifásica 180, Tarifa Social, Grupo A, ICMS 12%, B2, pendências, Enel SP, ligação “não sei” e CNPJ inapto) contra as regras atuais desta página.</p>
-        <div class="btnrow">
-          <button type="button" class="primary" id="btn-selftest">Rodar os 12 casos</button>
-        </div>
         <div class="testout" id="testout" aria-live="polite"></div>
       </div>
     </div>
@@ -951,17 +848,17 @@ var NAO_ATENDIDAS = [
 var DESCONTO = {mono:30, bi:50, tri:100};
 var LIGACAO_NOME = {mono:"Monofásica", bi:"Bifásica", tri:"Trifásica", "nao-sei":"Não sei"};
 var BENEFICIOS = [
-  {field:"tarifaSocial", nome:"Tarifa Social / desconto social", pergunta:"Tem Tarifa Social ou outro desconto social?",
-   motivoFail:"Tarifa Social/desconto social ativo reprova o perfil — não cadastrar.",
+  {field:"tarifaSocial", nome:"Tarifa Social / desconto social", pergunta:"Tarifa Social / desconto social?",
+   motivoFail:"Tem Tarifa Social/desconto social ativo.",
    cliente:"sua conta tem Tarifa Social/desconto social ativo, e nesse perfil o desconto da Conexão Green não entra"},
   {field:"tarifaBranca", nome:"Tarifa Branca", pergunta:"Tem Tarifa Branca?",
-   motivoFail:"Tarifa Branca reprova o perfil — não cadastrar.",
+   motivoFail:"Tem Tarifa Branca.",
    cliente:"sua conta está na Tarifa Branca, e nesse perfil o desconto da Conexão Green não entra"},
   {field:"energiaReativa", nome:"Energia reativa", pergunta:"Tem cobrança de energia reativa?",
-   motivoFail:"Energia reativa cobrada reprova o perfil — não cadastrar.",
+   motivoFail:"Tem energia reativa cobrada.",
    cliente:"sua conta tem cobrança de energia reativa, e nesse perfil o desconto da Conexão Green não entra"},
-  {field:"geracaoPropria", nome:"Geração própria (GD/SCEE)", pergunta:"Tem geração própria com compensação (GD/SCEE, placa solar etc.)?",
-   motivoFail:"UC com geração própria — confirmar adesão e base da média com o Luan/sistema antes de enviar (pergunta aberta; não reprova automático).",
+  {field:"geracaoPropria", nome:"Geração própria (GD/SCEE)", pergunta:"Geração própria (GD/SCEE)?",
+   motivoFail:"Tem geração própria — confirmar adesão e base da média.",
    cliente:"preciso confirmar uma regra da sua conta (geração própria/compensação) para fechar a conferência"}
 ];
 
@@ -1053,7 +950,7 @@ function criterioDescontoTexto(regra){
   if(regra.criterioTipo==="texto"){
     return "só reprova se também aparecer “"+(regra.criterioValor||"?")+"” na conta";
   }
-  return "sem critério — reprova imediatamente ao identificar";
+  return "sem critério — reprova ao identificar";
 }
 
 function configPadrao(){
@@ -1121,22 +1018,22 @@ function evaluate(s){
   /* --- cobertura --- */
   var ehNaoAtendida = NAO_ATENDIDAS.some(function(d){return d.id===s.distributor;});
   if(!s.distributor){
-    add("Cobertura","inc","Distribuidora não selecionada — confirme qual é antes de enviar.",
+    add("Cobertura","inc","Distribuidora não selecionada.",
         "preciso confirmar qual é a sua distribuidora para fechar a conferência");
   } else if(s.distributor==="outra"){
-    add("Cobertura","inc","Distribuidora fora da lista conhecida — confirmar cobertura e cota com o Luan/sistema antes de enviar.",
+    add("Cobertura","inc","Fora da lista — confirmar cobertura/cota.",
         "preciso confirmar se a sua distribuidora está atendida na sua região");
   } else if(ehNaoAtendida){
-    add("Cobertura","fail",distLabel(dist)+" consta como não atendida no APN de dez/2026 — não cadastrar. Confirme no sistema se algo mudou.",
+    add("Cobertura","fail",distLabel(dist)+" não atendida (APN dez/2026).",
         "na sua região ("+distLabel(dist)+") o desconto ainda não está atendendo no momento");
   } else if(cfg.cota==="fechada"){
-    add("Cobertura","fail",distLabel(dist)+" está atendida, mas a cota está fechada na configuração — não cadastrar agora.",
+    add("Cobertura","fail",distLabel(dist)+" com cota fechada.",
         "na sua região as vagas do desconto estão esgotadas no momento; assim que abrir cota, a gente retoma");
   } else if(cfg.cota==="em-espera"){
-    add("Cobertura","inc",distLabel(dist)+" está em espera de cota na configuração — confirmar disponibilidade antes de enviar.",
+    add("Cobertura","inc",distLabel(dist)+" em espera de cota — confirmar.",
         "preciso confirmar a disponibilidade de vaga na sua região para fechar a conferência");
   } else {
-    add("Cobertura","ok",distLabel(dist)+" está na lista de cobertura"+(cfg.cota==="aberta"?" e a cota consta aberta.":" (cota ainda a confirmar na tabela do Luan)."));
+    add("Cobertura","ok",distLabel(dist)+" atendida"+(cfg.cota==="aberta"?" · cota aberta.":"."));
   }
 
   /* --- consumo / média líquida ---
@@ -1152,7 +1049,7 @@ function evaluate(s){
               decimoTerceiro:consumosTodos.length>12?consumosTodos[12]:null,
               desconto:null,mediaLiquida:null,minimo:minimo,brutoMinimo:null,cenarios:null};
   var nota13 = calc.decimoTerceiro!==null
-    ? " 13ª linha ("+fmtInt(calc.decimoTerceiro)+" kWh) guardada e exibida no painel, fora da média de 12."
+    ? " 13ª linha ("+fmtInt(calc.decimoTerceiro)+" kWh) fora da média."
     : "";
   /* histórico curto/pré-ligação (v8): com truncamento ou cenários
      divergentes, o consumo não decide sozinho — INCERTO com
@@ -1162,7 +1059,7 @@ function evaluate(s){
   var histCurtoTrava = !!(histCurto && (histCurto.truncado || histCurto.cenariosDivergem));
 
   if(!meses){
-    add("Consumo (média líquida)","inc","Sem histórico de consumo em kWh — peça a conta completa com o histórico para calcular a média.",
+    add("Consumo (média líquida)","inc","Sem histórico em kWh.",
         "preciso do histórico de consumo em kWh da sua conta para calcular a média");
   } else if(s.connection==="mono"||s.connection==="bi"||s.connection==="tri"){
     var desc = DESCONTO[s.connection];
@@ -1170,15 +1067,16 @@ function evaluate(s){
     calc.desconto = desc; calc.mediaLiquida = liq; calc.brutoMinimo = minimo + desc;
     if(histCurtoTrava){
       add("Consumo (média líquida)","inc",
-        "Média parcial dos meses faturados: bruta "+fmt1(mediaBruta)+" kWh − "+desc+
-        " = "+fmt1(liq)+" kWh líquidos — mas o histórico é curto/pré-ligação e a média oficial de 12 meses não está comprovada (ver sensibilidade abaixo)."+nota13,
+        "Parcial: "+fmt1(mediaBruta)+" − "+desc+" = "+fmt1(liq)+
+        " kWh líquidos; histórico curto/pré-ligação (ver abaixo)."+nota13,
         "preciso confirmar o histórico completo de consumo da sua conta para fechar a média");
     } else if(liq >= minimo){
       add("Consumo (média líquida)","ok",
-        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, acima do mínimo de "+fmtInt(minimo)+"."+nota13);
+        fmt1(mediaBruta)+" − "+desc+" = "+fmt1(liq)+" kWh líquidos (mínimo "+fmtInt(minimo)+")."+nota13);
     } else {
       add("Consumo (média líquida)","fail",
-        "Média bruta "+fmt1(mediaBruta)+" kWh − "+desc+" ("+LIGACAO_NOME[s.connection].toLowerCase()+") = "+fmt1(liq)+" kWh líquidos, abaixo do mínimo de "+fmtInt(minimo)+". Bruto mínimo necessário: "+fmtInt(calc.brutoMinimo)+" kWh/mês."+nota13,
+        fmt1(mediaBruta)+" − "+desc+" = "+fmt1(liq)+" kWh líquidos, abaixo do mínimo "+fmtInt(minimo)+
+        " (bruto mínimo "+fmtInt(calc.brutoMinimo)+" kWh/mês)."+nota13,
         "sua média é de "+fmt1(mediaBruta)+" kWh por mês e, descontando o mínimo da sua ligação ("+desc+" kWh), sobram "+fmt1(liq)+" kWh — abaixo do mínimo da sua região");
     }
   } else {
@@ -1194,14 +1092,14 @@ function evaluate(s){
     }).join(" · ");
     if(passam===3){
       add("Consumo (média líquida)","ok",
-        "Ligação não identificada, mas a média bruta de "+fmt1(mediaBruta)+" kWh passa nos 3 cenários: "+detalhe+". Confirme a ligação na fatura para o cadastro.");
+        "Bruta "+fmt1(mediaBruta)+" kWh passa nos 3 cenários: "+detalhe+".");
     } else if(passam===0){
       add("Consumo (média líquida)","fail",
-        "Média bruta de "+fmt1(mediaBruta)+" kWh não passa em nenhum cenário: "+detalhe+". Mínimo líquido: "+fmtInt(minimo)+" kWh/mês.",
+        "Bruta "+fmt1(mediaBruta)+" kWh não passa em nenhum cenário: "+detalhe+" (mínimo "+fmtInt(minimo)+").",
         "sua média é de "+fmt1(mediaBruta)+" kWh por mês e, mesmo na ligação de menor desconto, o que sobra fica abaixo do mínimo da sua região");
     } else {
       add("Consumo (média líquida)","inc",
-        "O resultado depende da ligação: "+detalhe+". Identifique o tipo de ligação na fatura (mono/bi/tri) para decidir.",
+        "Depende da ligação: "+detalhe+".",
         "preciso confirmar o tipo de ligação da sua conta (está escrito na fatura) para fechar a conta do consumo");
     }
   }
@@ -1209,9 +1107,9 @@ function evaluate(s){
   /* histórico exigido pela configuração local */
   if(cfg.mesesHistorico>0 && meses>0){
     if(meses >= cfg.mesesHistorico){
-      add("Histórico exigido","ok",meses+" meses informados; a configuração local pede "+cfg.mesesHistorico+".");
+      add("Histórico exigido","ok",meses+" meses (exigidos "+cfg.mesesHistorico+").");
     } else {
-      add("Histórico exigido","pend","Só "+meses+" meses informados; a configuração local pede "+cfg.mesesHistorico+" meses de histórico — peça as faturas que faltam.",
+      add("Histórico exigido","pend","Só "+meses+" de "+cfg.mesesHistorico+" meses exigidos.",
           "preciso do histórico de consumo de "+cfg.mesesHistorico+" meses da sua conta");
     }
   }
@@ -1232,9 +1130,9 @@ function evaluate(s){
     calc.media12Liquida = liq12;
     if((liq12>=minimo) !== (liq6>=minimo)){
       add("Período do histórico (12m × 6m)","inc",
-        "Média líquida de 12 meses: "+fmt1Arredonda(liq12)+" kWh ("+(liq12>=minimo?"passa":"não passa")+
-        "); dos últimos 6 meses: "+fmt1Arredonda(liq6)+" kWh ("+(liq6>=minimo?"passa":"não passa")+
-        "), com mínimo de "+fmtInt(minimo)+". O consumo vem mudando e o período oficial do histórico decide o caso — período oficial a confirmar com o Luan/sistema antes de enviar.",
+        "12m: "+fmt1Arredonda(liq12)+" kWh ("+(liq12>=minimo?"passa":"não passa")+
+        ") × 6m: "+fmt1Arredonda(liq6)+" kWh ("+(liq6>=minimo?"passa":"não passa")+
+        "), mínimo "+fmtInt(minimo)+" — período oficial a confirmar.",
         "preciso confirmar qual período de consumo vale na sua região para fechar a conferência");
     }
   }
@@ -1242,13 +1140,13 @@ function evaluate(s){
     var mf = s.mesFaltante;
     if(mf.x<=0){
       add("Mês faltante do histórico","ok",
-        "Falta "+(mf.rotulo||"1 mês")+" no histórico visível ("+mf.mesesAtuais+
-        " meses), mas mesmo com 0 kWh nele a média líquida de 12 meses continua acima do mínimo — não muda o veredito.");
+        "Falta "+(mf.rotulo||"1 mês")+" ("+mf.mesesAtuais+
+        " meses), mas mesmo com 0 kWh a média de 12m passa.");
     } else {
       add("Mês faltante do histórico","inc",
-        "Falta "+(mf.rotulo||"1 mês")+" no histórico visível ("+mf.mesesAtuais+
-        " meses, soma "+fmtInt(mf.somaAtual)+" kWh). O mês que falta só muda o veredito se for menor que "+
-        fmtInt(mf.x)+" kWh — peça a fatura completa ou confirme o mês faltante antes de enviar.",
+        "Falta "+(mf.rotulo||"1 mês")+" ("+mf.mesesAtuais+
+        " meses, soma "+fmtInt(mf.somaAtual)+" kWh) — só muda o veredito se for menor que "+
+        fmtInt(mf.x)+" kWh.",
         "preciso da conta completa, com o histórico de consumo de todos os meses, para fechar a média");
     }
   }
@@ -1261,57 +1159,55 @@ function evaluate(s){
     var hc = histCurto;
     var partesHC = [];
     if(hc.mesesFaturados!==undefined && hc.mesesFaturados!==null){
-      partesHC.push(hc.mesesFaturados+" mês(es) faturado(s) visível(is)"+
-        (hc.mesesPreLigacao ? " e "+hc.mesesPreLigacao+" mês(es) pré-ligação (Dias de Faturam. 0)" : ""));
+      partesHC.push(hc.mesesFaturados+" faturados"+
+        (hc.mesesPreLigacao ? " + "+hc.mesesPreLigacao+" pré-ligação" : ""));
     }
     if(hc.mediaComLiquida!==null && hc.mediaComLiquida!==undefined){
-      partesHC.push("contando os meses pré-ligação/zerados na janela de 12: líquida "+
-        fmt1Arredonda(hc.mediaComLiquida)+" kWh ("+(hc.mediaComLiquida>=minimo?"passa":"não passa")+")");
+      partesHC.push("com pré-ligação: "+fmt1Arredonda(hc.mediaComLiquida)+
+        " líquidos ("+(hc.mediaComLiquida>=minimo?"passa":"não passa")+")");
     }
     if(hc.mediaSemLiquida!==null && hc.mediaSemLiquida!==undefined){
-      partesHC.push("sem os meses pré-ligação: líquida "+
-        fmt1Arredonda(hc.mediaSemLiquida)+" kWh ("+(hc.mediaSemLiquida>=minimo?"passa":"não passa")+")");
+      partesHC.push("sem pré-ligação: "+fmt1Arredonda(hc.mediaSemLiquida)+
+        " líquidos ("+(hc.mediaSemLiquida>=minimo?"passa":"não passa")+")");
     }
     if(hc.xPorMes!==null && hc.xPorMes!==undefined && hc.mesesFaltantes>0){
       partesHC.push(hc.xPorMes<=0
-        ? "mesmo com 0 kWh nos "+hc.mesesFaltantes+" meses faltantes a média de 12 fecha o corte"
-        : "os "+hc.mesesFaltantes+" meses faltantes precisariam de média de pelo menos "+
-          fmt1Arredonda(hc.xPorMes)+" kWh/mês para a bruta de 12 meses atingir "+
-          fmtInt(hc.brutoMinimo||0)+" kWh (sensibilidade X calculada, nunca completar com zero)");
+        ? "mesmo com 0 kWh nos "+hc.mesesFaltantes+" faltantes, fecha o corte"
+        : hc.mesesFaltantes+" faltantes precisam de média ≥ "+
+          fmt1Arredonda(hc.xPorMes)+" kWh/mês (bruto mínimo "+
+          fmtInt(hc.brutoMinimo||0)+")");
     }
     if(histCurtoTrava){
       add("Histórico curto / pré-ligação","inc",
-        "Histórico curto/pré-ligação — "+partesHC.join("; ")+
-        ". Se UC nova/histórico curto entra e como os meses pré-ligação contam é regra a confirmar com o Luan/sistema antes de enviar.",
+        partesHC.join("; ")+". Regra de UC nova/histórico curto a confirmar.",
         "preciso confirmar o histórico completo de consumo da sua conta para fechar a média");
     } else if(partesHC.length){
       add("Histórico curto / pré-ligação (atenção)","ok",
-        "Meses pré-ligação identificados — "+partesHC.join("; ")+
-        ". Os dois cenários ficam do mesmo lado do corte, então não muda o veredito.");
+        partesHC.join("; ")+". Não muda o veredito.");
     }
   }
 
   /* --- grupo / classe --- */
   if(s.group==="B1"||s.group==="B3"){
-    add("Grupo / classe","ok","Grupo "+s.group+" compatível.");
+    add("Grupo / classe","ok","Grupo "+s.group+".");
   } else if(s.group==="B2"){
     if(cfg.aceiteB2==="sim"){
-      add("Grupo / classe","ok","Rural B2 aceito na configuração desta distribuidora.");
+      add("Grupo / classe","ok","Rural B2 aceito aqui.");
     } else if(cfg.aceiteB2==="nao"){
-      add("Grupo / classe","fail","Rural B2 não aceito na configuração desta distribuidora — não cadastrar.",
+      add("Grupo / classe","fail","Rural B2 não aceito aqui.",
           "contas rurais (B2) não estão entrando na sua região no momento");
     } else {
-      add("Grupo / classe","inc","Classe rural B2 — confirmar aceite com o Luan/sistema antes de enviar (não reprova automático; depende da distribuidora/usina).",
+      add("Grupo / classe","inc","Rural B2 — aceite a confirmar.",
           "sua conta é rural (B2) e preciso confirmar o aceite na sua região para fechar a conferência");
     }
   } else if(s.group==="A"){
-    add("Grupo / classe","fail","Grupo A (alta tensão) reprova o perfil — não cadastrar.",
+    add("Grupo / classe","fail","Grupo A (alta tensão).",
         "sua conta é de alta tensão (Grupo A), e nesse perfil o desconto da Conexão Green não entra");
   } else if(s.group==="B-optante"){
-    add("Grupo / classe","fail","B optante / transformador próprio reprova o perfil — não cadastrar.",
+    add("Grupo / classe","fail","B optante / transformador próprio.",
         "sua conta é B optante (transformador próprio), e nesse perfil o desconto da Conexão Green não entra");
   } else {
-    add("Grupo / classe","inc","Grupo/classe não informado ou não sei — confira a classificação tarifária na fatura.",
+    add("Grupo / classe","inc","Grupo/classe não informado.",
         "preciso confirmar a classe/grupo da sua conta na fatura");
   }
 
@@ -1326,29 +1222,28 @@ function evaluate(s){
     if(v==="sim" && b.field==="geracaoPropria"){
       /* v8: GD detectada -> INCERTO (pergunta ao Luan embutida) */
       var gdDet = (s.gdDetalhe && typeof s.gdDetalhe==="object") ? s.gdDetalhe : null;
-      var gdTexto = "UC com geração própria — confirmar adesão e base da média";
+      var gdTexto = "Geração própria — confirmar adesão e base da média";
       if(gdDet){
         if(gdDet.sinais && gdDet.sinais.length){
           gdTexto += " (sinais: "+gdDet.sinais.join(", ")+")";
         }
         if(gdDet.consumoBruto!==null && gdDet.consumoBruto!==undefined &&
            gdDet.consumoFaturado!==null && gdDet.consumoFaturado!==undefined){
-          gdTexto += ". Consumo bruto do mês (histórico/medição): "+
-            fmtInt(gdDet.consumoBruto)+" kWh; faturado após compensação: "+
-            fmtInt(gdDet.consumoFaturado)+" kWh — a média usa o histórico bruto até o Luan confirmar a base";
+          gdTexto += ". Bruto do mês: "+fmtInt(gdDet.consumoBruto)+
+            " kWh; faturado: "+fmtInt(gdDet.consumoFaturado)+" kWh";
         }
         if(gdDet.saldoGeracao){
-          gdTexto += ". Saldo de geração impresso: "+gdDet.saldoGeracao;
+          gdTexto += ". Saldo de geração: "+gdDet.saldoGeracao;
         }
       }
-      add(b.nome,"inc",gdTexto+". Não reprova automático e crédito de GD não é desconto social.",
+      add(b.nome,"inc",gdTexto+".",
           b.cliente);
     } else if(v==="sim"){
       add(b.nome,"fail",b.motivoFail,b.cliente);
     } else if(v==="nao"){
       add(b.nome,"ok","Não consta na conta.");
     } else {
-      add(b.nome,"inc","Não conferido / não sei — verifique na fatura antes de enviar.",
+      add(b.nome,"inc","Não conferido.",
           "preciso confirmar um item da sua conta ("+b.nome.toLowerCase()+") para fechar a conferência");
     }
   });
@@ -1363,8 +1258,8 @@ function evaluate(s){
       }));
     add("Reclassificação Baixa Renda → Residencial","inc",
       beneficioAtivoReclass
-        ? "Aviso de reclassificação de Res. Baixa Renda para Residencial na fatura, mas o benefício está ativo nesta conta (classe/itens) — o aviso contraditório não muda a reprovação pelo benefício; reclassificado, carência a confirmar quando o benefício sair."
-        : "Reclassificado — carência a confirmar: a fatura anuncia reclassificação de Res. Baixa Renda para Residencial e o benefício não consta ativo na classe/itens desta conta (benefício encerrado). Não reprova pelo aviso; confirmar com o Luan se pode cadastrar de imediato ou há carência.",
+        ? "Reclassificado, mas benefício ativo nesta conta. Carência a confirmar."
+        : "Reclassificado (benefício encerrado) — carência a confirmar.",
       "preciso confirmar uma regra da sua conta (reclassificação de tarifa) para fechar a conferência");
   }
 
@@ -1384,45 +1279,40 @@ function evaluate(s){
       var statusCriterio = criterioDescontoStatus(regra, det, s);
       if(statusCriterio==="sem-criterio" || statusCriterio==="atendido"){
         add(nomeItem,"fail",
-          "Não passa, porque a conta tem "+regra.nome+
-          " (onde foi achado: "+ondeTexto+"). "+
-          (statusCriterio==="sem-criterio"
-            ? "Regra sem critério: reprova imediatamente ao identificar — não cadastrar."
-            : "Critério atendido ("+criterioDescontoTexto(regra)+") — não cadastrar."),
+          "Tem "+regra.nome+" ("+ondeTexto+")"+
+          (statusCriterio==="sem-criterio" ? "."
+            : " — critério atendido ("+criterioDescontoTexto(regra)+")."),
           "sua conta tem "+regra.nome+" ativo, e nesse perfil o desconto da Conexão Green não entra",
           ondeTexto);
       } else if(statusCriterio==="nao-atendido"){
         add(nomeItem,"ok",
-          regra.nome+" identificado (onde foi achado: "+ondeTexto+
-          "), mas o critério não foi atendido ("+
-          criterioDescontoTexto(regra)+") — não reprova por este desconto; a triagem segue pelos demais itens.",
+          "Tem "+regra.nome+" ("+ondeTexto+"), critério não atendido ("+
+          criterioDescontoTexto(regra)+") — não reprova.",
           "", ondeTexto);
       } else {
         add(nomeItem,"inc",
-          regra.nome+" identificado (onde foi achado: "+ondeTexto+
-          "), mas não deu para conferir o critério ("+
-          criterioDescontoTexto(regra)+") nesta leitura — confirme na fatura antes de enviar.",
+          "Tem "+regra.nome+" ("+ondeTexto+"), critério a confirmar ("+
+          criterioDescontoTexto(regra)+").",
           "preciso confirmar um desconto que consta na sua conta ("+
           regra.nome.toLowerCase()+") para fechar a conferência",
           ondeTexto);
       }
     } else if(s.descontosVerificados){
       add(nomeItem,"ok",
-        "Não encontrado na conta — procurado em "+
-        regra.onde.map(function(o){ return ONDE_ROTULO[o]||o; }).join(", ")+
-        " ("+criterioDescontoTexto(regra)+").");
+        "Não encontrado ("+
+        regra.onde.map(function(o){ return ONDE_ROTULO[o]||o; }).join(", ")+").");
     }
   });
 
   /* --- ICMS --- */
   if(s.icmsUnknown || s.icms==="" || s.icms===null || s.icms===undefined || isNaN(Number(s.icms))){
-    add("ICMS","inc","ICMS não informado — confira o percentual na fatura. Abaixo de 17% é regra geral de reprovação, com exceções por usina/distribuidora.",
+    add("ICMS","inc","ICMS não informado (regra: ≥ 17%).",
         "preciso confirmar o ICMS que consta na sua fatura");
   } else if(Number(s.icms) < 17){
     if(cfg.excecaoIcms==="sim"){
-      add("ICMS","ok","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%, mas há exceção registrada na configuração desta distribuidora.");
+      add("ICMS","ok","ICMS "+fmt1(Number(s.icms))+"% — exceção registrada aqui.");
     } else if(cfg.excecaoIcms==="nao"){
-      add("ICMS","fail","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17% e sem exceção na configuração desta distribuidora — não cadastrar.",
+      add("ICMS","fail","ICMS "+fmt1(Number(s.icms))+"% < 17%, sem exceção aqui.",
           "o ICMS da sua conta fica abaixo do mínimo aceito na sua região");
     } else {
       var faixaTexto = "";
@@ -1433,51 +1323,49 @@ function evaluate(s){
         var faixaMes = faixaIcmsSP(mesAtualKwh);
         var faixaMedia = faixaIcmsSP(mediaBruta);
         if(faixaMes!==faixaMedia){
-          faixaTexto = " Faixa do mês × faixa da média: mês atual de "+
-            fmtInt(mesAtualKwh)+" kWh → faixa de "+faixaMes+"% (alíquota impressa "+
-            fmt1(Number(s.icms))+"%); média bruta de "+fmt1Arredonda(mediaBruta)+
-            " kWh → faixa de "+faixaMedia+"%. A iGreen avalia a alíquota do mês ou a faixa da média? Confirmar com o Luan — mantido INCERTO.";
+          faixaTexto = " Faixa: mês atual de "+fmtInt(mesAtualKwh)+" kWh → faixa de "+faixaMes+
+            "%; média bruta de "+fmt1Arredonda(mediaBruta)+" kWh → faixa de "+faixaMedia+
+            "% — qual vale, a confirmar.";
         }
       }
-      add("ICMS","inc","ICMS de "+fmt1(Number(s.icms))+"% abaixo de 17%: regra geral reprova, mas há exceções por usina/distribuidora. Sem a tabela local, confirmar antes de enviar — nunca reprovar só pelo ICMS."+faixaTexto,
+      add("ICMS","inc","ICMS "+fmt1(Number(s.icms))+"% < 17% — exceção local a confirmar."+faixaTexto,
           "preciso confirmar uma regra da sua região (ICMS da fatura) para fechar a conferência");
     }
   } else {
-    add("ICMS","ok","ICMS de "+fmt1(Number(s.icms))+"% — dentro da regra geral (≥ 17%).");
+    add("ICMS","ok","ICMS "+fmt1(Number(s.icms))+"% (≥ 17%).");
   }
 
   /* --- titular / CNPJ --- */
   if(s.titularProblema==="falecido"){
-    add("Titular / CNPJ","fail","Titular falecido reprova — não cadastrar neste titular.",
+    add("Titular / CNPJ","fail","Titular falecido.",
         "a conta está em nome de titular falecido, e assim o cadastro não entra; seria preciso regularizar a titularidade primeiro");
   } else if(s.titularProblema==="sem-assinatura"){
-    add("Titular / CNPJ","fail","Titular sem assinatura digital reprova — não cadastrar.",
+    add("Titular / CNPJ","fail","Titular sem assinatura digital.",
         "o titular precisa conseguir assinar digitalmente para o cadastro entrar");
   } else if(!s.titularTipo){
-    add("Titular / CNPJ","inc","Tipo de titular não informado — confirme PF, PJ, procurador, condomínio ou igreja/associação.",
+    add("Titular / CNPJ","inc","Tipo de titular não informado.",
         "preciso confirmar em nome de quem está a conta");
   } else if(s.titularTipo==="PJ"){
     if(s.cnpjSituacao==="ativo"){
       add("Titular / CNPJ","ok","PJ com CNPJ ativo.");
     } else if(s.cnpjSituacao==="baixado"||s.cnpjSituacao==="inativo"||s.cnpjSituacao==="inapto"){
-      add("Titular / CNPJ","fail","CNPJ "+s.cnpjSituacao+" reprova — não cadastrar. Confira a situação do CNPJ antes de começar qualquer cadastro PJ.",
+      add("Titular / CNPJ","fail","CNPJ "+s.cnpjSituacao+".",
           "o CNPJ da conta consta como "+s.cnpjSituacao+", e assim o cadastro não entra; seria preciso regularizar primeiro");
     } else {
-      add("Titular / CNPJ","inc","Situação do CNPJ não conferida — verifique se está ativo antes de enviar.",
+      add("Titular / CNPJ","inc","Situação do CNPJ não conferida.",
           "preciso confirmar a situação do CNPJ da conta");
     }
   } else if(!s.titularProblema){
-    add("Titular / CNPJ","inc","Confirme se o titular está vivo e consegue assinar digitalmente.",
+    add("Titular / CNPJ","inc","Titular/assinatura a confirmar.",
         "preciso confirmar os dados do titular da conta");
   } else {
     var tipoNome = {PF:"Pessoa física",procurador:"Procurador",condominio:"Condomínio",igreja:"Igreja/associação"}[s.titularTipo]||s.titularTipo;
-    add("Titular / CNPJ","ok",tipoNome+", sem impedimento de assinatura informado."+
-      (s.titularTipo!=="PF"?" Confira os documentos complementares (procuração/ata/estatuto).":""));
+    add("Titular / CNPJ","ok",tipoNome+".");
   }
 
   /* troca de titularidade obrigatória (configuração local) */
   if(cfg.trocaTitularidade==="sim" && dist && !ehNaoAtendida){
-    add("Troca de titularidade","ok","Obrigatória nesta distribuidora (configuração local) — inclua a troca no fluxo do cadastro e avise o cliente.");
+    add("Troca de titularidade","ok","Obrigatória aqui — incluir no cadastro.");
   }
 
   /* --- débito ---
@@ -1487,28 +1375,26 @@ function evaluate(s){
      atraso já faturado nesta conta: sinal de atenção no item a
      item, nunca pendência automática. */
   if(s.debito==="nao"){
-    add("Débito aberto","ok","Sem débito aberto informado.");
+    add("Débito aberto","ok","Sem débito.");
   } else if(s.debito==="sim-com"){
-    add("Débito aberto","ok","Débito com comprovante de pagamento — anexe o comprovante no cadastro. Não prometa aprovação até o sistema confirmar.");
+    add("Débito aberto","ok","Débito com comprovante — anexar.");
   } else if(s.debito==="sim-sem"){
     if(s.debitoDetalhe){
       add("Débito aberto","pend",
-        "Débito/parcelamento na fatura: "+s.debitoDetalhe+
-        " — pendência: peça a quitação/comprovante de pagamento ou confirme a regra local com o Luan antes de enviar; pode travar troca de titularidade/boleto consolidado.",
+        s.debitoDetalhe+" — falta quitação/comprovante.",
         "o comprovante de quitação do débito/parcelamento que consta na sua conta ("+s.debitoDetalhe+")",
         s.debitoDetalhe);
     } else {
-      add("Débito aberto","pend","Débito aberto sem comprovante — peça o comprovante de pagamento; pode travar troca de titularidade/boleto consolidado.",
+      add("Débito aberto","pend","Débito sem comprovante.",
           "o comprovante de pagamento do débito em aberto com a distribuidora");
     }
   } else {
-    add("Débito aberto","inc","Débito não conferido / não sei — verifique se há débito aberto na distribuidora.",
+    add("Débito aberto","inc","Débito não conferido.",
         "preciso confirmar se há algum débito em aberto na sua conta");
   }
   if(s.atrasoFaturado){
     add("Atraso faturado (atenção)","ok",
-      "A fatura traz "+s.atrasoFaturado+" — atraso já cobrado nesta conta. "+
-      "É sinal de atenção (confirme se não há outra conta vencida), mas não trava a pré-validação sozinho.");
+      s.atrasoFaturado+" já cobrado nesta conta — atenção, não trava.");
   }
 
   /* anotação manuscrita (v7): nunca limpa débito — sinal de
@@ -1516,13 +1402,13 @@ function evaluate(s){
      anotado à mão, com data impossível, não é prova) */
   if(s.anotacaoManuscrita){
     add("Anotação manuscrita (atenção)","ok",
-      "Possível anotação manuscrita de pagamento na conta — anotação à mão não é comprovante e nunca limpa débito sozinha. Peça o comprovante de pagamento (Pix/recibo) antes de cadastrar.");
+      "Anotação à mão não é comprovante — pedir o comprovante.");
   }
   /* nota em contingência (v7): marcada para confirmação, sem
      reprovar sozinha */
   if(s.contingencia){
     add("Nota em contingência","inc",
-      "A fatura indica emissão em contingência — confirme se há fatura autorizada/mais recente antes de enviar. Contingência sozinha não reprova o perfil.",
+      "Nota em contingência — confirmar fatura autorizada.",
       "preciso confirmar um item da sua conta (nota emitida em contingência) para fechar a conferência");
   }
 
@@ -1531,59 +1417,59 @@ function evaluate(s){
     var susp = (typeof s.suspensaoConsumada==="object") ? s.suspensaoConsumada : {};
     add("Suspensão consumada / rescisão","pend",
       susp.dataZerada
-        ? "Aviso de suspensão consumada com rescisão contratual (Art. 140) e data zerada “00/00/0000” na fatura — aviso válido sem data, não descartar. Pendência: regularização/comprovante de quitação antes de cadastrar."
-        : "Suspensão já consumada com rescisão contratual prevista"+
+        ? "Suspensão consumada (Art. 140), data “00/00/0000” — falta regularização/comprovante."
+        : "Suspensão consumada, rescisão"+
           (susp.dataRescisao ? " até "+susp.dataRescisao : "")+
-          " (Art. 140) — pendência: regularização/comprovante de quitação antes de cadastrar; suspensão ativa pode inviabilizar o cadastro até resolver.",
+          " (Art. 140) — falta regularização/comprovante.",
       "o comprovante de regularização/quitação do débito que gerou a suspensão da sua conta",
       susp.dataRescisao || "suspensão consumada (data zerada na fatura)");
   }
   if(s.religacaoNormal){
     add("Religação Normal (atenção)","ok",
-      "Item “Religação Normal” na fatura — sinal de corte anterior (religação após suspensão). Não trava sozinho, mas confirme se não restou débito do período do corte.");
+      "“Religação Normal” — corte anterior; conferir débito do período.");
   }
   if(s.rasura){
     add("Rasura no bloco da conta (atenção)","ok",
-      "Bloco rasurado/manuscrito sinalizado na leitura — confirme o bloco rasurado (classe/ligação) na foto antes de enviar. Rasura não decide o veredito sozinha; se a ligação ficar incerta, os cenários de consumo já mostram a sensibilidade.");
+      "Rasura sinalizada — conferir classe/ligação na foto.");
   }
   if(s.casaFechada){
     add("Casa fechada / acesso ao medidor (atenção)","ok",
-      "Aviso de casa fechada/liberar acesso ao medidor na fatura — leitura pode ter sido estimada. Sinal de atenção, sem travar sozinho; confirme o consumo do mês se ele decidir o caso.");
+      "Casa fechada/acesso ao medidor — leitura pode ser estimada.");
   }
 
   /* --- fatura --- */
   if(s.fatura==="sim"){
-    add("Fatura","ok","Fatura completa, legível e recente em mãos.");
+    add("Fatura","ok","Completa e legível.");
   } else if(s.fatura==="incompleta"){
-    add("Fatura","pend","Fatura incompleta/ilegível — peça o PDF completo do app/site da distribuidora (com histórico de kWh).",
+    add("Fatura","pend","Incompleta/ilegível — pedir o PDF.",
         "a conta de luz completa em PDF, direto do app ou site da distribuidora (a foto atual está cortada/ilegível)");
   } else if(s.fatura==="desatualizada"){
-    add("Fatura","pend","Fatura desatualizada — peça a fatura mais recente, completa e legível.",
+    add("Fatura","pend","Desatualizada — pedir a mais recente.",
         "a sua conta de luz mais recente, completa em PDF do app ou site da distribuidora");
   } else {
-    add("Fatura","pend","Fatura completa ainda não está em mãos — peça o PDF do app/site da distribuidora.",
+    add("Fatura","pend","Sem fatura — pedir o PDF.",
         "a conta de luz completa em PDF, direto do app ou site da distribuidora");
   }
 
   /* --- documento --- */
   if(s.documento==="sim"){
-    add("Documento","ok","Documento frente e verso (e complementares) completos.");
+    add("Documento","ok","Frente e verso completos.");
   } else if(s.documento==="so-frente"){
-    add("Documento","pend","Documento só pela frente — peça frente e verso.",
+    add("Documento","pend","Só a frente — pedir o verso.",
         "o verso do seu documento (frente e verso)");
   } else if(s.documento==="falta-complementar"){
-    add("Documento","pend","Falta documento complementar (cartão CNPJ, contrato social, estatuto/ata vigente, documento do representante ou procuração) — peça antes de enviar.",
+    add("Documento","pend","Falta complementar.",
         "o documento complementar do cadastro (cartão CNPJ/contrato social/procuração, conforme o caso)");
   } else {
-    add("Documento","pend","Documento ainda não está em mãos — peça frente e verso (e complementares, se PJ/procuração).",
+    add("Documento","pend","Sem documento — pedir frente e verso.",
         "seu documento frente e verso");
   }
 
   /* --- assinatura / token --- */
   if(s.assinatura==="sim"){
-    add("Assinatura / token","ok","Assinatura/token concluído pelo cliente.");
+    add("Assinatura / token","ok","Concluído.");
   } else {
-    add("Assinatura / token","pend","Assinatura/token não concluído — o cliente precisa concluir o link/código para o cadastro andar.",
+    add("Assinatura / token","pend","Não concluído.",
         "você concluir a assinatura pelo link/código que foi enviado");
   }
 
@@ -1594,18 +1480,16 @@ function evaluate(s){
   var travados = items.filter(function(i){return i.status!=="ok";});
   var nextStep;
   if(verdict==="pass"){
-    nextStep = "Seguir para o cadastro. Diga ao cliente “passou na pré-análise” — nunca “aprovado”."+
-      (cfg.trocaTitularidade==="sim" ? " Inclua a troca de titularidade obrigatória desta distribuidora." : "");
+    nextStep = "Seguir para o cadastro (“passou na pré-análise”, nunca “aprovado”)."+
+      (cfg.trocaTitularidade==="sim" ? " Incluir a troca de titularidade." : "");
   } else if(verdict==="fail"){
-    nextStep = "Não cadastrar. Explique o motivo ao cliente sem promessa e registre o resumo no grupo da equipe."+
-      (travados.length>1 ? " Corrija também os demais itens listados se o perfil mudar." : "");
+    nextStep = "Não cadastrar; explicar o motivo e registrar o resumo no grupo.";
   } else if(verdict==="inc"){
-    nextStep = "Pausar e confirmar antes de enviar: "+travados.filter(function(i){return i.status==="inc";})
-      .map(function(i){return i.nome.toLowerCase();}).join(", ")+
-      " — com o Luan, a tabela vigente ou o sistema. Não chute no cadastro.";
+    nextStep = "Confirmar antes de enviar: "+travados.filter(function(i){return i.status==="inc";})
+      .map(function(i){return i.nome.toLowerCase();}).join(", ")+".";
   } else {
-    nextStep = "Pedir ao cliente o que falta ("+travados.map(function(i){return i.nome.toLowerCase();}).join(", ")+
-      "), corrigir tudo de uma vez e reenviar — cada devolutiva pode reiniciar o prazo.";
+    nextStep = "Pedir o que falta ("+travados.map(function(i){return i.nome.toLowerCase();}).join(", ")+
+      "), corrigir tudo de uma vez e reenviar.";
   }
 
   return {verdict:verdict, items:items, calc:calc, nextStep:nextStep,
@@ -1613,10 +1497,10 @@ function evaluate(s){
 }
 
 var VEREDITO = {
-  pass:{nome:"PASSA", titulo:"Passa na pré-validação", sub:"Todos os itens conferidos. Seguir para o cadastro — sem dizer “aprovado” ao cliente."},
-  fail:{nome:"NÃO PASSA", titulo:"Não passa", sub:"Perfil reprovado na pré-validação. Não cadastrar."},
-  pend:{nome:"PENDÊNCIA", titulo:"Pendência corrigível", sub:"O perfil pode entrar, mas falta item corrigível. Corrigir tudo de uma vez antes de enviar."},
-  inc:{nome:"INCERTO", titulo:"Incerto — confirmar", sub:"Falta confirmação de regra ou de dado. Pausar e confirmar antes de enviar."}
+  pass:{nome:"PASSA", titulo:"Passa na pré-validação"},
+  fail:{nome:"NÃO PASSA", titulo:"Não passa"},
+  pend:{nome:"PENDÊNCIA", titulo:"Pendência corrigível"},
+  inc:{nome:"INCERTO", titulo:"Incerto — confirmar"}
 };
 var STATUS_TAG = {ok:"OK", fail:"NÃO PASSA", pend:"PENDÊNCIA", inc:"INCERTO"};
 </script>
@@ -1646,7 +1530,7 @@ function copiarTexto(texto, msgOk){
     var ok = false;
     try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
     document.body.removeChild(ta);
-    toast(ok ? msgOk : "Não consegui copiar — selecione o texto e copie manualmente.");
+    toast(ok ? msgOk : "Não consegui copiar.");
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(texto).then(function(){ toast(msgOk); }, fallback);
@@ -1689,20 +1573,20 @@ var ultimoResultado = null;
    textos copiáveis (ver sanitizarTextoCopiavel). */
 var CAMPOS_CLIENTE = [
   {key:"nomeTitular", label:"Nome do titular", wide:true, critico:true,
-   placeholder:"não identificado na conta",
-   fotoBloco:"fotografe o bloco do topo/classificação, onde ficam o nome do titular e o CPF/CNPJ mascarado"},
+   placeholder:"não identificado",
+   fotoBloco:"topo/classificação da fatura"},
   {key:"endereco", label:"Endereço", wide:true, placeholder:"não identificado na conta"},
   {key:"cidadeUf", label:"Cidade / UF", placeholder:"Ex.: Campinas - SP"},
   {key:"codigoInstalacao", label:"Código da UC / instalação", critico:true,
    placeholder:"não identificado",
-   fotoBloco:"fotografe a caixa “Número da UC” (ou o bloco de classificação/instalação) da fatura"},
+   fotoBloco:"caixa “Número da UC”"},
   {key:"numeroFatura", label:"Número da fatura", critico:true,
    placeholder:"não identificado",
-   fotoBloco:"fotografe o bloco “Nota Fiscal nº … Série …” ou a chave de acesso da fatura"},
+   fotoBloco:"bloco “Nota Fiscal nº”"},
   {key:"serieFatura", label:"Série da fatura", placeholder:"não identificada"},
   {key:"emissaoFatura", label:"Data de emissão", placeholder:"não identificada"},
-  {key:"codigoBarras", label:"Código de barras (só últimos 4)", placeholder:"não identificado", readonly:true},
-  {key:"documentoMascarado", label:"CPF / CNPJ (sempre mascarado)", placeholder:"não identificado", readonly:true}
+  {key:"codigoBarras", label:"Código de barras (últimos 4)", placeholder:"não identificado", readonly:true},
+  {key:"documentoMascarado", label:"CPF / CNPJ (mascarado)", placeholder:"não identificado", readonly:true}
 ];
 var clienteAtual = {};       /* key -> {valor, confianca, nota} */
 var clienteEditados = {};    /* key -> true (edição do operador) */
@@ -1729,7 +1613,7 @@ var DICIONARIO_CAMPOS = [
   {key:"endereco", grupo:"cliente", label:"Endereço completo", wide:true, sensivel:true},
   {key:"cidadeUf", grupo:"cliente", label:"Cidade / UF", sensivel:true},
   {key:"cep", grupo:"cliente", label:"CEP", sensivel:true},
-  {key:"documentoMascarado", grupo:"cliente", label:"CPF / CNPJ (sempre mascarado)", readonly:true, sensivel:true},
+  {key:"documentoMascarado", grupo:"cliente", label:"CPF / CNPJ (mascarado)", readonly:true, sensivel:true},
   {key:"distribuidoraDic", grupo:"conta", label:"Distribuidora"},
   {key:"codigoInstalacao", grupo:"conta", label:"Número da UC / instalação", critico:true, sensivel:true},
   {key:"contaContrato", grupo:"conta", label:"Conta contrato / código do cliente", sensivel:true},
@@ -1739,10 +1623,10 @@ var DICIONARIO_CAMPOS = [
   {key:"numeroFatura", grupo:"conta", label:"Número da fatura / nota fiscal", critico:true, sensivel:true},
   {key:"serieFatura", grupo:"conta", label:"Série da fatura"},
   {key:"emissaoFatura", grupo:"conta", label:"Data de emissão"},
-  {key:"chaveAcesso", grupo:"conta", label:"Chave de acesso (44 dígitos, mascarada)", readonly:true, sensivel:true},
-  {key:"protocoloAutorizacao", grupo:"conta", label:"Protocolo de autorização (mascarado)", readonly:true, sensivel:true},
+  {key:"chaveAcesso", grupo:"conta", label:"Chave de acesso (mascarada)", readonly:true, sensivel:true},
+  {key:"protocoloAutorizacao", grupo:"conta", label:"Protocolo (mascarado)", readonly:true, sensivel:true},
   {key:"contingencia", grupo:"conta", label:"Nota em contingência"},
-  {key:"codigoBarras", grupo:"conta", label:"Código de barras / linha digitável (só últimos 4)", readonly:true, sensivel:true},
+  {key:"codigoBarras", grupo:"conta", label:"Código de barras (últimos 4)", readonly:true, sensivel:true},
   {key:"qrPix", grupo:"conta", label:"QR Pix"},
   {key:"classeDic", grupo:"fornecimento", label:"Classe"},
   {key:"subclasse", grupo:"fornecimento", label:"Subclasse"},
@@ -1857,29 +1741,25 @@ function sanitizarTextoCopiavel(texto){
 function campoPainelHTML(def, c, atributo){
   var confirmado = !!clienteConfirmados[def.key];
   var selo = confirmado
-    ? '<span class="conf alto">confirmado por você</span>'
+    ? '<span class="conf alto">confirmado</span>'
     : '<span class="conf '+esc(c.confianca||"nao-encontrado")+'">'+
       esc(CONFIANCA_ROTULO_CLIENTE[c.confianca]||"não encontrado")+'</span>';
   var extra = "";
   if(!confirmado && c.valor && c.confianca!=="alto"){
-    extra += '<p class="rsource"><b>Confira o recorte lido:</b> “'+esc(c.valor)+'”'+
-      (c.nota ? " — "+esc(c.nota) : "")+'</p>'+
-      '<button type="button" class="confirm-btn" data-painel-confirm="'+def.key+
-      '">Confirmar '+esc(def.label.toLowerCase())+'</button>';
+    extra += '<button type="button" class="confirm-btn" data-painel-confirm="'+def.key+
+      '">Confirmar</button>';
   } else if(c.nota){
     extra += '<p class="rsource">'+esc(c.nota)+'</p>';
   }
   if(!c.valor && c.fotoBloco){
-    extra += '<p class="rsource foto-bloco">Não encontrado nesta leitura — fotografe '+
-      esc(c.fotoBloco)+'. Isso não trava o veredito de elegibilidade.</p>';
+    extra += '<p class="rsource foto-bloco">Falta foto: '+esc(c.fotoBloco)+'.</p>';
   }
   if(c.alternativas && c.alternativas.length && !confirmado){
     var opcoes = [{valor:c.valor}].concat(c.alternativas)
       .filter(function(o){ return o && o.valor; });
     if(opcoes.length>1){
-      extra += '<div class="alt-box"><p>As leituras divergiram — li '+
-        opcoes.map(function(o){ return esc(o.valor); }).join(" ou ")+
-        '? Toque no que está na fatura:</p>'+
+      extra += '<div class="alt-box"><p>Li '+
+        opcoes.map(function(o){ return esc(o.valor); }).join(" ou ")+'? Toque no certo:</p>'+
         opcoes.map(function(o){
           return '<button type="button" data-painel-alt="'+def.key+
             '" data-painel-alt-valor="'+esc(o.valor)+'">'+esc(o.valor)+"</button>";
@@ -1920,7 +1800,7 @@ function listaHistoricoHTML(historico){
     if(h.mediaDia!==null && h.mediaDia!==undefined){
       detalhe.push(h.mediaDia.toFixed(2).replace(".",",")+" kWh/dia");
     }
-    if(idx>=12) detalhe.push("13ª linha — guardada/exibida, fora da média de 12");
+    if(idx>=12) detalhe.push("13ª linha — fora da média");
     return '<li><span>'+esc(h.rotulo)+
       (detalhe.length ? '<span class="dic-sub">'+esc(detalhe.join(" · "))+"</span>" : "")+
       '</span><b>'+esc(fmtInt(h.kwh))+" kWh</b></li>";
@@ -1959,31 +1839,25 @@ function painelClienteHTML(){
     }).join("");
     return '<div class="cliente-panel" role="group" aria-label="Dados do cliente, só durante a validação">'+
       '<h3>Dados do cliente — só durante a validação</h3>'+
-      '<p class="aviso"><b>Estes dados aparecem só nesta validação e são apagados ao concluir. Não entram nos resumos.</b> '+
-      'CPF/CNPJ ficam sempre mascarados.</p>'+
+      '<p class="aviso"><b>Só nesta validação: são apagados ao concluir. Não entram nos resumos.</b></p>'+
       '<div class="cliente-grid">'+campos+'</div></div>';
   }
   var comp = dic.completude || {identificados:0, total:DICIONARIO_CAMPOS.length, faltantes:[]};
   var pct = comp.total ? Math.round(comp.identificados/comp.total*100) : 0;
   var faltantesTexto = comp.faltantes && comp.faltantes.length
-    ? " Faltam: "+comp.faltantes.map(function(f){
-        return f.label+" (fotografe "+f.bloco+")";
-      }).join("; ")+". Pedido de foto não trava o veredito."
-    : " Dicionário completo nesta leitura.";
+    ? " · faltam: "+comp.faltantes.map(function(f){ return f.label; }).join(", ")
+    : "";
   var html = '<div class="cliente-panel" role="group" aria-label="Dados do cliente e dicionário de campos, só durante a validação">'+
     '<h3>Dados do cliente — só durante a validação</h3>'+
-    '<p class="aviso"><b>Dicionário completo do talão, só nesta validação — apagado ao concluir e fora dos resumos.</b> '+
-    'Modelo de leitura: '+esc(dic.modeloNome||"genérico DANF3E/NF3e")+'. '+
-    'Campo abaixo de confiança alta pede confirmação de 1 toque com o recorte lido; divergência vira alternativas. '+
-    'CPF/CNPJ sempre mascarados; chave, protocolo e código de barras só com os últimos 4.</p>'+
-    '<div class="completude"><p><b>Completude: identificados '+comp.identificados+
-    " de "+comp.total+" campos ("+pct+"%).</b>"+esc(faltantesTexto)+"</p>"+
+    '<p class="aviso"><b>Só nesta validação: são apagados ao concluir. Não entram nos resumos.</b></p>'+
+    '<div class="completude"><p><b>'+comp.identificados+"/"+comp.total+" campos</b>"+
+    esc(faltantesTexto)+"</p>"+
     '<div class="cbar" role="img" aria-label="Completude '+pct+'%"><div style="width:'+pct+'%"></div></div></div>';
   if(dic.conferencias && dic.conferencias.length){
     html += '<ul class="conferencias" aria-label="Conferências cruzadas">'+
       dic.conferencias.map(function(cf){
         var rotulo = cf.status==="ok" ? "CONFERE" :
-          cf.status==="diverge" ? "DIVERGE — confira" : "NÃO CONFERÍVEL";
+          cf.status==="diverge" ? "DIVERGE" : "—";
         return '<li><span class="tag '+(cf.status==="ok"?"ok":cf.status==="diverge"?"pend":"nao-conferivel")+'">'+
           rotulo+'</span><span><span class="cnome">'+esc(cf.nome)+":</span> "+
           esc(cf.detalhe)+"</span></li>";
@@ -2008,7 +1882,7 @@ function painelClienteHTML(){
     if(grupo.id==="debitosAvisos") corpo += listaDebitosAvisosHTML(dic);
     return '<details class="dic-grupo"'+(gi<2?' open':"")+'>'+
       "<summary>"+esc(grupo.nome)+' <span class="conf '+(achados===defs.length?"alto":"medio")+'">'+
-      achados+"/"+defs.length+' campos</span><span class="chev" aria-hidden="true">▾</span></summary>'+
+      achados+"/"+defs.length+'</span><span class="chev" aria-hidden="true">▾</span></summary>'+
       '<div class="dic-corpo">'+corpo+"</div></details>";
   }).join("");
   html += "</div>";
@@ -2022,7 +1896,7 @@ function ligarPainelCliente(raiz){
       clienteConfirmados[key] = true;
       renderPainelCliente("doc-cliente");
       renderPainelCliente("result-cliente");
-      toast("Campo do painel confirmado.");
+      toast("Confirmado.");
     });
   });
   raiz.querySelectorAll("[data-painel-alt]").forEach(function(btn){
@@ -2042,7 +1916,7 @@ function ligarPainelCliente(raiz){
       clienteConfirmados[key] = true;
       renderPainelCliente("doc-cliente");
       renderPainelCliente("result-cliente");
-      toast("Valor confirmado pela sua escolha.");
+      toast("Confirmado.");
     });
   });
   raiz.querySelectorAll("[data-cliente-field]").forEach(function(inp){
@@ -2183,7 +2057,7 @@ function atualizarPreviewConsumo(){
   box.classList.add("show");
   box.innerHTML = vals.length+" mês(es) · soma <b>"+fmtInt(soma)+" kWh</b> · média bruta <b>"+
     fmt1(soma/vals.length)+" kWh/mês</b>"+
-    (vals.length===1 ? '<br><span class="warnline">Só 1 mês informado — confira se o histórico está completo.</span>' : "");
+    (vals.length===1 ? '<br><span class="warnline">Só 1 mês.</span>' : "");
 }
 
 function aoMudar(){
@@ -2298,8 +2172,8 @@ function porqueDoItem(i, r){
   var c = r.calc;
   if(i.nome==="Consumo (média líquida)"){
     if(i.status==="fail" && c.cenarios){
-      return "a média bruta é "+fmt1(c.mediaBruta)+" kWh/mês e, mesmo na ligação de menor desconto, a média líquida fica abaixo dos "+
-        fmtInt(r.minimo)+" kWh exigidos ("+c.cenarios.map(function(x){
+      return "a média bruta é "+fmt1(c.mediaBruta)+" kWh/mês e não passa em nenhum cenário (mínimo "+
+        fmtInt(r.minimo)+": "+c.cenarios.map(function(x){
           return LIGACAO_NOME[x.ligacao].toLowerCase()+" "+fmt1(x.liquida); }).join(" · ")+")";
     }
     if(i.status==="fail"){
@@ -2308,23 +2182,23 @@ function porqueDoItem(i, r){
         " kWh exigidos — o bruto mínimo é "+fmtInt(c.brutoMinimo)+" kWh/mês";
     }
     if(i.status==="inc" && c.cenarios){
-      return "o resultado depende do tipo de ligação ("+c.cenarios.map(function(x){
-        return LIGACAO_NOME[x.ligacao].toLowerCase()+" "+fmt1(x.liquida)+" líquidos ("+(x.passa?"passa":"não passa")+")";
-      }).join(" · ")+") e a ligação ainda não foi identificada na fatura";
+      return "depende da ligação ("+c.cenarios.map(function(x){
+        return LIGACAO_NOME[x.ligacao].toLowerCase()+" "+fmt1(x.liquida)+" ("+(x.passa?"passa":"não passa")+")";
+      }).join(" · ")+")";
     }
-    if(i.status==="inc") return "ainda não há histórico de consumo em kWh para calcular a média líquida";
-    if(c.cenarios) return "a média bruta de "+fmt1(c.mediaBruta)+" kWh passa nos 3 cenários de ligação (mínimo de "+fmtInt(r.minimo)+" líquidos)";
+    if(i.status==="inc") return "falta o histórico em kWh";
+    if(c.cenarios) return "a bruta de "+fmt1(c.mediaBruta)+" kWh passa nos 3 cenários";
     return "a média líquida é "+fmt1(c.mediaLiquida)+" kWh ("+fmt1(c.mediaBruta)+" − "+c.desconto+
       " da "+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+"), acima dos "+fmtInt(r.minimo)+" kWh exigidos";
   }
   if(i.nome==="Cobertura"){
-    if(i.status==="fail" && r.dist) return "a distribuidora "+distLabel(r.dist)+" não está atendendo/cota fechada no momento (regra de cobertura vigente)";
-    if(i.status==="inc") return "a cobertura/cota desta distribuidora ainda precisa ser confirmada";
+    if(i.status==="fail" && r.dist) return "a distribuidora "+distLabel(r.dist)+" não atende ou está sem cota";
+    if(i.status==="inc") return "cobertura/cota a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome==="Grupo / classe"){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar\.?$/,"").replace(/\.$/,""));
-    if(i.status==="inc") return "o grupo/classe da conta ainda precisa ser confirmado na fatura";
+    if(i.status==="inc") return "grupo/classe a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome.indexOf("Desconto — ")===0){
@@ -2336,30 +2210,30 @@ function porqueDoItem(i, r){
     if(i.status==="inc"){
       return "a conta tem "+nomeDesconto+" (onde foi achado: "+
         (i.detalhe||"texto da fatura")+
-        ") e o critério dele ainda precisa ser confirmado na fatura";
+        ") e o critério está a confirmar";
     }
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome==="ICMS"){
-    if(i.status==="fail") return "o ICMS da fatura está abaixo de 17% e não há exceção registrada para esta distribuidora";
-    if(i.status==="inc") return "o ICMS da fatura e a regra local ainda precisam ser confirmados (abaixo de 17% reprova em geral, com exceções por usina/distribuidora)";
+    if(i.status==="fail") return "o ICMS está abaixo de 17%, sem exceção aqui";
+    if(i.status==="inc") return "o ICMS/regra local está a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome==="Titular / CNPJ"){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar.*$/,"").replace(/\.$/,""));
-    if(i.status==="inc") return "o titular (e a situação do CNPJ, se empresa) ainda precisa ser confirmado";
+    if(i.status==="inc") return "titular/CNPJ a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.status==="pend" && i.nome==="Débito aberto" && i.detalhe){
-    return "há "+i.detalhe+" na fatura — falta a quitação/comprovante de pagamento ou confirmar a regra local antes de enviar";
+    return "há "+i.detalhe+" — falta quitação/comprovante";
   }
   if(i.status==="pend"){
     var falta = {
-      "Fatura":"falta a fatura completa, legível e recente (prefira o PDF do app/site da distribuidora)",
-      "Documento":"falta o documento frente e verso (e complementares, se PJ/procuração)",
-      "Assinatura / token":"falta o cliente concluir a assinatura/token",
-      "Débito aberto":"falta o comprovante de pagamento do débito em aberto",
-      "Histórico exigido":"faltam meses de histórico de consumo exigidos nesta distribuidora"
+      "Fatura":"falta a fatura completa (PDF)",
+      "Documento":"falta documento frente e verso",
+      "Assinatura / token":"falta concluir a assinatura/token",
+      "Débito aberto":"falta o comprovante do débito",
+      "Histórico exigido":"faltam meses de histórico"
     }[i.nome];
     if(falta) return falta;
   }
@@ -2378,8 +2252,7 @@ function fraseVeredito(r){
       .map(function(i){ return porqueDoItem(i,r); });
   }
   if(r.verdict==="pass"){
-    return "Passa na pré-validação, porque todos os itens conferidos atendem às regras (cobertura, média líquida, grupo, benefícios, ICMS, titular, débito, fatura, documento e assinatura). "+
-      "Quem aprova é a análise da iGreen com a distribuidora — diga “passou na pré-análise”, nunca “aprovado”.";
+    return "Passa na pré-validação — todos os itens ok. Diga “passou na pré-análise”, nunca “aprovado”: quem aprova é a análise da iGreen com a distribuidora.";
   }
   if(r.verdict==="fail"){
     var frase = "Não passa, porque "+lista("fail").join("; e ")+".";
@@ -2391,13 +2264,12 @@ function fraseVeredito(r){
     return frase;
   }
   if(r.verdict==="pend"){
-    return "Pendência, porque "+lista("pend").join("; e ")+
-      ". Corrija tudo de uma vez antes de enviar — cada devolutiva pode reiniciar o prazo.";
+    return "Pendência, porque "+lista("pend").join("; e ")+".";
   }
   var fraseInc = "Incerto, porque "+lista("inc").join("; e ")+".";
   var pendInc = lista("pend");
   if(pendInc.length) fraseInc += " Também está pendente: "+pendInc.join("; ")+".";
-  fraseInc += " Pause e confirme antes de enviar — não chute no cadastro.";
+  fraseInc += " Confirmar antes de enviar.";
   return fraseInc;
 }
 
@@ -2407,38 +2279,35 @@ function renderResultado(r){
   var html = "";
   html += '<div id="result-cliente">'+painelClienteHTML()+'</div>';
   html += '<div class="verdict '+r.verdict+'">'+
-    '<div class="vlabel">Veredito da pré-validação</div>'+
     '<div class="vname">'+ICONES[r.verdict]+esc(v.nome)+'</div>'+
-    '<p class="vporque">'+esc(fraseVeredito(r))+'</p>'+
-    '<p class="vsub">'+esc(v.sub)+'</p></div>';
+    '<p class="vporque">'+esc(fraseVeredito(r))+'</p></div>';
 
   /* conta */
-  html += '<div class="calc"><h3>A conta da média líquida</h3>';
+  html += '<div class="calc"><h3>Média líquida</h3>';
   if(!c.meses){
-    html += '<div class="line"><span>Histórico</span><b>sem consumos informados</b></div>';
+    html += '<div class="line"><span>Histórico</span><b>—</b></div>';
   } else {
-    html += '<div class="line"><span>Soma do histórico ('+c.meses+' mês(es))</span><b>'+fmtInt(c.soma)+' kWh</b></div>';
+    html += '<div class="line"><span>Soma ('+c.meses+' meses)</span><b>'+fmtInt(c.soma)+' kWh</b></div>';
     html += '<div class="line"><span>Média bruta</span><b>'+fmt1(c.mediaBruta)+' kWh/mês</b></div>';
     if(c.cenarios){
       html += '<div class="scenarios">'+c.cenarios.map(function(x){
         return '<div class="scen"><span>'+LIGACAO_NOME[x.ligacao]+' (−'+x.desconto+')</span>'+
           '<span><b>'+fmt1(x.liquida)+' líquidos</b> <span class="tag '+(x.passa?"ok":"fail")+'">'+(x.passa?"PASSA":"NÃO PASSA")+'</span></span></div>';
       }).join("")+"</div>";
-      html += '<div class="line" style="margin-top:8px"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
+      html += '<div class="line" style="margin-top:8px"><span>Mínimo líquido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
     } else {
-      html += '<div class="line"><span>Desconto do padrão ('+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+')</span><b>− '+c.desconto+' kWh</b></div>';
+      html += '<div class="line"><span>Desconto ('+(LIGACAO_NOME[r.connection||state.connection]||"ligação").toLowerCase()+')</span><b>− '+c.desconto+' kWh</b></div>';
       html += '<div class="line total"><span>Média líquida</span><b style="color:'+(c.mediaLiquida>=r.minimo?"var(--green-ink)":"#ffb3ac")+'">'+fmt1(c.mediaLiquida)+' kWh/mês</b></div>';
-      html += '<div class="line"><span>Mínimo líquido exigido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
-      html += '<div class="line"><span>Bruto mínimo necessário</span><b>'+fmtInt(c.brutoMinimo)+' kWh/mês</b></div>';
+      html += '<div class="line"><span>Mínimo líquido</span><b>'+fmtInt(r.minimo)+' kWh/mês</b></div>';
+      html += '<div class="line"><span>Bruto mínimo</span><b>'+fmtInt(c.brutoMinimo)+' kWh/mês</b></div>';
     }
   }
-  html += '<p class="help" style="color:var(--faint);font-size:13px;margin:10px 0 0">Valores em kWh, não em R$. Exibição sem arredondar para cima.</p></div>';
+  html += '</div>';
 
   /* itens */
   html += '<ul class="items">'+r.items.map(function(i){
     return '<li><span class="ic '+i.status+'">'+ICONE_ITEM[i.status]+'</span>'+
       '<div><div class="iname">'+esc(i.nome)+' <span class="tag '+i.status+'">'+STATUS_TAG[i.status]+'</span></div>'+
-      '<div class="iporque"><b>Porque:</b> '+esc(porqueDoItem(i,r))+'.</div>'+
       '<div class="imotivo">'+esc(i.motivo)+'</div></div></li>';
   }).join("")+"</ul>";
 
@@ -2446,19 +2315,16 @@ function renderResultado(r){
 
   html += '<div class="copygrid">'+
     '<button type="button" class="copybtn primary" id="copy-resumo">'+ICONE_COPIAR+
-      '<span>Copiar resumo da equipe<small>Para o WhatsApp da equipe — é o registro compartilhado da triagem</small></span></button>'+
+      '<span>Copiar resumo da equipe</span></button>'+
     '<button type="button" class="copybtn" id="copy-cliente">'+ICONE_COPIAR+
-      '<span>Copiar mensagem ao cliente<small>Texto pronto, adequado ao veredito '+esc(v.nome)+'</small></span></button>'+
+      '<span>Copiar mensagem ao cliente</span></button>'+
     '<button type="button" class="copybtn" id="copy-checklist">'+ICONE_COPIAR+
-      '<span>Copiar checklist do que falta<small>Só os itens travados, para corrigir tudo de uma vez</small></span></button>'+
+      '<span>Copiar checklist</span></button>'+
     "</div>";
 
-  html += '<button type="button" class="concluir-btn" id="btn-concluir">Concluir validação e apagar dados</button>'+
-    '<p class="concluir-nota">Ao concluir: documentos, imagens, texto OCR, painel do cliente e campos da triagem são apagados. '+
-    'Os 3 textos acima continuam disponíveis para copiar, já anonimizados (sem nome, endereço nem código de instalação).</p>';
+  html += '<button type="button" class="concluir-btn" id="btn-concluir">Concluir validação e apagar dados</button>';
 
-  html += '<p class="disclaimer">Pré-validação não é aprovação final — quem aprova é a análise da iGreen com a distribuidora. '+
-    'Código '+esc(codigoTriagem())+' · operador '+(esc(state.operator)||"não informado")+' · '+esc(dataHora())+'.</p>';
+  html += '<p class="disclaimer">'+esc(codigoTriagem())+' · '+(esc(state.operator)||"sem operador")+' · '+esc(dataHora())+'</p>';
 
   $("result-placeholder").classList.add("hidden");
   var body = $("result-body");
@@ -2466,7 +2332,7 @@ function renderResultado(r){
   body.classList.remove("hidden");
 
   $("copy-resumo").addEventListener("click", function(){
-    copiarTexto(textoResumoInterno(ultimoResultado), "Resumo da equipe copiado — cole no WhatsApp.");
+    copiarTexto(textoResumoInterno(ultimoResultado), "Resumo copiado.");
   });
   $("copy-cliente").addEventListener("click", function(){
     copiarTexto(textoMensagemCliente(ultimoResultado), "Mensagem ao cliente copiada.");
@@ -2500,22 +2366,20 @@ function mostrarConcluido(){
   var box = $("concluido-box");
   if(!box || !textosConcluidos) return;
   box.innerHTML =
-    '<h3>Dados do cliente apagados</h3>'+
-    '<p>Validação concluída ('+esc(textosConcluidos.veredito)+' · código '+esc(textosConcluidos.codigo)+
-    '). Documentos, imagens, texto OCR, painel do cliente e campos da triagem foram apagados desta página. '+
-    'Restam só os textos anonimizados abaixo, para copiar — nenhum contém nome, endereço ou código de instalação.</p>'+
+    '<h3>Dados apagados</h3>'+
+    '<p>'+esc(textosConcluidos.veredito)+' · '+esc(textosConcluidos.codigo)+'</p>'+
     '<div class="copygrid">'+
     '<button type="button" class="copybtn primary" id="copy-resumo-concluido">'+ICONE_COPIAR+
-      '<span>Copiar resumo da equipe<small>Anonimizado — para o WhatsApp da equipe</small></span></button>'+
+      '<span>Copiar resumo da equipe</span></button>'+
     '<button type="button" class="copybtn" id="copy-cliente-concluido">'+ICONE_COPIAR+
-      '<span>Copiar mensagem ao cliente<small>Anonimizada — texto pronto do veredito</small></span></button>'+
+      '<span>Copiar mensagem ao cliente</span></button>'+
     '<button type="button" class="copybtn" id="copy-checklist-concluido">'+ICONE_COPIAR+
-      '<span>Copiar checklist do que falta<small>Anonimizado — só os itens travados</small></span></button>'+
+      '<span>Copiar checklist</span></button>'+
     '</div>'+
     '<div class="btnrow"><button type="button" class="primary" id="btn-nova-triagem">Nova triagem</button></div>';
   box.classList.remove("hidden");
   $("copy-resumo-concluido").addEventListener("click", function(){
-    copiarTexto(textosConcluidos.resumo, "Resumo da equipe copiado — cole no WhatsApp.");
+    copiarTexto(textosConcluidos.resumo, "Resumo copiado.");
   });
   $("copy-cliente-concluido").addEventListener("click", function(){
     copiarTexto(textosConcluidos.mensagem, "Mensagem ao cliente copiada.");
@@ -2525,7 +2389,7 @@ function mostrarConcluido(){
   });
   $("btn-nova-triagem").addEventListener("click", function(){
     exclusaoTotal();
-    toast("Nova triagem — tela limpa, sem dados do cliente anterior.");
+    toast("Nova triagem.");
     window.scrollTo({top:0, behavior:"smooth"});
   });
 }
@@ -2607,7 +2471,7 @@ document.querySelectorAll("[data-example]").forEach(function(btn){
     Object.keys(s).forEach(function(k){ state[k] = s[k]; });
     escreverFormulario();
     identificar(true);
-    toast("Exemplo preenchido — veredito ao lado/abaixo.");
+    toast("Exemplo preenchido.");
   });
 });
 
@@ -2639,13 +2503,13 @@ $("btn-padrao-ok").addEventListener("click", function(){
   state.documento = "sim"; state.assinatura = "sim";
   escreverFormulario();
   aoMudar();
-  toast("Padrão ok marcado — confira se bate com a fatura.");
+  toast("Padrão ok marcado.");
 });
 $("btn-limpar").addEventListener("click", function(){
   exclusaoTotal();
   $("tab-doc").click();
   window.scrollTo({top:0, behavior:"smooth"});
-  toast("Dados do cliente apagados — pronto para a nova triagem.");
+  toast("Dados apagados.");
 });
 </script>
 <script>
@@ -2653,7 +2517,7 @@ $("btn-limpar").addEventListener("click", function(){
 /* ================= configuração por distribuidora ================= */
 var CFG_CAMPOS = [
   {key:"cota", label:"Cota", opcoes:[["a-confirmar","A confirmar"],["aberta","Aberta"],["em-espera","Em espera"],["fechada","Fechada"]]},
-  {key:"trocaTitularidade", label:"Troca de titularidade obrigatória", opcoes:[["a-confirmar","A confirmar"],["sim","Sim"],["nao","Não"]]},
+  {key:"trocaTitularidade", label:"Troca de titularidade", opcoes:[["a-confirmar","A confirmar"],["sim","Sim"],["nao","Não"]]},
   {key:"excecaoIcms", label:"Exceção de ICMS < 17%", opcoes:[["a-confirmar","A confirmar"],["sim","Sim, tem exceção"],["nao","Não tem exceção"]]},
   {key:"aceiteB2", label:"Aceita rural B2", opcoes:[["a-confirmar","A confirmar"],["sim","Sim"],["nao","Não"]]}
 ];
@@ -2676,14 +2540,14 @@ function montarConfig(){
     return '<details class="cfg" data-cfg-row="'+d.id+'" data-busca="'+esc((d.nome+" "+d.uf).toLowerCase())+'">'+
       "<summary>"+esc(d.nome)+' <span class="uf">'+esc(d.uf)+" · "+esc(d.regiao)+"</span> "+
       (editada
-        ? '<span class="badge edited">editada nesta sessão</span>'
-        : '<span class="badge">regra geral — aguardando tabela do Luan</span>')+
+        ? '<span class="badge edited">editada</span>'
+        : '<span class="badge">regra geral</span>')+
       '<span class="chev" aria-hidden="true">▾</span></summary>'+
       '<div class="cfg-body"><div class="cfg-grid">'+
-      '<div class="field"><label for="cfg-'+d.id+'-minimoLiquido">Mínimo líquido (kWh/mês)</label>'+
+      '<div class="field"><label for="cfg-'+d.id+'-minimoLiquido">Mínimo líquido (kWh)</label>'+
       '<input type="number" id="cfg-'+d.id+'-minimoLiquido" data-cfg-dist="'+d.id+'" data-cfg-key="minimoLiquido" '+
       'inputmode="numeric" min="0" step="1" value="'+esc(c.minimoLiquido)+'"></div>'+
-      '<div class="field"><label for="cfg-'+d.id+'-mesesHistorico">Meses de histórico exigidos (0 = a confirmar)</label>'+
+      '<div class="field"><label for="cfg-'+d.id+'-mesesHistorico">Meses exigidos (0 = ?)</label>'+
       '<input type="number" id="cfg-'+d.id+'-mesesHistorico" data-cfg-dist="'+d.id+'" data-cfg-key="mesesHistorico" '+
       'inputmode="numeric" min="0" max="24" step="1" value="'+esc(c.mesesHistorico)+'"></div>'+
       campos+
@@ -2704,7 +2568,7 @@ function montarConfig(){
       atualizarBadge(id);
       atualizarExportacao();
       if(jaIdentificou) identificar(false);
-      toast("Configuração de "+distLabel(distPorId(id))+" atualizada nesta sessão.");
+      toast(distLabel(distPorId(id))+" atualizada.");
     });
   });
   atualizarExportacao();
@@ -2715,10 +2579,10 @@ function atualizarBadge(id){
   if(!row) return;
   var badge = row.querySelector(".badge");
   if(!cfgEhPadrao(id)){
-    badge.textContent = "editada nesta sessão";
+    badge.textContent = "editada";
     badge.classList.add("edited");
   } else {
-    badge.textContent = "regra geral — aguardando tabela do Luan";
+    badge.textContent = "regra geral";
     badge.classList.remove("edited");
   }
 }
@@ -2766,7 +2630,7 @@ $("cfg-search").addEventListener("input", function(){
   });
 });
 $("btn-cfg-copy").addEventListener("click", function(){
-  copiarTexto(textoExportacao(), "Configuração copiada — mande no grupo da equipe.");
+  copiarTexto(textoExportacao(), "Configuração copiada.");
 });
 $("btn-cfg-reset").addEventListener("click", function(){
   DISTRIBUIDORAS.forEach(function(d){ config[d.id] = configPadrao(); });
@@ -2774,25 +2638,25 @@ $("btn-cfg-reset").addEventListener("click", function(){
   regrasDesconto = descontosPadrao();
   montarConfig();
   if(jaIdentificou) identificar(false);
-  toast("Configuração voltou à regra geral (100 kWh líquidos) e aos descontos iniciais.");
+  toast("Regra geral restaurada.");
 });
 $("btn-cfg-import").addEventListener("click", function(){
   var texto = $("cfg-import").value.trim();
-  if(!texto){ toast("Cole primeiro o texto de configuração recebido."); return; }
+  if(!texto){ toast("Cole a configuração primeiro."); return; }
   var inicio = texto.indexOf("{");
-  if(inicio<0){ toast("Texto não reconhecido — confira se copiou a exportação inteira."); return; }
+  if(inicio<0){ toast("Texto não reconhecido."); return; }
   var dados;
   try { dados = JSON.parse(texto.slice(inicio)); }
-  catch(e){ toast("Texto inválido — confira se copiou a exportação inteira."); return; }
+  catch(e){ toast("Texto inválido."); return; }
   var aplicado = aplicarConfigImportada(dados);
   if(!aplicado.distribuidoras && !aplicado.descontos){
-    toast("Nenhuma distribuidora nem desconto reconhecido nesse texto."); return;
+    toast("Nada reconhecido nesse texto."); return;
   }
   montarConfig();
   $("cfg-import").value = "";
   if(jaIdentificou) identificar(false);
-  toast("Configuração aplicada neste aparelho: "+aplicado.distribuidoras+
-    " distribuidora(s) e "+aplicado.descontos+" regra(s) de desconto.");
+  toast("Aplicada: "+aplicado.distribuidoras+" distribuidoras, "+
+    aplicado.descontos+" descontos.");
 });
 
 /* ---------- tabela editável de descontos e benefícios ---------- */
@@ -2807,10 +2671,10 @@ function montarDescontosConfig(){
         (r.onde.indexOf(o[0])>=0?" checked":"")+'> '+o[1]+"</label>";
     }).join("");
     var criterioOpcoes = [
-      ["","Sem critério — reprova imediatamente ao identificar"],
-      ["valor","Só reprova se o valor do desconto for maior que R$ …"],
-      ["classe","Só reprova se a classe for … (ex.: B1)"],
-      ["texto","Só reprova se também aparecer o texto/faixa … na conta"]
+      ["","Sem critério — reprova ao identificar"],
+      ["valor","Só se valor > R$ …"],
+      ["classe","Só se classe = … (ex.: B1)"],
+      ["texto","Só se também aparecer …"]
     ].map(function(o){
       return '<option value="'+o[0]+'"'+(r.criterioTipo===o[0]?" selected":"")+">"+
         esc(o[1])+"</option>";
@@ -2821,25 +2685,25 @@ function montarDescontosConfig(){
       esc(r.criterioTipo ? "com critério" : "reprova imediato")+"</span>"+
       (r.ativo?"":' <span class="badge">desativado</span>')+"</h4>"+
       '<div class="cfg-grid">'+
-      '<div class="field"><label for="desc-nome-'+idx+'">Nome do desconto</label>'+
+      '<div class="field"><label for="desc-nome-'+idx+'">Nome</label>'+
       '<input type="text" aria-label="Nome do desconto" id="desc-nome-'+idx+'" data-desc-campo="nome" data-desc-idx="'+idx+
       '" value="'+esc(r.nome)+'" autocomplete="off"></div>'+
-      '<div class="field"><label for="desc-criterio-'+idx+'">Ação ao identificar</label>'+
+      '<div class="field"><label for="desc-criterio-'+idx+'">Ao identificar</label>'+
       '<select aria-label="Ação ao identificar" id="desc-criterio-'+idx+'" data-desc-campo="criterioTipo" data-desc-idx="'+idx+'">'+
       criterioOpcoes+"</select></div>"+
-      '<div class="field"><label for="desc-valor-'+idx+'">Critério (valor R$ / classe / texto)</label>'+
+      '<div class="field"><label for="desc-valor-'+idx+'">Critério</label>'+
       '<input type="text" aria-label="Critério do desconto" id="desc-valor-'+idx+'" data-desc-campo="criterioValor" data-desc-idx="'+idx+
-      '" value="'+esc(r.criterioValor)+'" placeholder="vazio = reprova na hora" autocomplete="off"></div>'+
+      '" value="'+esc(r.criterioValor)+'" placeholder="vazio = reprova" autocomplete="off"></div>'+
       "</div>"+
-      '<div class="field"><label for="desc-padroes-'+idx+'">Como aparece escrito na conta (um padrão por linha; + = frases juntas)</label>'+
+      '<div class="field"><label for="desc-padroes-'+idx+'">Padrões na conta (1/linha; + = juntos)</label>'+
       '<textarea aria-label="Como aparece escrito na conta" id="desc-padroes-'+idx+'" data-desc-campo="padroes" data-desc-idx="'+idx+
       '" placeholder="Ex.: Desconto Social">'+esc(r.padroes)+"</textarea></div>"+
       '<span class="flabel" style="display:block;font-weight:700;margin-bottom:4px">Onde procurar</span>'+
       '<div class="desc-onde">'+ondeChecks+"</div>"+
       '<div class="btnrow">'+
       '<button type="button" data-desc-ativo="'+idx+'">'+
-      (r.ativo?"Desativar regra":"Ativar regra")+"</button>"+
-      '<button type="button" class="danger" data-desc-remover="'+idx+'">Remover desconto</button>'+
+      (r.ativo?"Desativar":"Ativar")+"</button>"+
+      '<button type="button" class="danger" data-desc-remover="'+idx+'">Remover</button>'+
       "</div></div>";
   }).join("");
 
@@ -2862,7 +2726,7 @@ function montarDescontosConfig(){
       regrasDesconto[idx][campo] = el.value;
       montarDescontosConfig();
       aoEditarDesconto();
-      toast("Regra de desconto atualizada nesta sessão.");
+      toast("Regra atualizada.");
     });
   });
   list.querySelectorAll("[data-desc-onde]").forEach(function(el){
@@ -2893,7 +2757,7 @@ function montarDescontosConfig(){
       regrasDesconto.splice(idx,1);
       montarDescontosConfig();
       aoEditarDesconto();
-      toast("Desconto removido da tabela nesta sessão.");
+      toast("Desconto removido.");
     });
   });
 }
@@ -2910,7 +2774,7 @@ if(btnDescAdd){
     atualizarExportacao();
     var novo = $("desc-nome-"+(regrasDesconto.length-1));
     if(novo){ novo.focus(); novo.select(); }
-    toast("Desconto adicionado — escreva o nome e como ele aparece na conta.");
+    toast("Desconto adicionado.");
   });
 }
 
@@ -2980,7 +2844,7 @@ $("btn-selftest").addEventListener("click", function(){
       return "<li>"+esc(r.nome)+" → esperado "+esc(r.esperado)+", obtido "+esc(r.obtido)+" "+
         (r.ok ? '<span class="pass-t">✓</span>' : '<span class="fail-t">✗ DIVERGE</span>')+"</li>";
     }).join("")+"</ul>";
-  toast(acertos+"/12 casos do motor conferem.");
+  toast(acertos+"/12 conferem.");
 });
 
 /* exposição para validação externa (auditoria) */
@@ -3975,7 +3839,7 @@ function parseDocumento(textoBruto, opcoes){
     var cpflExata = /\bcpfl\b/.test(norm);
     var confCpfl = cpflExata ? "alto" : "medio";
     var notaRuido = cpflExata ? "" :
-      "Nome lido com ruído na foto — sugestão CPFL, confirme com 1 toque se bate com a fatura. ";
+      "Nome com ruído — sugestão CPFL, confirmar. ";
     if(/piratininga|piratining/.test(norm)){
       dist = distCampo("cpfl-piratininga-sp", confCpfl, reCpfl,
         notaRuido+"CPFL Piratininga (não atendida no APN dez/2026).");
@@ -4137,7 +4001,7 @@ function parseDocumento(textoBruto, opcoes){
       lig = campoDoc(achadas[0][0], "medio", trecho(achadas[0][1]), "");
     } else if(achadas.length>1){
       lig = campoDoc("nao-sei", "baixo", "",
-        "O texto menciona mais de um tipo de ligação (pode ser tabela genérica) — confirme na fatura.");
+        "Mais de um tipo de ligação no texto — confirmar.");
     }
   }
   campos.ligacao = lig || campoDoc("nao-sei", "nao-encontrado", "", "Tipo de ligação não encontrado.");
@@ -4196,7 +4060,7 @@ function parseDocumento(textoBruto, opcoes){
       gdDetectado.sinais.length>=2 ? "alto" : "medio",
       gdDetectado.fonte,
       "Detector GD/SCEE: "+gdDetectado.sinais.join(", ")+
-      " — UC com geração própria, confirmar adesão e base da média (INCERTO, pergunta ao Luan). Crédito de GD não é desconto social e o ICMS das linhas GD (0%) não é o ICMS da UC.");
+      " — GD: confirmar adesão e base da média.");
     campos.geracaoPropria.gd = gdDetectado;
   } else {
     campos.geracaoPropria = detectarBeneficio(linhas, linhasNorm,
@@ -4207,7 +4071,7 @@ function parseDocumento(textoBruto, opcoes){
   var reclassDetectada = detectarReclassificacao(linhas, linhasNorm, norm);
   if(reclassDetectada.detectada && campos.tarifaSocial.valor!=="sim"){
     campos.tarifaSocial = campoDoc("nao", "medio", reclassDetectada.fonte,
-      "Reclassificado de Res. Baixa Renda para Residencial: benefício encerrado nesta fatura (classe/itens sem benefício) — não reprova pelo aviso; carência a confirmar (INCERTO).");
+      "Reclassificado (benefício encerrado) — carência a confirmar.");
   }
 
   /* ----- ICMS ----- */
@@ -4241,7 +4105,7 @@ function parseDocumento(textoBruto, opcoes){
   if(clienteCandidato.nomeTitular.ehPJ &&
      campos.titularTipo.valor!=="PJ"){
     campos.titularTipo = campoDoc("PJ", "medio", "",
-      "Razão social com LTDA/ME/EIRELI/S.A. no bloco do titular — titular PJ; confira a situação do CNPJ.");
+      "Razão social — titular PJ; conferir CNPJ.");
   }
   if(campos.ligacao.valor==="nao-sei"){
     var ligInferida = null, fonteInferida = "", notaInferida = "";
@@ -4437,10 +4301,10 @@ function parseDocumento(textoBruto, opcoes){
       (tipo==="conta-provavel"
         ? "Conta provável (sinais: "+sinais.rotulos.join(", ")+") — foto difícil/comprimida. "
         : "Texto curto ou confiança baixa. ")+
-      "Confira se a fatura está completa e confirme os campos destacados; se faltar um bloco, fotografe só ele.");
+      "Confirmar os destacados.");
   } else {
     campos.fatura = campoDoc("", "nao-encontrado", "",
-      "Nenhum sinal de conta de luz neste documento — se é uma conta, use o botão “É uma conta de luz”.");
+      "Sem sinal de conta — usar “É uma conta de luz”.");
   }
   campos.documento = campoDoc("nao-sei", "nao-encontrado", "",
     "Documento do titular não enviado junto (ou não detectado).");
@@ -4810,7 +4674,7 @@ function extrairConsumos(linhas, linhasNorm, norm){
         : avulsos.length+" valores de consumo identificados fora da tabela de histórico — confira na fatura.");
   }
   return campoDoc([], "nao-encontrado", "",
-    "Histórico de consumo em kWh não identificado — digite os valores na revisão ou peça o PDF da fatura.");
+    "Histórico não identificado.");
 }
 
 function extrairTensao(norm){
@@ -5068,29 +4932,29 @@ function detectarTarifaSocial(linhas, linhasNorm, norm){
      /reducao[^a-z]{0,80}desconto social[^a-z]{0,60}lei[^a-z0-9]{0,20}15\.235/.test(norm) ||
      /desconto social[^a-z]{0,60}lei[^a-z0-9]{0,20}15\.235/.test(norm)){
     return campoDoc("sim", "alto", trechoS(/desconto social/),
-      "Cabeçalho/aviso de redução pelo Desconto Social (Lei 15.235/2025) — reprova o perfil.");
+      "Desconto Social (Lei 15.235).");
   }
   /* v8 Tarifa Social só no aviso: redução com valor aplicado */
   if(/reducao de r\$\s*[\d.,]+[\s\S]{0,160}tarifa social/.test(norm) ||
      /tarifa social[\s\S]{0,120}reducao de r\$/.test(norm)){
     return campoDoc("sim", "alto", trechoS(/reducao de r\$/),
-      "Aviso de redução com valor pela Tarifa Social (Lei nº 10.438) — benefício ativo, reprova o perfil. Cabeçalho genérico da lei sem valor não reprovaria sozinho.");
+      "Tarifa Social com redução (Lei 10.438).");
   }
   /* v8 Baixa Renda com subvenção: faixa 100% + subvenção/crédito */
   if(/0 a 120[^\n]{0,40}100[.,]00\s*%/.test(norm) &&
      /subvencao|credito subvencao/.test(norm)){
     return campoDoc("sim", "alto", trechoS(/subvencao|0 a 120/),
-      "Baixa Renda com subvenção: itens “0 a 120 [kWh] 100.00%” + subvenção/crédito negativo — reprova o perfil.");
+      "Baixa Renda com subvenção.");
   }
   if(/subvencao tarifaria/.test(norm) && /credito subvencao|subvencao[^\n]{0,60}-\s*[\d.,]+/.test(norm)){
     return campoDoc("sim", "medio", trechoS(/subvencao/),
-      "Subvenção tarifária com crédito negativo na fatura — assinatura de benefício social, reprova o perfil.");
+      "Subvenção com crédito negativo.");
   }
   /* v8 faixas Cemig do Desconto Social: até 120 + acima de 120/121 */
   if(/energia ate 120/.test(norm) &&
      /energia acima de 12[01]/.test(norm)){
     return campoDoc("sim", "alto", trechoS(/energia ate 120|energia acima de 12[01]/),
-      "Faixas “Energia até 120” + “Energia acima de 120/121” (Desconto Social Lei 15.235/2025) — reprova o perfil.");
+      "Faixas até 120 + acima de 120/121 (Desconto Social).");
   }
   if(/reducao[\s\S]{0,160}desconto social/.test(norm) ||
      /desconto social[\s\S]{0,80}(lei|reducao)/.test(norm) &&
@@ -5106,7 +4970,7 @@ function detectarTarifaSocial(linhas, linhasNorm, norm){
   var temFaixaAlta = /consumo maior a 120|maior a 120 kwh|acima de 120 kwh|energia acima de 12[01]/.test(norm);
   if(temFaixaBaixa && temFaixaAlta){
     return campoDoc("sim", "medio", trechoS(/0 a 120|maior a 120/),
-      "Faixas de consumo 0–120 e maior que 120 kWh (assinatura do Desconto Social) — confirme com 1 toque.");
+      "Faixas 0–120 e >120 — confirmar.");
   }
   for(var j=0;j<linhasNorm.length;j++){
     var lj = linhasNorm[j];
@@ -5121,10 +4985,10 @@ function detectarTarifaSocial(linhas, linhasNorm, norm){
   }
   if(/tarifa social|desconto social/.test(norm)){
     return campoDoc("nao-sei", "baixo", trechoS(/tarifa social|desconto social/),
-      "Só menção genérica a Tarifa Social (cabeçalho/texto informativo) — confirme se está ativo nesta conta.");
+      "Menção genérica a Tarifa Social — confirmar.");
   }
   return campoDoc("nao-sei", "nao-encontrado", "",
-    "Tarifa Social/desconto social não encontrado no texto — confirme na fatura (não encontrado não é “não”).");
+    "Não encontrado no texto — confirmar.");
 }
 function detectarBeneficio(linhas, linhasNorm, regex, nome){
   var generico = null;
@@ -5397,7 +5261,7 @@ function extrairDebito(linhas, linhasNorm, norm){
   var forte = /debito em aberto|debitos em aberto|possui debito|faturas? em atraso|conta vencida|pendencia financeira|valor em atraso|debitos anteriores|aviso de corte|suspensao do fornecimento por falta de pagamento/;
   if(forte.test(norm)){
     var campoForte = campoDoc("sim-sem", "medio", trechoD(forte),
-      "Sinal de débito/atraso na fatura — trate como débito sem comprovante até confirmar o pagamento.");
+      "Sinal de débito/atraso.");
     campoForte.debitoDetalhe = "sinal de débito em aberto na fatura";
     campoForte.atrasoFaturado = atrasoFaturado;
     return anexarSinais(campoForte);
@@ -5418,30 +5282,30 @@ function extrairDebito(linhas, linhasNorm, norm){
     /* sinal fraco isolado: não prova débito, pede confirmação */
     return anexarSinais(campoDoc("nao-sei", "baixo",
       trechoD(/vamos juntos evitar o corte/),
-      "Carimbo “VAMOS JUNTOS EVITAR O CORTE?” é sinal fraco de débito — confirme se há débito vencido antes de enviar."));
+      "Carimbo de corte — sinal fraco de débito."));
   }
   if(religacaoNormal){
     return anexarSinais(campoDoc("nao-sei", "baixo",
       trechoD(/religacao normal/),
-      "“Religação Normal” indica corte anterior — confirme se não restou débito do período do corte."));
+      "“Religação Normal” — corte anterior."));
   }
   if(/debitos? de outros servicos/.test(norm) &&
      !/\bdebito\b|\batraso\b|pendencia/.test(
        norm.replace(/debitos? de outros servicos/g,""))){
     /* item de terceiro na fatura CPFL — não é débito de energia */
     return anexarSinais(campoDoc("nao-sei", "baixo", trechoD(/debitos? de outros servicos/),
-      "“Débitos de outros serviços” é serviço de terceiro, não débito de energia — confirme se há débito de energia aberto."));
+      "Débitos de outros serviços (terceiro)."));
   }
   if(/\bdebito\b|\batraso\b|pendencia/.test(norm)){
     return anexarSinais(campoDoc("nao-sei", "baixo", trechoD(/debito|atraso|pendencia/),
-      "Menção ambígua a débito/atraso (pode ser texto padrão da fatura) — confirme com o cliente/distribuidora."));
+      "Menção ambígua a débito — confirmar."));
   }
   if(/consumo \/ kwh|historico de consumo/.test(norm) &&
      /\btusd\b|energia eletrica|energia ate 120/.test(norm) &&
      /total a pagar/.test(norm)){
     /* fatura completa sem reaviso, parcela nem encargos: limpa */
     return anexarSinais(campoDoc("nao", "medio", "",
-      "Sem reaviso de corte, parcelamento nem encargos de atraso nesta fatura completa — confirme se não há outra conta vencida fora dela."));
+      "Sem sinal de débito nesta fatura."));
   }
   return anexarSinais(campoDoc("nao-sei", "nao-encontrado", "",
     "Débito não identificado no texto — confirme se há débito aberto."));
@@ -5955,7 +5819,7 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
     rasura:/rasurad|rasura|mono[.…]{2,}sico|bi[.…]{2,}sico|classe[^a-z]{0,30}ilegivel/.test(norm)
   };
   if(dic.sinaisV8.reimpressao && dic.modelo==="cemig"){
-    dic.modeloNome = "Cemig reimpressão (variante P&B/PDF “REIMPRESSÃO”, sem origem de leitura, com NOTIFICAÇÃO DE DÉBITO(S))";
+    dic.modeloNome = "Cemig reimpressão";
   } else if(dic.sinaisV8.reimpressao){
     dic.modeloNome += " · reimpressão";
   }
@@ -6121,7 +5985,7 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   }
   C.contingencia = /contingencia/.test(norm)
     ? campoDic("Sim — emitida em contingência", "medio",
-        "Marcada para confirmação: contingência sozinha não reprova; confirme se há fatura autorizada/mais recente.")
+        "Contingência — confirmar fatura autorizada.")
     : campoDic("Não consta", "medio", "Nenhuma menção a contingência nesta leitura.");
   C.qrPix = /pague aqui com pix|qr code|pix copia|pagar com pix/.test(norm)
     ? campoDic("Presente (só presença registrada)", "medio",
@@ -6297,7 +6161,7 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
         : "Leitura realizada no medidor.");
   } else if(dic.sinaisV8 && dic.sinaisV8.reimpressao){
     C.origemLeitura = campoDic("Não consta na reimpressão", "medio",
-      "Layout de reimpressão Cemig não traz origem da leitura — não é leitura faltante; confira pela foto original se a origem decidir o caso.");
+      "Reimpressão: sem origem de leitura.");
   }
   var consumoMesValor = fontesMes.valor;
   if((consumoMesValor===null || consumoMesValor===undefined) &&
@@ -6442,41 +6306,41 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
     [/ibs[^a-z]{0,30}cbs|lc 214/,
       "Valores simulados de IBS/CBS sem cobrança (reforma tributária)."],
     [/energia scee|energia compensada gd|saldo atual de geracao|sistema de compensacao/,
-      "Detector GD/SCEE: UC com geração própria — confirmar adesão e base da média (INCERTO)."],
+      "GD/SCEE — confirmar adesão e base da média."],
     [/reclassificad[^a-z]{0,60}baixa renda/,
-      "Reclassificação Baixa Renda → Residencial: benefício decide-se por classe + itens; carência a confirmar (INCERTO)."],
+      "Reclassificação — carência a confirmar."],
     [/fatura com reducao[^a-z]{0,60}desconto social|energia ate 120/,
-      "Desconto Social Lei 15.235/2025 (cabeçalho/faixas até 120 + acima de 120/121)."],
+      "Desconto Social (Lei 15.235)."],
     [/reducao de r\$[^a-z]{0,80}tarifa social/,
-      "Tarifa Social com redução em R$ no aviso (Lei nº 10.438) — benefício ativo."],
+      "Tarifa Social com redução (Lei 10.438)."],
     [/subvencao tarifaria/,
       "Baixa Renda com subvenção tarifária/crédito negativo."],
     [/regularize o motivo da suspensao|rescisao contratual/,
-      "Suspensão consumada/rescisão (Art. 140) — pendência citando a data (ou data zerada)."],
+      "Suspensão consumada (Art. 140)."],
     [/religacao normal/,
       "Religação Normal: sinal de corte anterior."],
     [/vamos juntos evitar o corte/,
-      "Carimbo “VAMOS JUNTOS EVITAR O CORTE?” — sinal de débito no quadro de avisos."],
+      "Carimbo de corte — sinal de débito."],
     [/casa fechada|liberar acesso ao medidor/,
-      "Casa fechada/liberar acesso ao medidor — leitura pode ter sido estimada."],
+      "Casa fechada — leitura pode ser estimada."],
     [/reimpressao|notificacao de debito/,
-      "Layout de reimpressão (Cemig P&B/PDF): sem origem de leitura, com NOTIFICAÇÃO DE DÉBITO(S)."],
+      "Reimpressão Cemig."],
     [/bandeira[^a-z]{0,30}ja incluido/,
-      "Bandeira já incluído no valor a pagar: informativo, fora da soma dos itens."]
+      "Bandeira já incluída (fora da soma)."]
   ];
   AVISOS_TIPOS.forEach(function(av){
     if(av[0].test(norm) && dic.avisos.indexOf(av[1])<0) dic.avisos.push(av[1]);
   });
   C.trocaCodigoUC = /ren aneel 1095|codigo de sua instalacao foi alterado|codigo.*alterad/.test(norm)
     ? campoDic("Sim — código alterado (confira a UC nova)", "medio",
-        "Aviso de troca de código da instalação; a UC nova é a da caixa “Número da UC”.")
+        "Troca de código da UC.")
     : campoDic("Não consta", "medio", "Nenhum aviso de troca de código nesta leitura.");
   var mIbs = norm.match(/ibs\s*\(([\d.,]+)%\)\s*r\$\s*([\d.,]+)[^a-z]{0,20}cbs\s*\(([\d.,]+)%\)\s*r\$\s*([\d.,]+)/);
   C.ibsCbsSimulado = /ibs|cbs|lc 214/.test(norm)
     ? campoDic("Simulados sem cobrança"+(mIbs
         ? " (IBS "+mIbs[1]+"% R$ "+mIbs[2]+" · CBS "+mIbs[3]+"% R$ "+mIbs[4]+")"
         : ""), "medio",
-        "Simulação da reforma tributária — não é tributo cobrado nesta fatura; não confundir com ICMS/PIS/COFINS.")
+        "Simulação — não cobrado.")
     : campoDic("Não consta", "medio", "Nenhuma simulação IBS/CBS nesta leitura.");
   /* anotação manuscrita: best-effort pelo texto lido. OCR pode
      transcrever "Pg via pix 31/11/2026" — data impossível e
@@ -6500,9 +6364,9 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
   }
   C.anotacaoManuscrita = sinalManuscrito
     ? campoDic("Possível anotação manuscrita — pedir comprovante", "baixo",
-        "Sinal: "+sinalManuscrito+". Detecção best-effort pelo texto lido (manuscrito pode não ser lido pelo OCR). Anotação à mão nunca limpa débito: peça o comprovante de pagamento.")
+        "Sinal: "+sinalManuscrito+". À mão não limpa débito — pedir comprovante.")
     : campoDic("Não detectada (best-effort)", "baixo",
-        "Nenhum sinal de anotação no texto lido — manuscrito pode escapar do OCR; confira a foto se houver débito.");
+        "Sem sinal de anotação.");
 
   return dic;
 }
@@ -6558,7 +6422,7 @@ function finalizarDicionario(dic, ctx){
     });
     if(!divergentesMedia.length){
       conferir("Média kWh/dia × dias", "ok",
-        comMedia.length+" mês(es) conferem com média/dia truncada (±0,3 kWh; dias de faturamento 15–44 aceitos) (ex.: "+comMedia[0].rotulo+" "+
+        comMedia.length+" meses conferem (ex.: "+comMedia[0].rotulo+" "+
         fmt1(comMedia[0].mediaDia)+" × "+comMedia[0].dias+" = "+
         fmtInt(comMedia[0].mediaDia*comMedia[0].dias)+" ≈ "+fmtInt(comMedia[0].kwh)+" kWh).");
     } else {
@@ -6582,7 +6446,7 @@ function finalizarDicionario(dic, ctx){
       conferir("GD: bruto = faturado + compensado", "ok",
         "Faturado "+fmtInt(faturadoFin)+" + compensado GD "+
         fmtInt(itemComp.quantidade)+" = bruto "+fmtInt(sinaisFin.gd.consumoBruto)+
-        " kWh (histórico/medição). ICMS da UC vem da linha de energia, nunca das linhas GD (0%).");
+        " kWh.");
     } else {
       conferir("GD: bruto × faturado", "ok",
         "Consumo bruto "+fmtInt(sinaisFin.gd.consumoBruto)+" kWh"+
@@ -6626,7 +6490,7 @@ function finalizarDicionario(dic, ctx){
         itensComValor.length+" itens somam "+fmtMoedaDic(somaItens)+
         ", mas o total lido é "+fmtMoedaDic(C.totalPagarDic.numero)+
         " (diferença de "+fmtMoedaDic(Math.abs(somaItens-C.totalPagarDic.numero))+
-        ") — pode faltar item na leitura ou haver dígito trocado; toque no total certo.");
+        ") — toque no total certo.");
       if(!C.totalPagarDic.alternativas.length){
         C.totalPagarDic.alternativas = [{valor:fmtMoedaDic(somaItens)}];
       }
@@ -6640,11 +6504,11 @@ function finalizarDicionario(dic, ctx){
     var numeroImpresso = C.numeroFatura.valor.replace(/\D/g,"").replace(/^0+/,"")||"0";
     if(numeroImpresso===dic._notaChave.numero){
       conferir("Nota × chave de acesso", "ok",
-        "Número impresso confere com o número derivado da chave de 44 dígitos"+
+        "Confere com a chave de acesso"+
         (dic._notaChave.dvOk?" (dígito verificador ok)":"")+".");
     } else {
       conferir("Nota × chave de acesso", "diverge",
-        "Número impresso e chave de acesso divergem — toque no número certo no campo da fatura.");
+        "Diverge da chave — toque no certo.");
     }
   }
   /* mês atual do histórico × consumo do mês */
@@ -6713,7 +6577,7 @@ function finalizarDicionario(dic, ctx){
       ") · soma "+fmtInt(somaHist)+" kWh",
       hist.length>=12?"alto":hist.length>=6?"medio":"baixo",
       hist.length>=13
-        ? "13 linhas: a ponta antiga é o mesmo mês do ano anterior — média dos últimos 12."
+        ? "13 linhas — média dos últimos 12."
         : "Meses visíveis do histórico, do mais recente ao mais antigo.");
     var valores12 = hist.slice(0,12).map(function(h){ return h.kwh; });
     var m12 = mediaLiquidaTexto(valores12);
@@ -6729,7 +6593,7 @@ function finalizarDicionario(dic, ctx){
     if(hist.length>=6){
       var m6 = mediaLiquidaTexto(hist.slice(0,6).map(function(h){ return h.kwh; }));
       C.media6m = campoDic(m6.valor, "medio",
-        "Média dos últimos 6 meses — compare com a de 12: se divergirem do corte, o período oficial decide.",
+        "Média 6m (comparar com 12m).",
         m6.mediaLiquida);
       julg.media6Liquida = m6.mediaLiquida;
     }
@@ -6950,7 +6814,7 @@ function mesclarParse(resultados){
         ? pessoais[0].documentoPessoalTipo+" enviada junto. "
         : "Documento pessoal enviado junto ")+
       "("+pessoais[0].legibilidade.palavras+
-      " palavras legíveis). Presença registrada — nome, número e datas não foram extraídos nem guardados.");
+      " palavras). Dados não extraídos.");
     if(pessoais[0].origem) campos.documento.origem = pessoais[0].origem;
   }
   /* cliente: melhor confiança entre as fotos da mesma conta;
@@ -7443,7 +7307,7 @@ function carregarScript(url){
 }
 function erroCDN(qual){
   var e = new Error("Não consegui baixar a biblioteca de leitura ("+qual+") por CDN. "+
-    "Confira a internet e tente de novo — ou preencha a triagem manualmente, que continua funcionando.");
+    "Confira a internet ou preencha manual.");
   e.codigo = "cdn";
   return e;
 }
@@ -7479,7 +7343,7 @@ function garantirTesseract(onStatus){
         .catch(function(){ return carregarLib(i+1); });
     };
     return carregarLib(0).then(function(fonte){
-      if(onStatus) onStatus("Preparando o leitor de texto em português (primeira vez baixa o dicionário)…");
+      if(onStatus) onStatus("Preparando leitor…");
       return window.Tesseract.createWorker("por", 1, {
         workerPath: fonte.worker,
         corePath: TESSERACT_CORE,
@@ -8635,7 +8499,7 @@ function lerArquivoPdf(file, callbacks){
                     if(err && err.codigo==="cancelado") throw err;
                     /* sem OCR, o texto embutido continua aproveitável */
                     textos.push("--- Página "+n+" ---\n"+textoEmbutido);
-                    onStatus("Não consegui ler o gráfico com OCR — seguindo com o texto do PDF; confira o histórico na revisão.");
+                    onStatus("Gráfico sem OCR — conferir histórico.");
                     onProgresso(n/totalPaginas);
                     return processarPagina(n+1);
                   });
@@ -8715,9 +8579,9 @@ var docProximoId = 1;
 var CONFIANCA_ROTULO = {"alto":"confiança alta","medio":"confiança média",
   "baixo":"confiança baixa","nao-encontrado":"não encontrado"};
 var DIST_AMBIGUAS = [
-  ["enel-sem-uf","Enel — confirmar UF (SP fora; CE/RJ dentro)"],
-  ["cpfl-sem-uf","CPFL — confirmar qual (Piratininga SP fora)"],
-  ["edp-sem-uf","EDP — confirmar UF (SP ou ES)"],
+  ["enel-sem-uf","Enel — confirmar UF (SP fora)"],
+  ["cpfl-sem-uf","CPFL — confirmar qual (Piratininga fora)"],
+  ["edp-sem-uf","EDP — confirmar UF"],
   ["energisa-sem-uf","Energisa — confirmar UF"],
   ["equatorial-sem-uf","Equatorial — confirmar UF"]
 ];
@@ -8726,7 +8590,7 @@ var CAMPOS_REVISAO = [
   {key:"ligacao", label:"Tipo de ligação", tipo:"segmentado", opcoes:[
     ["mono","Monofásica (abate 30)"],["bi","Bifásica (abate 50)"],
     ["tri","Trifásica (abate 100)"],["nao-sei","Não sei"]]},
-  {key:"consumos", label:"Histórico de consumo (kWh por mês)", tipo:"consumos", wide:true},
+  {key:"consumos", label:"Histórico (kWh/mês)", tipo:"consumos", wide:true},
   {key:"grupo", label:"Grupo / classe", tipo:"segmentado", opcoes:[
     ["B1","B1 — residencial"],["B2","B2 — rural"],["B3","B3 — comercial / outros"],
     ["A","Grupo A — alta tensão"],["B-optante","B optante / transformador próprio"],
@@ -8734,34 +8598,34 @@ var CAMPOS_REVISAO = [
   {key:"tarifaSocial", label:"Tarifa Social / desconto social", tipo:"simnao"},
   {key:"tarifaBranca", label:"Tarifa Branca", tipo:"simnao"},
   {key:"energiaReativa", label:"Energia reativa", tipo:"simnao"},
-  {key:"geracaoPropria", label:"Geração própria / compensação", tipo:"simnao"},
+  {key:"geracaoPropria", label:"Geração própria (GD)", tipo:"simnao"},
   {key:"icms", label:"ICMS na fatura (%)", tipo:"icms"},
   {key:"debito", label:"Débito aberto", tipo:"segmentado", opcoes:[
     ["nao","Não"],["sim-com","Sim, com comprovante"],["sim-sem","Sim, sem comprovante"],
-    ["nao-sei","Não sei / confirmar"]]},
+    ["nao-sei","Não sei"]]},
   {key:"titularTipo", label:"Tipo de titular", tipo:"select", opcoes:[
     ["","Não sei"],["PF","Pessoa física"],["PJ","Pessoa jurídica (empresa)"],
     ["procurador","Procurador"],["condominio","Condomínio"],["igreja","Igreja / associação"]]},
-  {key:"cnpjSituacao", label:"Situação do CNPJ (se empresa)", tipo:"select", extra:true, opcoes:[
-    ["nao-sei","Não sei / confirmar"],["ativo","Ativo"],["baixado","Baixado"],
+  {key:"cnpjSituacao", label:"Situação do CNPJ", tipo:"select", extra:true, opcoes:[
+    ["nao-sei","Não sei"],["ativo","Ativo"],["baixado","Baixado"],
     ["inativo","Inativo"],["inapto","Inapto"]]},
   {key:"titularProblema", label:"Titular falecido ou sem assinatura digital?", tipo:"segmentado", extra:true, opcoes:[
-    ["nao-sei","Não sei / confirmar"],["nao","Não"],["falecido","Sim — falecido"],
+    ["nao-sei","Não sei"],["nao","Não"],["falecido","Sim — falecido"],
     ["sem-assinatura","Sim — sem assinatura digital"]]},
-  {key:"fatura", label:"Fatura completa e legível em mãos?", tipo:"select", opcoes:[
+  {key:"fatura", label:"Fatura completa e legível?", tipo:"select", opcoes:[
     ["sim","Sim"],["incompleta","Incompleta / ilegível"],["desatualizada","Desatualizada"],
-    ["nao","Não tenho"],["","Não sei / confirmar"]]},
-  {key:"documento", label:"Documento do titular (frente e verso)?", tipo:"segmentado", opcoes:[
+    ["nao","Não tenho"],["","Não sei"]]},
+  {key:"documento", label:"Documento frente e verso?", tipo:"segmentado", opcoes:[
     ["sim","Sim, completo"],["so-frente","Só a frente"],["falta-complementar","Falta complementar"],
-    ["nao","Não tenho"],["nao-sei","Não sei / confirmar"]]},
+    ["nao","Não tenho"],["nao-sei","Não sei"]]},
   {key:"assinatura", label:"Assinatura / token concluído?", tipo:"segmentado", extra:true, opcoes:[
-    ["nao-sei","Não sei / confirmar"],["sim","Sim"],["nao","Não concluído"]]},
-  {key:"vencimento", label:"Vencimento (informativo)", tipo:"texto"},
-  {key:"emissao", label:"Emissão / leitura (informativo)", tipo:"texto"},
-  {key:"tensao", label:"Tensão nominal (informativo)", tipo:"texto"},
-  {key:"totalPagar", label:"Total a pagar (informativo)", tipo:"texto"}
+    ["nao-sei","Não sei"],["sim","Sim"],["nao","Não concluído"]]},
+  {key:"vencimento", label:"Vencimento", tipo:"texto"},
+  {key:"emissao", label:"Emissão / leitura", tipo:"texto"},
+  {key:"tensao", label:"Tensão nominal", tipo:"texto"},
+  {key:"totalPagar", label:"Total a pagar", tipo:"texto"}
 ];
-var OPCOES_SIMNAO = [["sim","Sim"],["nao","Não"],["nao-sei","Não sei / não encontrado"]];
+var OPCOES_SIMNAO = [["sim","Sim"],["nao","Não"],["nao-sei","Não sei"]];
 
 function formatarTamanho(bytes){
   if(bytes<1024) return bytes+" B";
@@ -8789,7 +8653,7 @@ function invalidarRevisao(){
   $("doc-text").textContent = "";
   $("doc-text").classList.add("hidden");
   $("btn-doc-text-toggle").setAttribute("aria-expanded","false");
-  $("btn-doc-text-toggle").textContent = "Mostrar texto extraído (mascarado — fica neste aparelho)";
+  $("btn-doc-text-toggle").textContent = "Texto extraído (mascarado)";
 }
 function renderArquivos(){
   var wrap = $("doc-files");
@@ -8841,14 +8705,14 @@ function atualizarArquivo(a){
   }
 }
 function adicionarArquivos(lista){
-  if(docLendo){ toast("Aguarde a leitura terminar ou cancele para adicionar outras fotos."); return; }
+  if(docLendo){ toast("Aguarde a leitura ou cancele."); return; }
   /* Nova foto com a validação anterior ainda na tela (veredito gerado
      ou textos concluídos): apaga os dados anteriores antes, para não
      misturar clientes. Sem veredito, fotos extras são da mesma conta
      (frente + histórico) e entram na mesma triagem. */
   if(ultimoResultado || textosConcluidos){
     exclusaoTotal();
-    toast("Dados da validação anterior apagados — nova triagem pelas fotos.");
+    toast("Nova triagem — dados anteriores apagados.");
   }
   var recusados = [];
   var adicionados = 0;
@@ -8863,13 +8727,12 @@ function adicionarArquivos(lista){
     docArquivos.push({
       id:docProximoId++, file:file,
       url:ehPdf ? null : URL.createObjectURL(file),
-      status:"aguardando leitura", progresso:null, leitura:null, parse:null, erro:""
+      status:"aguardando", progresso:null, leitura:null, parse:null, erro:""
     });
   });
   renderArquivos();
   if(recusados.length){
-    docStatus("<b>Não entrou:</b> "+esc(recusados.join(", "))+
-      ". Formatos aceitos: PDF, JPEG, PNG, WebP, BMP e GIF.", true);
+    docStatus("<b>Não entrou:</b> "+esc(recusados.join(", "))+" (PDF ou foto).", true);
   }
   if(adicionados){
     /* foto primeiro: a leitura e o autocomplete comecam sozinhos */
@@ -8884,12 +8747,11 @@ function removerArquivo(id){
   renderArquivos();
   if(docArquivos.some(function(a){ return a.parse; })){
     atualizarResultadoParcial(true);
-    docStatus("Foto removida — autocomplete recalculado com as fotos restantes.");
+    docStatus("Foto removida.");
   } else {
     invalidarRevisao();
     if(!docArquivos.length) limparClienteAtual();
-    docStatus(docArquivos.length ? "Foto removida."
-      : "Nenhuma foto selecionada. Fotografe a conta para identificar.");
+    docStatus(docArquivos.length ? "Foto removida." : "");
   }
 }
 /* correção manual da classificação: a equipe sabe que é conta,
@@ -8906,9 +8768,7 @@ function forcarContaArquivo(id){
   a.qualidade = qualidadeFoto(a);
   renderArquivos();
   atualizarResultadoParcial(true);
-  docStatus("<b>Conta de luz confirmada por você.</b> Campos extraídos do que foi lido — "+
-    "confirme os destacados com 1 toque e toque em <b>Ver veredito</b>. "+
-    "Se faltar um bloco, fotografe só ele.");
+  docStatus("<b>Conta confirmada.</b> Confira os destacados e toque em <b>Ver veredito</b>.");
   var review = $("doc-review");
   if(review) review.scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -8929,7 +8789,7 @@ function limparDocumentos(silencioso){
   docProgresso(null);
   renderArquivos();
   if(!silencioso){
-    docStatus("Documentos, imagens, texto extraído e dados do cliente <b>apagados da memória desta página</b>. Nada ficou salvo.");
+    docStatus("<b>Apagado.</b>");
     toast("Dados do cliente apagados.");
   } else {
     docStatus("");
@@ -8940,54 +8800,31 @@ function qualidadeFoto(a){
   if(!a.parse) return "";
   var p = a.parse, c = p.campos;
   if(p.classificacao==="outro"){
-    return "Nenhum sinal de conta de luz foi lido nesta foto. Se é uma conta, "+
-      "toque em “É uma conta de luz” abaixo para ler mesmo assim — ou refotografe "+
-      "a fatura inteira, focando no histórico de consumo e no topo com a distribuidora.";
+    return "Sem sinal de conta — toque em “É uma conta de luz” ou refotografe.";
   }
   if(p.classificacao==="documento-pessoal"){
-    return "Documento pessoal — presença registrada, dados não lidos nem exibidos no painel.";
+    return "Documento pessoal — dados não lidos.";
   }
   var conf = a.leitura ? a.leitura.confianca : null;
   var brilho = a.leitura ? a.leitura.brilho : null;
   var faltam = [];
-  if(!(c.consumos.valor && c.consumos.valor.length>=3)) faltam.push("histórico de consumo");
-  if(c.ligacao.valor==="nao-sei") faltam.push("tipo de ligação");
+  if(!(c.consumos.valor && c.consumos.valor.length>=3)) faltam.push("histórico");
+  if(c.ligacao.valor==="nao-sei") faltam.push("ligação");
   if(c.icms.valor===null) faltam.push("ICMS");
-  var rotulo = p.classificacao==="conta-provavel"
-    ? "Conta provável (sinais: "+(p.sinaisConta||[]).join(", ")+")"
-    : "Conta de luz";
-  var parcial = a.leitura && a.leitura.parcial
-    ? " · resultado parcial (tempo de leitura) — o que foi lido está aproveitável abaixo"
-    : "";
-  if(conf===null) return rotulo+" · nítida (texto embutido do PDF)."+parcial;
-  if(brilho!==null && brilho!==undefined && brilho<105){
-    return rotulo+" · foto escura ("+Math.round(conf)+
-      "%) — campos abaixo para confirmar; se faltar bloco, refotografe só ele com mais luz."+parcial;
-  }
-  if(conf<60){
-    return rotulo+" · foto difícil ("+Math.round(conf)+
-      "%) — não foi descartada: confirme os campos abaixo"+
-      (faltam.length ? " e fotografe só o bloco que falta ("+faltam.join(", ")+")" : "")+
-      "."+parcial;
-  }
-  if(faltam.length){
-    return rotulo+" · foto cortada/incompleta — falta "+faltam.join(", ")+
-      "; fotografe só esse bloco, o restante já foi lido."+parcial;
-  }
-  return rotulo+" · foto "+(conf>=80?"nítida":"legível")+" ("+Math.round(conf)+"%)."+parcial;
+  var rotulo = p.classificacao==="conta-provavel" ? "Conta provável" : "Conta";
+  if(conf===null) return rotulo+" · PDF"+(faltam.length ? " · falta "+faltam.join(", ") : "");
+  var foto = (brilho!==null && brilho!==undefined && brilho<105) ? "foto escura" :
+    conf<60 ? "foto difícil" : conf>=80 ? "foto nítida" : "foto legível";
+  return rotulo+" · "+foto+" ("+Math.round(conf)+"%)"+
+    (faltam.length ? " · falta "+faltam.join(", ") : "");
 }
 function descreverLeitura(a){
   var l = a.leitura;
   if(!l) return a.status;
-  var ignoradas = l.paginasIgnoradas
-    ? " · "+l.paginasIgnoradas+" pág. institucional ignorada" : "";
-  if(l.fonte==="pdf-texto") return "texto embutido do PDF lido ("+(l.paginas||1)+" pág.)"+ignoradas;
-  if(l.fonte==="pdf-ocr") return "PDF escaneado lido com OCR · confiança "+Math.round(l.confianca||0)+"%";
-  if(l.fonte==="pdf-misto") return "PDF lido (texto embutido + OCR do gráfico) · confiança "+Math.round(l.confianca||0)+"%"+ignoradas;
-  return "foto lida com OCR · confiança "+Math.round(l.confianca||0)+
-    "% · "+(l.tentativas||1)+" tentativa(s) com votação por campo"+
-    " · melhor: "+(l.tentativa||"—")+
-    (l.parcial ? " · parcial por tempo" : "");
+  if(l.fonte==="pdf-texto") return "PDF lido ("+(l.paginas||1)+" pág.)";
+  if(l.fonte==="pdf-ocr") return "PDF OCR · "+Math.round(l.confianca||0)+"%";
+  if(l.fonte==="pdf-misto") return "PDF lido · "+Math.round(l.confianca||0)+"%";
+  return "foto lida · "+Math.round(l.confianca||0)+"%"+(l.parcial ? " · parcial" : "");
 }
 
 function atualizarResultadoParcial(final){
@@ -9035,14 +8872,14 @@ function lerDocumentos(){
   if(docLendo) return;
   var fila = docArquivos.filter(function(a){ return !a.parse; });
   if(!fila.length){
-    if(docArquivos.length) toast("Estas fotos já foram lidas — adicione outra foto ou veja o autocomplete abaixo.");
+    if(docArquivos.length) toast("Já lidas.");
     return;
   }
   docLendo = true;
   docCancelado = false;
   var leituraId = ++docLeituraId;
   renderArquivos();
-  docStatus("Lendo as fotos neste aparelho… os campos se preenchem sozinhos conforme cada foto termina.");
+  docStatus("Lendo…");
   docProgresso(0, "Começando…");
 
   var total = fila.length;
@@ -9084,16 +8921,16 @@ function lerDocumentos(){
       a.status = descreverLeitura(a);
       atualizarResultadoParcial(false);
       renderArquivos();
-      docStatus("Foto "+(indice+1)+" de "+total+" lida — <b>"+camposEncontrados()+
-        " de "+CAMPOS_CRITICOS.length+" campos críticos</b> preenchidos pela imagem até agora.");
+      docStatus("Foto "+(indice+1)+" de "+total+" lida · <b>"+camposEncontrados()+
+        "/"+CAMPOS_CRITICOS.length+" críticos</b>");
       indice++;
       proximo();
     }).catch(function(err){
       if(leituraId!==docLeituraId) return;
       if(err && err.codigo==="cancelado"){ finalizar(); return; }
       a.erro = (err && err.message) || "Falha ao ler o arquivo.";
-      a.status = "não foi possível ler esta foto";
-      a.qualidade = "Foto ignorada — o restante continua aproveitável. Tente refotografar ou preencher manualmente.";
+      a.status = "falha na leitura";
+      a.qualidade = "Foto ignorada — refotografe ou preencha manual.";
       a.progresso = null;
       renderArquivos();
       falhas.push(a.erro);
@@ -9109,7 +8946,7 @@ function lerDocumentos(){
     renderArquivos();
     if(docCancelado){
       docCancelado = false;
-      docStatus("Leitura cancelada. O que já foi lido continua aproveitável abaixo; você pode adicionar fotos ou preencher manualmente.");
+      docStatus("Leitura cancelada.");
       return;
     }
     var resultado = atualizarResultadoParcial(true);
@@ -9118,18 +8955,16 @@ function lerDocumentos(){
         return a.parse && a.parse.classificacao==="outro";
       });
       docStatus(soOutros
-        ? "<b>Nenhum sinal de conta de luz foi lido nesta foto.</b> Se é uma conta, toque em <b>“É uma conta de luz”</b> no arquivo acima para ler mesmo assim — ou refotografe a fatura (frente e histórico de consumo)."
-        : "<b>Não consegui ler o(s) documento(s).</b> "+esc(falhas.join(" "))+
-          " Você pode tentar outra foto/PDF ou preencher a triagem manualmente — nada foi travado.", true);
+        ? "<b>Sem sinal de conta.</b> Toque em <b>“É uma conta de luz”</b> ou refotografe."
+        : "<b>Não consegui ler.</b> "+esc(falhas.join(" ")), true);
       return;
     }
     if(talvezVereditoAutomatico()) return;
     var pend = pendentesConfirmacao();
-    var msg = "<b>Autocomplete pronto.</b> "+
-      (pend.criticos.length || pend.extras.length
-        ? "Confirme só os itens destacados abaixo (1 toque) e toque em <b>Ver veredito</b>."
-        : "Toque em <b>Ver veredito</b>.");
-    if(falhas.length) msg += " Uma foto não pôde ser lida e foi ignorada: "+esc(falhas.join(" "));
+    var msg = (pend.criticos.length || pend.extras.length
+        ? "<b>Confirme os destacados</b> e toque em <b>Ver veredito</b>."
+        : "<b>Pronto.</b> Toque em <b>Ver veredito</b>.");
+    if(falhas.length) msg += " Foto ignorada: "+esc(falhas.join(" "));
     docStatus(msg, !!falhas.length);
     $("doc-review").scrollIntoView({behavior:"smooth", block:"start"});
   }
@@ -9160,7 +8995,7 @@ function opcoesDistribuidoraRevisao(selecionado){
 }
 function valorRevisao(def){
   if(def.extra) return {valor:def.opcoes[0][0], confianca:"nao-encontrado", fonte:"",
-    nota:"Não vem do documento — confirme aqui ou no formulário."};
+    nota:""};
   var c = docResultado.campos[def.key];
   return c || {valor:"", confianca:"nao-encontrado", fonte:"", nota:""};
 }
@@ -9177,42 +9012,25 @@ function blocosFaltantes(){
   if(!docResultado) return [];
   var c = docResultado.campos, pedidos = [];
   var consumos = c.consumos && c.consumos.valor ? c.consumos.valor : [];
-  if(consumos.length<3){
-    pedidos.push("falta o histórico de consumo — fotografe a parte da tabela de meses (kWh por mês) da fatura");
-  }
+  if(consumos.length<3) pedidos.push("histórico");
   if(!c.distribuidora || !c.distribuidora.valor || /sem-uf/.test(c.distribuidora.valor)){
-    pedidos.push("falta confirmar a distribuidora/UF — fotografe o topo da fatura, onde fica o nome da distribuidora");
+    pedidos.push("distribuidora/UF");
   }
-  if(!c.ligacao || c.ligacao.valor==="nao-sei"){
-    pedidos.push("falta o tipo de ligação — fotografe o bloco de dados da conta (mono/bi/trifásica)");
-  }
-  if(!c.grupo || c.grupo.valor==="nao-sei"){
-    pedidos.push("falta a classe/grupo — fotografe o bloco de classificação tarifária (B1/B2/B3)");
-  }
-  if(!c.icms || c.icms.valor===null){
-    pedidos.push("falta o ICMS — fotografe o bloco de tributos/alíquotas da fatura");
-  }
+  if(!c.ligacao || c.ligacao.valor==="nao-sei") pedidos.push("ligação");
+  if(!c.grupo || c.grupo.valor==="nao-sei") pedidos.push("classe/grupo");
+  if(!c.icms || c.icms.valor===null) pedidos.push("ICMS");
   var cli = docResultado.cliente || {};
-  if(!cli.nomeTitular || !cli.nomeTitular.valor){
-    pedidos.push("falta o nome do titular no painel — fotografe o bloco do topo/classificação (não trava o veredito)");
-  }
-  if(!cli.codigoInstalacao || !cli.codigoInstalacao.valor){
-    pedidos.push("falta o código da UC no painel — fotografe a caixa “Número da UC”/instalação (não trava o veredito)");
-  }
-  if(!cli.numeroFatura || !cli.numeroFatura.valor){
-    pedidos.push("falta o número da fatura no painel — fotografe o bloco “Nota Fiscal nº … Série …” ou a chave de acesso (não trava o veredito)");
-  }
-  /* dicionário v7: demais campos faltantes pedem foto do bloco
-     certo pelo nome dele no layout da distribuidora */
+  if(!cli.nomeTitular || !cli.nomeTitular.valor) pedidos.push("nome do titular");
+  if(!cli.codigoInstalacao || !cli.codigoInstalacao.valor) pedidos.push("código da UC");
+  if(!cli.numeroFatura || !cli.numeroFatura.valor) pedidos.push("número da fatura");
   var dicFalt = docResultado.dicionario;
   if(dicFalt && dicFalt.faltantes){
-    var jaPedidos = pedidos.join(" ");
     dicFalt.faltantes.forEach(function(f){
       if(pedidos.length>=8) return;
       if(["nomeTitular","codigoInstalacao","numeroFatura"].indexOf(f.key)>=0) return;
-      if(jaPedidos.indexOf(f.label)>=0) return;
-      pedidos.push("falta "+f.label.toLowerCase()+" no dicionário — fotografe "+
-        f.bloco+" (não trava o veredito)");
+      var nome = f.label.toLowerCase();
+      if(pedidos.indexOf(nome)>=0) return;
+      pedidos.push(nome);
     });
   }
   return pedidos;
@@ -9248,26 +9066,20 @@ function atualizarCaixaConfirmacao(vereditoAutomatico){
   box.classList.remove("hidden","ok");
   if(vereditoAutomatico){
     box.classList.add("ok");
-    box.innerHTML = "<b>Veredito gerado direto pelas fotos</b> — os campos críticos estavam em confiança alta. "+
-      "Ele está na aba Triagem; aqui embaixo fica o que foi lido, para corrigir se precisar."+
-      (pedidos.length ? "<ul>"+pedidos.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>" : "");
+    box.innerHTML = "<b>Veredito direto pelas fotos</b> — aba Triagem."+
+      (pedidos.length ? "<ul><li>Falta foto: "+pedidos.map(esc).join(", ")+"</li></ul>" : "");
     return;
   }
   if(!pend.criticos.length && !pend.extras.length){
     box.classList.add("ok");
-    box.innerHTML = "<b>Tudo confirmado.</b> Toque em <b>Ver veredito</b> — nenhum campo crítico ficou em confiança baixa.";
+    box.innerHTML = "<b>Tudo confirmado.</b>";
     return;
   }
-  var itens = pend.criticos.map(function(k){
-    return "<li><b>"+esc(rotuloCampo(k))+"</b> — confira a sugestão da foto e confirme com 1 toque.</li>";
-  }).concat(pend.extras.map(function(k){
-    return "<li><b>"+esc(rotuloCampo(k))+"</b> — a foto não decide isto; escolha tocando.</li>";
-  })).concat(pedidos.map(function(p){
-    return "<li>Refoto: "+esc(p)+".</li>";
-  }));
-  box.innerHTML = "<b>Confirme só isto ("+(pend.criticos.length+pend.extras.length)+" item(ns))</b> — "+
-    "o resto já foi aceito automaticamente pela foto. Nunca aprovamos com campo crítico em confiança baixa sem a sua confirmação."+
-    "<ul>"+itens.join("")+"</ul>";
+  var nomes = pend.criticos.concat(pend.extras).map(function(k){
+    return esc(rotuloCampo(k));
+  });
+  box.innerHTML = "<b>Confirmar:</b> "+nomes.join(", ")+
+    (pedidos.length ? "<ul><li>Falta foto: "+pedidos.map(esc).join(", ")+"</li></ul>" : "");
 }
 function renderRevisao(){
   if(!docResultado) return;
@@ -9281,33 +9093,17 @@ function renderRevisao(){
   }).length;
 
   var qualidade = $("doc-quality");
-  var tipoTexto = docResultado.tipo==="conta" ? "conta de luz identificada" :
-    docResultado.tipo==="conta-provavel"
-      ? "conta de luz provável (foto difícil — sinais: "+
-        (docResultado.sinaisConta||[]).join(", ")+") — confirme os campos" :
-    docResultado.tipo==="documento-pessoal" ? "documento pessoal identificado (dados não extraídos)" :
-    "documento não classificado com certeza — confira os campos";
-  var confTexto = docConfiancaMedia===null
-    ? "texto embutido do PDF (sem OCR)"
-    : "confiança média do OCR: <b>"+Math.round(docConfiancaMedia)+"%</b>";
   var pedidos = blocosFaltantes();
+  var dicQualidade = docResultado.dicionario;
   var baixa = (docConfiancaMedia!==null && docConfiancaMedia<70) || pedidos.length>0;
   qualidade.className = "quality"+(baixa?" low":"");
-  var dicQualidade = docResultado.dicionario;
-  var completudeTexto = dicQualidade && dicQualidade.completude
-    ? "<br><b>Dicionário completo:</b> identificados "+
-      dicQualidade.completude.identificados+" de "+
-      dicQualidade.completude.total+" campos ("+
-      esc(dicQualidade.modeloNome||"modelo genérico")+")."
-    : "";
-  qualidade.innerHTML = "<b>"+esc(tipoTexto)+"</b> · "+confTexto+" · "+
-    encontrados+" campo(s) preenchidos pela imagem."+completudeTexto+
-    (docResultado.outros ? "<br>"+docResultado.outros+" arquivo(s) sem sinal de conta — se algum é conta, use o botão “É uma conta de luz” nele." : "")+
-    "<br>"+esc(docResumoLeitura)+
-    (pedidos.length ? "<br><b>Para completar pelas fotos:</b> "+pedidos.map(esc).join("; ")+
-      ". Aproxime, foque no bloco que falta, evite sombra/reflexo — ou peça o PDF do app da distribuidora. "+
-      "Você também pode confirmar/corrigir tocando nos campos abaixo." : "");
-
+  var prefixo = docResultado.tipo==="conta-provavel" ? "Conta provável · " :
+    docResultado.tipo==="documento-pessoal" ? "Documento pessoal · " : "";
+  var contagem = dicQualidade && dicQualidade.completude
+    ? dicQualidade.completude.identificados+"/"+dicQualidade.completude.total+" campos"
+    : encontrados+" campos lidos";
+  qualidade.innerHTML = "<b>"+esc(prefixo+contagem)+"</b>"+
+    (pedidos.length ? " · faltam: "+pedidos.map(esc).join(", ") : "");
   $("doc-review-fields").innerHTML = CAMPOS_REVISAO.map(function(def){
     var c = valorRevisao(def);
     var controle = "";
@@ -9348,15 +9144,15 @@ function renderRevisao(){
       controle = '<input type="text" id="rev-'+def.key+'" aria-label="'+esc(def.label)+
         '" value="'+esc(c.valor||"")+'" placeholder="não identificado">';
     }
-    var fonte = c.fonte ? '<p class="rsource"><b>Trecho de origem (mascarado):</b> “'+
+    var fonte = (c.fonte && c.confianca!=="alto") ? '<p class="rsource">“'+
       esc(mascararDadosCliente(c.fonte, clienteAtual))+'”</p>' : "";
-    var origem = c.origem ? '<p class="rsource"><b>Veio de:</b> '+esc(c.origem)+"</p>" : "";
+    var origem = "";
     var nota = c.nota ? '<p class="rsource">'+esc(c.nota)+"</p>" : "";
     var selo = c.confianca==="alto"
-      ? '<span class="aceito">✓ aceito automaticamente</span>'
+      ? '<span class="aceito">✓</span>'
       : '<span class="conf '+c.confianca+'">'+CONFIANCA_ROTULO[c.confianca]+'</span>';
     var confirmar = (c.confianca==="medio" && !docConfirmados[def.key])
-      ? '<button type="button" class="confirm-btn" data-confirm-field="'+def.key+'">Confirmar sugestão</button>'
+      ? '<button type="button" class="confirm-btn" data-confirm-field="'+def.key+'">Confirmar</button>'
       : "";
     var alternativas = "";
     if(c.alternativas && c.alternativas.length && !docConfirmados[def.key]){
@@ -9375,9 +9171,9 @@ function renderRevisao(){
         return String(v);
       };
       var opcoesValores = [{valor:c.valor}].concat(c.alternativas);
-      alternativas = '<div class="alt-box"><p>As tentativas divergiram — li '+
+      alternativas = '<div class="alt-box"><p>Li '+
         opcoesValores.map(function(o){ return esc(rotuloAlt(o.valor)); }).join(" ou ")+
-        '? Toque no que está na fatura:</p>'+
+        '? Toque no certo:</p>'+
         opcoesValores.map(function(o){
           return '<button type="button" data-alt-field="'+def.key+
             '" data-alt-valor="'+esc(JSON.stringify(o.valor))+'">'+
@@ -9413,7 +9209,7 @@ function renderRevisao(){
       var campoEl = $("rev-field-"+key);
       if(campoEl) campoEl.classList.add("confirmado");
       atualizarCaixaConfirmacao(false);
-      toast(rotuloCampo(key)+" confirmado.");
+      toast(rotuloCampo(key)+" ✓");
     });
   });
   /* alternativas do ensemble: "li 180 ou 130?" — toque escolhe */
@@ -9445,7 +9241,7 @@ function renderRevisao(){
         if(altBox) altBox.remove();
       }
       atualizarCaixaConfirmacao(false);
-      toast(rotuloCampo(key)+" confirmado pela sua escolha.");
+      toast(rotuloCampo(key)+" ✓");
     });
   });
   /* busca de distribuidora */
@@ -9470,7 +9266,7 @@ function renderRevisao(){
       return '<span class="chip"><input type="number" inputmode="decimal" value="'+v+
         '" data-chip-index="'+i+'" aria-label="Consumo do mês '+(i+1)+' em kWh"> kWh'+
         '<button type="button" data-chip-remove="'+i+'" aria-label="Remover mês '+(i+1)+'">×</button></span>';
-    }).join("") : '<span class="rsource">Nenhum mês lido ainda — fotografe a tabela de histórico ou digite os valores.</span>';
+      }).join("") : '<span class="rsource">Nenhum mês lido.</span>';
     $("rev-consumos-chips").querySelectorAll("[data-chip-remove]").forEach(function(btn){
       btn.addEventListener("click", function(){
         var idx = Number(btn.getAttribute("data-chip-remove"));
@@ -9497,16 +9293,15 @@ function renderRevisao(){
     var vals = parseConsumos($("rev-consumos").value);
     var el = $("rev-consumos-resumo");
     renderChips();
-    if(!vals.length){ el.textContent = "Nenhum mês informado — a média não pode ser calculada."; return; }
+    if(!vals.length){ el.textContent = ""; return; }
     var soma = vals.reduce(function(a,b){return a+b;},0);
-    el.innerHTML = vals.length+" mês(es) · soma <b>"+fmtInt(soma)+" kWh</b> · média bruta <b>"+
-      fmt1(soma/vals.length)+" kWh/mês</b>. Toque num chip para corrigir/remover um mês.";
+    el.innerHTML = vals.length+" meses · soma <b>"+fmtInt(soma)+" kWh</b> · média <b>"+
+      fmt1(soma/vals.length)+" kWh/mês</b>";
   }
   $("rev-consumos").addEventListener("input", atualizarResumoConsumos);
   atualizarResumoConsumos();
   renderPainelCliente("doc-cliente");
-  $("doc-text").textContent = docResultado.textoMascarado ||
-    "(Documento pessoal: o texto não é exibido para proteger os dados. Só a presença e a legibilidade foram registradas.)";
+  $("doc-text").textContent = docResultado.textoMascarado || "(documento pessoal — texto não exibido)";
   $("doc-review").classList.remove("hidden");
   atualizarCaixaConfirmacao(false);
 }
@@ -9593,12 +9388,12 @@ function aplicarRevisao(identificarAgora){
   escreverFormulario();
   $("tab-triagem").click();
   if(ambigua){
-    toast("Distribuidora sem UF confirmada — entrou como “outra/não sei” (incerto). Confirme a UF.");
+    toast("UF a confirmar — entrou como “outra”.");
   }
   if(identificarAgora){
     setTimeout(function(){ identificar(true); }, 60);
   } else {
-    toast("Formulário preenchido a partir das fotos — confira e toque em Identificar conta.");
+    toast("Formulário preenchido.");
   }
 }
 /* caminho só-foto: críticos em confiança alta vão direto ao veredito
@@ -9632,8 +9427,7 @@ function talvezVereditoAutomatico(){
   if(pend.criticos.length && !failFundamentado) return false;
   if(preview.verdict==="fail" || !pend.extras.length){
     atualizarCaixaConfirmacao(true);
-    docStatus("<b>Identificado só pelas fotos.</b> Veredito gerado direto — veja na aba Triagem. "+
-      "O que foi lido continua aqui embaixo para corrigir se precisar.");
+    docStatus("<b>Veredito direto pelas fotos</b> — aba Triagem.");
     aplicarRevisao(true);
     return true;
   }
@@ -11128,15 +10922,14 @@ function rodarTesteExtrator(){
   var extOk = extChecks.filter(function(c){ return c[1]; }).length;
   var motOk = motChecks.filter(function(c){ return c[1]; }).length;
   box.innerHTML = "<p style='font-weight:900;margin:0 0 8px'>"+acertos+"/"+checagens.length+
-    " conferências · Extrator: "+extOk+"/"+extChecks.length+
-    " · Motor (casos sintéticos): "+motOk+"/"+motChecks.length+
-    " · Autoteste do motor: "+autoOk+"/"+motorAuto.length+"</p><ul>"+
+    " · extrator "+extOk+"/"+extChecks.length+
+    " · motor "+motOk+"/"+motChecks.length+
+    " · autoteste "+autoOk+"/"+motorAuto.length+"</p><ul>"+
     checagens.map(function(c){
       return "<li>"+esc(c[0])+" "+(c[1]?'<span class="pass-t">✓</span>':'<span class="fail-t">✗ DIVERGE</span>')+"</li>";
     }).join("")+"</ul><p style='color:var(--muted);font-size:14px'>"+esc(frase)+"</p>"+
-    "<p style='color:var(--muted);font-size:14px'>Limites honestos: as réplicas C01–C10 e v8 são texto sintético com layout e valores dos casos reais e titular fictício; o OCR por região (foto → texto) não é exercitado ponta a ponta aqui. A prova real é rodar os originais C11–C56 no aparelho e comparar com o ledger.</p>";
-  toast(acertos+"/"+checagens.length+" conferências (extrator "+extOk+"/"+extChecks.length+
-    ", motor "+motOk+"/"+motChecks.length+").");
+    "<p style='color:var(--muted);font-size:14px'>Texto sintético; OCR de foto não exercitado aqui.</p>";
+  toast(acertos+"/"+checagens.length+" conferências.");
   return {acertos:acertos, total:checagens.length, frase:frase, parse:parse};
 }
 
@@ -11191,11 +10984,11 @@ function iniciarLeituraDocumentos(){
     });
     docProgresso(null);
     renderArquivos();
-    docStatus("Leitura cancelada. Os arquivos continuam aqui — você pode ler de novo, remover ou preencher manualmente.");
+    docStatus("Leitura cancelada.");
   });
   $("btn-doc-clear").addEventListener("click", function(){
     exclusaoTotal();
-    docStatus("Documentos, imagens, texto extraído, painel do cliente e campos <b>apagados</b>. Nada ficou salvo.");
+    docStatus("<b>Apagado.</b>");
     toast("Dados do cliente apagados.");
   });
   $("btn-doc-apply").addEventListener("click", function(){ aplicarRevisao(true); });
@@ -11218,7 +11011,7 @@ function iniciarLeituraDocumentos(){
       });
     }
     atualizarCaixaConfirmacao(false);
-    toast("Benefícios confirmados como “não” — vale a sua conferência na fatura.");
+    toast("Benefícios: não.");
   });
   $("btn-doc-text-toggle").addEventListener("click", function(){
     var pre = $("doc-text");
@@ -11227,7 +11020,7 @@ function iniciarLeituraDocumentos(){
     this.setAttribute("aria-expanded", mostrar?"true":"false");
     this.textContent = mostrar
       ? "Ocultar texto extraído"
-      : "Mostrar texto extraído (mascarado — fica neste aparelho)";
+      : "Texto extraído (mascarado)";
   });
   var btnTeste = $("btn-parsertest");
   if(btnTeste) btnTeste.addEventListener("click", rodarTesteExtrator);
