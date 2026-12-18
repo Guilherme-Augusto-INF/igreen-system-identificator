@@ -600,6 +600,9 @@
                 <label class="checkline" for="f-icms-unknown">
                   <input type="checkbox" id="f-icms-unknown" aria-label="ICMS não sei / não consta na fatura"> Não sei / não consta na fatura
                 </label>
+                <label class="checkline" for="f-icms-isento-rural">
+                  <input type="checkbox" id="f-icms-isento-rural" aria-label="ICMS isento (produtor rural)"> ICMS isento (produtor rural)
+                </label>
               </div>
             </div>
           </fieldset>
@@ -764,6 +767,7 @@
           <li>Documento só pela frente — <b>frente e verso</b>.</li>
           <li>Falta complementar (PJ, procuração, igreja, condomínio).</li>
           <li><b>Débito/parcelamento</b> sem comprovante; <b>suspensão consumada</b> sem regularização.</li>
+          <li>Titular <b>PJ</b>: <b>CNPJ ativo a confirmar</b> (documento/consulta do operador).</li>
           <li>Assinatura/token não concluído.</li>
         </ul>
       </details>
@@ -771,7 +775,7 @@
       <details class="card refcard">
         <summary><span class="tag inc">INCERTO</span> Confirmar antes</summary>
         <ul class="reflist">
-          <li><b>ICMS &lt; 17%</b> ou não informado (SP: faixa do mês × faixa da média).</li>
+          <li><b>ICMS &lt; 17%</b> ou não informado (SP: faixa do mês × faixa da média); <b>ICMS isento de produtor rural</b> (exceção por usina/distribuidora a confirmar).</li>
           <li><b>GD/SCEE</b> (geração própria).</li>
           <li><b>Reclassificado</b> Baixa Renda → Residencial.</li>
           <li><b>Histórico curto/pré-ligação</b>.</li>
@@ -1304,8 +1308,24 @@ function evaluate(s){
     }
   });
 
-  /* --- ICMS --- */
-  if(s.icmsUnknown || s.icms==="" || s.icms===null || s.icms===undefined || isNaN(Number(s.icms))){
+  /* --- ICMS ---
+     v8.4 (C60): ICMS isento de produtor rural (colunas de ICMS
+     vazias nos itens + tributos só PIS/PASEP e COFINS + sinal
+     rural/inscrição estadual) não é "não encontrado" nem
+     reprovação direta: INCERTO citando a isenção e a pergunta
+     de exceção por usina/distribuidora, junto do rural B2. */
+  if(s.icmsIsentoRural){
+    if(cfg.excecaoIcms==="sim"){
+      add("ICMS","ok","ICMS isento (produtor rural) — exceção registrada aqui.");
+    } else if(cfg.excecaoIcms==="nao"){
+      add("ICMS","fail","ICMS isento (produtor rural), sem exceção aqui.",
+          "o ICMS da sua conta é isento (produtor rural) e fica abaixo do mínimo aceito na sua região");
+    } else {
+      add("ICMS","inc",
+        "ICMS isento (produtor rural) — exceção por usina/distribuidora a confirmar.",
+        "preciso confirmar uma regra da sua região (ICMS isento de produtor rural) para fechar a conferência");
+    }
+  } else if(s.icmsUnknown || s.icms==="" || s.icms===null || s.icms===undefined || isNaN(Number(s.icms))){
     add("ICMS","inc","ICMS não informado (regra: ≥ 17%).",
         "preciso confirmar o ICMS que consta na sua fatura");
   } else if(Number(s.icms) < 17){
@@ -1352,8 +1372,11 @@ function evaluate(s){
       add("Titular / CNPJ","fail","CNPJ "+s.cnpjSituacao+".",
           "o CNPJ da conta consta como "+s.cnpjSituacao+", e assim o cadastro não entra; seria preciso regularizar primeiro");
     } else {
-      add("Titular / CNPJ","inc","Situação do CNPJ não conferida.",
-          "preciso confirmar a situação do CNPJ da conta");
+      /* v8.4: PJ sem evidência de baixa/inaptidão não reprova
+         nem trava como incerto — é conferência do operador
+         (documento/consulta), pendência corrigível */
+      add("Titular / CNPJ","pend","CNPJ ativo a confirmar — conferir documento/consulta do CNPJ.",
+          "o documento que comprove o CNPJ ativo da conta (cartão CNPJ ou consulta)");
     }
   } else if(!s.titularProblema){
     add("Titular / CNPJ","inc","Titular/assinatura a confirmar.",
@@ -1554,7 +1577,7 @@ document.querySelectorAll("nav.tabs button").forEach(function(btn){
 var state = {
   operator:"", code:"", distributor:"", connection:"", consumos:"",
   group:"", tarifaSocial:"", tarifaBranca:"", energiaReativa:"", geracaoPropria:"",
-  icms:"", icmsUnknown:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
+  icms:"", icmsUnknown:false, icmsIsentoRural:false, titularTipo:"", cnpjSituacao:"", titularProblema:"",
   debito:"", debitoDetalhe:"", atrasoFaturado:"", fatura:"", documento:"", assinatura:"",
   descontosDetectados:[], descontosVerificados:false,
   /* julgamentos da v7/v8 (vêm da leitura pelas fotos) */
@@ -2034,6 +2057,7 @@ function lerFormulario(){
   state.group = $("f-group").value;
   state.icms = $("f-icms").value;
   state.icmsUnknown = $("f-icms-unknown").checked;
+  state.icmsIsentoRural = $("f-icms-isento-rural").checked;
   state.titularTipo = $("f-titular").value;
   state.cnpjSituacao = $("f-cnpj").value;
 }
@@ -2045,7 +2069,8 @@ function escreverFormulario(){
   $("f-group").value = state.group;
   $("f-icms").value = state.icms;
   $("f-icms-unknown").checked = !!state.icmsUnknown;
-  $("f-icms").disabled = !!state.icmsUnknown;
+  $("f-icms-isento-rural").checked = !!state.icmsIsentoRural;
+  $("f-icms").disabled = !!state.icmsUnknown || !!state.icmsIsentoRural;
   $("f-titular").value = state.titularTipo;
   $("f-cnpj").value = state.cnpjSituacao;
   $("wrap-cnpj").classList.toggle("hidden", state.titularTipo!=="PJ");
@@ -2067,7 +2092,7 @@ function atualizarPreviewConsumo(){
 function aoMudar(){
   lerFormulario();
   $("wrap-cnpj").classList.toggle("hidden", state.titularTipo!=="PJ");
-  $("f-icms").disabled = !!state.icmsUnknown;
+  $("f-icms").disabled = !!state.icmsUnknown || !!state.icmsIsentoRural;
   atualizarPreviewConsumo();
   if(jaIdentificou) identificar(false);
 }
@@ -2202,6 +2227,7 @@ function porqueDoItem(i, r){
   }
   if(i.nome==="Grupo / classe"){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar\.?$/,"").replace(/\.$/,""));
+    if(i.status==="inc" && /[Rr]ural B2/.test(i.motivo)) return "a conta é rural (B2) e o aceite na região está a confirmar";
     if(i.status==="inc") return "grupo/classe a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
@@ -2220,12 +2246,14 @@ function porqueDoItem(i, r){
   }
   if(i.nome==="ICMS"){
     if(i.status==="fail") return "o ICMS está abaixo de 17%, sem exceção aqui";
+    if(i.status==="inc" && /isento \(produtor rural\)/.test(i.motivo)) return "o ICMS é isento (produtor rural) e a exceção por usina/distribuidora está a confirmar";
     if(i.status==="inc") return "o ICMS/regra local está a confirmar";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.nome==="Titular / CNPJ"){
     if(i.status==="fail") return minusculaInicial(i.motivo.replace(/ — não cadastrar.*$/,"").replace(/\.$/,""));
     if(i.status==="inc") return "titular/CNPJ a confirmar";
+    if(i.status==="pend") return "falta confirmar o CNPJ ativo";
     return minusculaInicial(i.motivo.replace(/\.$/,""));
   }
   if(i.status==="pend" && i.nome==="Débito aberto" && i.detalhe){
@@ -2237,7 +2265,8 @@ function porqueDoItem(i, r){
       "Documento":"falta documento frente e verso",
       "Assinatura / token":"falta concluir a assinatura/token",
       "Débito aberto":"falta o comprovante do débito",
-      "Histórico exigido":"faltam meses de histórico"
+      "Histórico exigido":"faltam meses de histórico",
+      "Titular / CNPJ":"falta confirmar o CNPJ ativo"
     }[i.nome];
     if(falta) return falta;
   }
@@ -2353,6 +2382,7 @@ function exclusaoTotal(){
   var operador = state.operator;
   Object.keys(state).forEach(function(k){ state[k] = ""; });
   state.icmsUnknown = false;
+  state.icmsIsentoRural = false;
   state.operator = operador;
   jaIdentificou = false;
   ultimoResultado = null;
@@ -2433,7 +2463,7 @@ function baseOk(){
     operator: state.operator || "Guilherme", code:"", distributor:"cemig-mg",
     connection:"bi", consumos:"175, 185, 180, 180, 175, 185", group:"B1",
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
-    icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
+    icms:"18", icmsUnknown:false, icmsIsentoRural:false, titularTipo:"PF", cnpjSituacao:"",
     titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
     fatura:"sim", documento:"sim", assinatura:"sim",
     descontosDetectados:[], descontosVerificados:false,
@@ -2484,7 +2514,7 @@ $("form").addEventListener("submit", function(ev){
   ev.preventDefault();
   identificar(true);
 });
-["f-operator","f-code","f-dist","f-consumos","f-group","f-icms","f-icms-unknown","f-titular","f-cnpj"]
+["f-operator","f-code","f-dist","f-consumos","f-group","f-icms","f-icms-unknown","f-icms-isento-rural","f-titular","f-cnpj"]
 .forEach(function(id){
   $(id).addEventListener("input", aoMudar);
   $(id).addEventListener("change", aoMudar);
@@ -2788,7 +2818,7 @@ function casoBase(extra){
     operator:"Guilherme", code:"", distributor:"cemig-mg", connection:"bi",
     consumos:"200, 200, 200, 200, 200, 200", group:"B1",
     tarifaSocial:"nao", tarifaBranca:"nao", energiaReativa:"nao", geracaoPropria:"nao",
-    icms:"18", icmsUnknown:false, titularTipo:"PF", cnpjSituacao:"",
+    icms:"18", icmsUnknown:false, icmsIsentoRural:false, titularTipo:"PF", cnpjSituacao:"",
     titularProblema:"nao", debito:"nao", debitoDetalhe:"", atrasoFaturado:"",
     fatura:"sim", documento:"sim", assinatura:"sim",
     descontosDetectados:[], descontosVerificados:false
@@ -3690,7 +3720,7 @@ function extrairCliente(linhas, linhasNorm, norm){
   if(/\bcpf\b/.test(norm)){
     docs.push(/cpf[^\n]{0,20}\*{2,}/.test(norm) ? "CPF: oculto na conta [mascarado]" : "CPF: [mascarado]");
   }
-  if(/\bcnpj\b/.test(norm)) docs.push("CNPJ: [mascarado]");
+  if(temCnpjCliente(linhasNorm)) docs.push("CNPJ: [mascarado]");
   if(docs.length){
     cliente.documentoMascarado = campoCliente(docs.join(" · "), "alto",
       "Nunca exibido legível nem copiado.");
@@ -4315,14 +4345,31 @@ function parseDocumento(textoBruto, opcoes){
 
   /* ----- ICMS ----- */
   campos.icms = extrairIcms(linhas, linhasNorm);
+  if(campos.icms.valor===null || campos.icms.valor===undefined){
+    /* v8.4 (C60): padrão completo de isenção rural vira selo
+       próprio; sem o padrão completo, continua não encontrado */
+    var isentoRural = detectarIcmsIsentoRural(linhas, linhasNorm,
+      campos.grupo ? campos.grupo.valor : "");
+    if(isentoRural.detectada){
+      campos.icms = campoDoc(null, "medio", isentoRural.fonte,
+        "ICMS isento (produtor rural): itens de energia sem base/alíquota "+
+        "de ICMS, tributos só com PIS/PASEP e COFINS e sinal rural/inscrição "+
+        "estadual — isenção, não falha de leitura. Exceção por "+
+        "usina/distribuidora a confirmar no veredito.");
+      campos.icms.isentoRural = true;
+    }
+  }
 
   /* ----- débito ----- */
   campos.debito = extrairDebito(linhas, linhasNorm, norm);
 
-  /* ----- titular (só o tipo — número nunca sai daqui) ----- */
-  if(/\bcnpj\b/.test(norm)){
+  /* ----- titular (só o tipo — número nunca sai daqui) -----
+     v8.4: CNPJ vale o do bloco do cliente (com ou sem nome de
+     pessoa física — perfil MEI); o CNPJ/IE do cabeçalho da
+     distribuidora não transforma titular PF em PJ. */
+  if(temCnpjCliente(linhasNorm)){
     campos.titularTipo = campoDoc("PJ", "medio", "CNPJ: [mascarado]",
-      "CNPJ presente na fatura (número mascarado). Confira a situação do CNPJ na revisão.");
+      "CNPJ do titular presente na fatura (número mascarado). Confira se o CNPJ está ativo na revisão.");
   } else if(/\bcpf\b/.test(norm)){
     campos.titularTipo = campoDoc("PF", "medio", "CPF: [mascarado]",
       "CPF presente na fatura (número mascarado).");
@@ -5351,6 +5398,82 @@ function detectarReclassificacao(linhas, linhasNorm, norm){
   return {detectada:true, fonte:fonte};
 }
 
+/* v8.4: inscrição estadual e CNPJ do CLIENTE. O cabeçalho da
+   DANF3E CPFL traz "Inscrição Estadual: ... Inscrição no CNPJ:
+   ..." da distribuidora (com CEP dela) — isso não é sinal do
+   titular. No bloco do cliente vem abreviado ("INSC. EST.: ...
+   / CNPJ: ...") ou junto do endereço/UC, sem o CEP da
+   distribuidora. */
+function linhaCabecalhoDistribuidora(ln){
+  return /companhia|danf3e|cep:?\s*13087/.test(ln);
+}
+function temInscricaoEstadualCliente(linhasNorm){
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(linhaCabecalhoDistribuidora(ln)) continue;
+    if(/\binsc\.?\s*est\.?\s*:?\s*[\d*]/.test(ln)) return true;
+    if(/inscricao estadual\s*:?\s*[\d*]/.test(ln) && i>3) return true;
+  }
+  return false;
+}
+function temCnpjCliente(linhasNorm){
+  for(var i=0;i<linhasNorm.length;i++){
+    var ln = linhasNorm[i];
+    if(!/\bcnpj\b/.test(ln)) continue;
+    if(linhaCabecalhoDistribuidora(ln)) continue;
+    if(/inscricao no cnpj/.test(ln) && /inscricao estadual/.test(ln)) continue;
+    return true;
+  }
+  return false;
+}
+/* v8.4 (C60): ICMS isento de produtor rural. Só com o padrão
+   COMPLETO: (1) itens de energia TUSD/TE com as colunas
+   Base Cálc. ICMS / Alíq. ICMS% / ICMS vazias (nenhuma
+   alíquota nas linhas de energia, com o cabeçalho das colunas
+   presente), (2) tabela de tributos só com PIS/PASEP e COFINS
+   (sem linha de ICMS com valores) e (3) sinal rural: classe
+   B2/rural ou inscrição estadual do cliente. Conta residencial
+   com ICMS simplesmente não lido (foto ruim) não ganha isenção:
+   continua "não encontrado" pedindo foto do bloco de tributos. */
+function detectarIcmsIsentoRural(linhas, linhasNorm, grupoValor){
+  var temColunasIcms = linhasNorm.some(function(l){
+    return /base calc\.? icms|icms\s*%/.test(l);
+  });
+  var energiaSemAliquota = 0, energiaComAliquota = 0, fonteEnergia = "";
+  linhasNorm.forEach(function(ln, idx){
+    if(!/consumo|energia/.test(ln)) return;
+    if(!/tusd|\bte\b/.test(ln)) return;
+    if(/scee|compensada gd|disponibilidade/.test(ln)) return;
+    if(!/\d+[.,]\d{4}|kwh\s+\d/.test(ln)) return; /* linha de item com quantidade */
+    if(/\b(12|17|18|19|20|25)[.,]00\b/.test(ln)){
+      energiaComAliquota++;
+    } else {
+      energiaSemAliquota++;
+      if(!fonteEnergia) fonteEnergia = linhas[idx].trim();
+    }
+  });
+  var temPis = false, temCofins = false, temIcmsTributos = false;
+  linhasNorm.forEach(function(ln){
+    var t = ln.trim();
+    var nums = numerosDaLinha(t).filter(function(x){ return x.valor>0; });
+    if(/^(pis|pasep)(\/pasep)?\b/.test(t) && nums.length>=2) temPis = true;
+    if(/^cofins\b/.test(t) && nums.length>=2) temCofins = true;
+    if(/^icms\b/.test(t) && nums.length>=1) temIcmsTributos = true;
+  });
+  var sinalRural = grupoValor==="B2" ||
+    linhasNorm.some(function(l){
+      return /rural/.test(l) && /classe|subclasse|classificacao|agropecuaria/.test(l);
+    }) ||
+    temInscricaoEstadualCliente(linhasNorm);
+  var detectada = temColunasIcms && energiaSemAliquota>=1 &&
+    energiaComAliquota===0 && temPis && temCofins &&
+    !temIcmsTributos && sinalRural;
+  return {detectada:detectada, fonte:fonteEnergia,
+          energiaSemAliquota:energiaSemAliquota,
+          tributosSemIcms:temPis && temCofins && !temIcmsTributos,
+          sinalRural:sinalRural};
+}
+
 function extrairIcms(linhas, linhasNorm){
   var candidatos = [];
   for(var i=0;i<linhasNorm.length;i++){
@@ -5362,6 +5485,10 @@ function extrairIcms(linhas, linhasNorm){
     numerosDaLinha(ln).forEach(function(x){
       var depois = ln.slice(x.fim, x.fim+3);
       var ehPercent = /^\s*%/.test(depois);
+      /* cabeçalho dos itens CPFL: "... ICMS % ICMS PIS 1,17%
+         COFINS 5,41%" — o % colado no PIS/COFINS não é ICMS */
+      var antesNum = ln.slice(Math.max(0,x.indice-14), x.indice);
+      if(/\b(pis|pasep|cofins)\s*$/.test(antesNum)) return;
       var pertoAliquota = /aliquota/.test(ln);
       /* tabela de tributos CPFL: "ICMS 18,00 152,00 ..." — o %
          pode estar só no cabeçalho de outra linha */
@@ -5399,7 +5526,8 @@ function extrairIcms(linhas, linhasNorm){
           "% lido da coluna ICMS % da tabela de itens — confirme.");
       }
     }
-    return campoDoc(null, "nao-encontrado", "", "ICMS não identificado no texto.");
+    return campoDoc(null, "nao-encontrado", "",
+      "ICMS não encontrado — fotografe o bloco de tributos/itens da fatura.");
   }
   candidatos.sort(function(a,b){
     if(a.aliquota!==b.aliquota) return a.aliquota?-1:1;
@@ -6260,7 +6388,8 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
     religacaoNormal:!!debitoDic.religacaoNormal || /religacao normal/.test(norm),
     casaFechada:!!debitoDic.casaFechada || /casa fechada|liberar acesso ao medidor/.test(norm),
     carimboCorte:!!debitoDic.carimboCorte || /vamos juntos evitar o corte/.test(norm),
-    rasura:/rasurad|rasura|mono[.…]{2,}sico|bi[.…]{2,}sico|classe[^a-z]{0,30}ilegivel/.test(norm)
+    rasura:/rasurad|rasura|mono[.…]{2,}sico|bi[.…]{2,}sico|classe[^a-z]{0,30}ilegivel/.test(norm),
+    icmsIsentoRural:!!(camposDoc.icms && camposDoc.icms.isentoRural)
   };
   if(dic.sinaisV8.reimpressao && dic.modelo==="cemig"){
     dic.modeloNome = "Cemig reimpressão";
@@ -6694,6 +6823,16 @@ function extrairDicionario(linhas, linhasNorm, norm, ctx){
 
   /* ----- Tributos ----- */
   var trib = extrairTributos(linhas, linhasNorm, camposDoc.icms);
+  if(camposDoc.icms && camposDoc.icms.isentoRural){
+    /* v8.4 (C60): selo próprio — base/alíquota/valor isentos,
+       não "não encontrado" */
+    ["icmsBase","icmsAliquota","icmsValor"].forEach(function(k){
+      C[k] = campoDic("Isento (produtor rural)", "medio",
+        "Itens de energia sem base/alíquota de ICMS e tributos só com "+
+        "PIS/PASEP e COFINS — isenção de produtor rural com inscrição "+
+        "estadual, não falha de leitura.");
+    });
+  }
   [["icms","ICMS"],["pis","PIS/PASEP"],["cofins","COFINS"]].forEach(function(par){
     var t = trib[par[0]];
     if(t.base) C[par[0]+"Base"] = campoDic(fmtMoedaDic(t.base), "medio",
@@ -7152,6 +7291,14 @@ function finalizarDicionario(dic, ctx){
           : " — confira a ordem/valores do histórico."));
     }
   }
+  /* v8.4 (C60): isenção rural conferida pelo padrão completo */
+  if(sinaisFin.icmsIsentoRural ||
+     /isento \(produtor rural\)/i.test(C.icmsAliquota.valor||"")){
+    conferir("ICMS isento (produtor rural)", "ok",
+      "Colunas de ICMS vazias nos itens TUSD/TE e tributos só com "+
+      "PIS/PASEP e COFINS — isenção de produtor rural, não falha de "+
+      "leitura. Exceção por usina/distribuidora a confirmar.");
+  }
   /* base × alíquota ≈ valor do tributo */
   [["icms","ICMS"],["pis","PIS/PASEP"],["cofins","COFINS"]].forEach(function(par){
     var base = C[par[0]+"Base"].numero, aliq = C[par[0]+"Aliquota"].numero,
@@ -7318,6 +7465,8 @@ function finalizarDicionario(dic, ctx){
   julg.religacaoNormal = !!sinaisJulg.religacaoNormal;
   julg.rasura = !!sinaisJulg.rasura;
   julg.casaFechada = !!sinaisJulg.casaFechada;
+  julg.icmsIsentoRural = !!sinaisJulg.icmsIsentoRural ||
+    /isento \(produtor rural\)/i.test(C.icmsAliquota.valor||"");
   dic.julgamentos = julg;
 
   /* ----- completude ----- */
@@ -7595,13 +7744,13 @@ function mesclarParse(resultados){
   /* v8: união dos sinais entre fotos da mesma conta */
   dicMesclado.sinaisV8 = {gd:null, reclassificado:false, reimpressao:false,
     suspensaoConsumada:null, religacaoNormal:false, casaFechada:false,
-    carimboCorte:false, rasura:false};
+    carimboCorte:false, rasura:false, icmsIsentoRural:false};
   contas.forEach(function(r){
     var sv = r.dicionario && r.dicionario.sinaisV8;
     if(!sv) return;
     if(sv.gd && !dicMesclado.sinaisV8.gd) dicMesclado.sinaisV8.gd = sv.gd;
     ["reclassificado","reimpressao","religacaoNormal","casaFechada",
-     "carimboCorte","rasura"].forEach(function(k){
+     "carimboCorte","rasura","icmsIsentoRural"].forEach(function(k){
       if(sv[k]) dicMesclado.sinaisV8[k] = true;
     });
     if(sv.suspensaoConsumada && !dicMesclado.sinaisV8.suspensaoConsumada){
@@ -7767,6 +7916,24 @@ function fundirTentativas(resultados){
       " tentativas — ausência nas outras não limpa o débito.";
     copiaDebito.alternativas = [];
     campos.debito = copiaDebito;
+  }
+
+  /* v8.4: ICMS isento rural detectado em qualquer tentativa
+     (valor nulo, selo próprio) não é apagado pela maioria que
+     não leu o bloco de tributos; alíquota lida de verdade vence */
+  if(!campos.icms || campos.icms.valor===null ||
+     campos.icms.valor===undefined || campos.icms.valor===""){
+    var tentativaIsenta = uteis.filter(function(r){
+      return r.parse.campos.icms && r.parse.campos.icms.isentoRural;
+    })[0];
+    if(tentativaIsenta){
+      var copiaIsento = {};
+      Object.keys(tentativaIsenta.parse.campos.icms).forEach(function(k){
+        copiaIsento[k] = tentativaIsenta.parse.campos.icms[k];
+      });
+      copiaIsento.alternativas = [];
+      campos.icms = copiaIsento;
+    }
   }
 
   /* histórico: vota o comprimento e depois cada mês (moda por
@@ -9588,7 +9755,7 @@ function qualidadeFoto(a){
   var faltam = [];
   if(!(c.consumos.valor && c.consumos.valor.length>=3)) faltam.push("histórico");
   if(c.ligacao.valor==="nao-sei") faltam.push("ligação");
-  if(c.icms.valor===null) faltam.push("ICMS");
+  if(c.icms.valor===null && !c.icms.isentoRural) faltam.push("ICMS");
   var rotulo = p.classificacao==="conta-provavel" ? "Conta provável" : "Conta";
   if(conf===null) return rotulo+" · PDF"+(faltam.length ? " · falta "+faltam.join(", ") : "");
   var foto = (brilho!==null && brilho!==undefined && brilho<105) ? "foto escura" :
@@ -9796,7 +9963,7 @@ function blocosFaltantes(){
   }
   if(!c.ligacao || c.ligacao.valor==="nao-sei") pedidos.push("ligação");
   if(!c.grupo || c.grupo.valor==="nao-sei") pedidos.push("classe/grupo");
-  if(!c.icms || c.icms.valor===null) pedidos.push("ICMS");
+  if(!c.icms || (c.icms.valor===null && !c.icms.isentoRural)) pedidos.push("ICMS");
   var cli = docResultado.cliente || {};
   if(!cli.nomeTitular || !cli.nomeTitular.valor) pedidos.push("nome do titular");
   if(!cli.codigoInstalacao || !cli.codigoInstalacao.valor) pedidos.push("código da UC");
@@ -9867,7 +10034,7 @@ function renderRevisao(){
     var c = campos[def.key];
     if(!c) return false;
     return Array.isArray(c.valor) ? c.valor.length>0 :
-      (c.valor!=="" && c.valor!==null && c.valor!=="nao-sei");
+      (c.valor!=="" && c.valor!==null && c.valor!=="nao-sei") || !!c.isentoRural;
   }).length;
 
   var qualidade = $("doc-quality");
@@ -9913,10 +10080,12 @@ function renderRevisao(){
         '<p class="rsource" id="rev-consumos-resumo"></p>';
     } else if(def.tipo==="icms"){
       controle = '<input type="number" id="rev-icms" inputmode="decimal" min="0" max="100" step="0.1" '+
-        'aria-label="'+esc(def.label)+'" placeholder="Ex.: 18" value="'+
+        'aria-label="'+esc(def.label)+'" placeholder="'+
+        (c.isentoRural ? "isento (produtor rural)" : "Ex.: 18")+'" value="'+
         (c.valor===null||c.valor===undefined?"":esc(c.valor))+'">'+
         '<label class="checkline" for="rev-icms-unknown">'+
-        '<input type="checkbox" id="rev-icms-unknown" '+(c.valor===null||c.valor===undefined?"checked":"")+
+        '<input type="checkbox" id="rev-icms-unknown" '+
+        ((c.valor===null||c.valor===undefined) && !c.isentoRural ? "checked" : "")+
         '> Não sei / não consta</label>';
     } else {
       controle = '<input type="text" id="rev-'+def.key+'" aria-label="'+esc(def.label)+
@@ -9929,6 +10098,9 @@ function renderRevisao(){
     var selo = c.confianca==="alto"
       ? '<span class="aceito">✓</span>'
       : '<span class="conf '+c.confianca+'">'+CONFIANCA_ROTULO[c.confianca]+'</span>';
+    if(c.isentoRural){
+      selo += ' <span class="conf medio">isento · produtor rural</span>';
+    }
     var confirmar = (c.confianca==="medio" && !docConfirmados[def.key])
       ? '<button type="button" class="confirm-btn" data-confirm-field="'+def.key+'">Confirmar</button>'
       : "";
@@ -10120,6 +10292,11 @@ function estadoDaRevisao(){
   novo.geracaoPropria = $("rev-geracaoPropria").value;
   novo.icmsUnknown = $("rev-icms-unknown").checked;
   novo.icms = novo.icmsUnknown ? "" : $("rev-icms").value;
+  var campoIcmsLido = docResultado && docResultado.campos
+    ? docResultado.campos.icms : null;
+  novo.icmsIsentoRural = !!(campoIcmsLido && campoIcmsLido.isentoRural &&
+    !novo.icmsUnknown && !String($("rev-icms").value).trim());
+  if(novo.icmsIsentoRural) novo.icms = "";
   novo.debito = $("rev-debito").value;
   var campoDebitoLido = docResultado && docResultado.campos
     ? docResultado.campos.debito : null;
@@ -11065,6 +11242,9 @@ function rodarTesteExtrator(){
       descontosDetectados:parse.descontos, descontosVerificados:true,
       icms:parse.campos.icms.valor===null||parse.campos.icms.valor===undefined
         ? "" : String(parse.campos.icms.valor),
+      icmsIsentoRural:!!parse.campos.icms.isentoRural,
+      titularTipo:parse.campos.titularTipo.valor==="PJ" ? "PJ" : "PF",
+      cnpjSituacao:parse.campos.titularTipo.valor==="PJ" ? "nao-sei" : "",
       debito:parse.campos.debito.valor,
       debitoDetalhe:parse.campos.debito.debitoDetalhe||"",
       atrasoFaturado:parse.campos.debito.atrasoFaturado||"",
@@ -11982,6 +12162,213 @@ function rodarTesteExtrator(){
       fundidoC58Total.campos.vencimento.valor==="24/08/2026" &&
       campoDicOk(fundidoC58Total.dicionario,"totalPagarDic","190,21") &&
       campoDicOk(fundidoC58Total.dicionario,"vencimentoDic","24/08/2026"),
+      "extrator"]
+  );
+
+
+  /* ----- v8.4: réplica sintética do padrão C60 (CPFL Paulista,
+     produtor rural B2 trifásica, titular PJ com inscrição
+     estadual, ICMS isento, salto sazonal do mês atual).
+     Titular, endereço, UC e documentos fictícios/mascarados;
+     layout e valores do caso: mês atual 1.007 kWh, média
+     bruta 520,7 / líquida trifásica 420,7. ----- */
+  function textoC60(op){
+    op = op || {};
+    var historicoC60 = [
+      ["NOV/26",1007,33],["OUT",490,30],["SET",890,30],["AGO",443,32],
+      ["JUL",400,30],["JUN",447,32],["MAI",291,30],["ABR",449,30],
+      ["MAR",387,32],["FEV",470,28],["JAN",511,29],["DEZ/25",463,31],
+      ["NOV",551,29]
+    ];
+    var linhas = [
+      "CPFL ENERGIA",
+      "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+      "Companhia Paulista de Forca e Luz",
+      "Rua Exemplo da Distribuidora, 100 - Campinas - SP CEP: 13087-000 - Inscricao Estadual: 000.000.000.000 - Inscricao no CNPJ: 00.000.000/0001-00",
+      "JOAO EXEMPLO RURAL",
+      "FAZENDA EXEMPLO, S/N",
+      "ZONA RURAL",
+      "14400-000 CIDADE EXEMPLO/SP",
+      "Classificacao: Convencional B2 Rural Agropecuaria",
+      "Tipo de Fornecimento: Trifasico",
+      "TENSAO NOMINAL EM VOLTS Disp.: 220 Lim. min.: 201 Lim. max.: 231",
+      "JOAO EXEMPLO RURAL",
+      "RDV EXEMPLO KM 2 FAZENDA EXEMPLO",
+      "CIDADE EXEMPLO - /SP",
+      "INSC. EST.: ***.***.***.*** / CNPJ: **.***.***/0001-00",
+      "Numero da UC",
+      "3.000.000.000-00",
+      "NOTA FISCAL Nº 070000000 - SÉRIE 0 / DATA DE EMISSÃO: 10/11/2026",
+      "Ref: mes/ano   Vencimento   Total a pagar",
+      "NOV/2026   14/12/2026   R$ 812,78",
+      "Aviso importante",
+      "Descricao da operacao Quant. Faturada Tarifa ANEEL Tarifa com tributos Valor total da operacao Base Calc. ICMS Alíq. ICMS% ICMS PIS 1,17% COFINS 5,41%",
+      "Consumo Uso Sistema [KWh]-TUSD NOV/26 kWh 1007,0000 0,44000000 442,30 5,08 23,47",
+      "Consumo - TE NOV/26 kWh 1007,0000 0,36800000 370,48 4,26 19,66",
+      "Tributo Base de Calc. (R$) Aliquota (%) Valor (R$)",
+      "PIS/PASEP 798,00 1,17 9,34",
+      "COFINS 797,00 5,41 43,13",
+      "Consumo / kWh"
+    ].concat(historicoC60.map(function(h){
+      return h[0]+" "+h[1]+" "+h[2];
+    })).concat([
+      "Energia Ativa-kWh unico 41000 42007 1,00 1007",
+      "DANF3E / Nota Fiscal Conta de Energia Eletrica",
+      "070000000 Serie 0",
+      "Total a Pagar (R$)   Data de Vencimento",
+      "812,78   14/12/2026",
+      "836499999999 888877776051 226376750099 998888777766"
+    ]);
+    return linhas.join("\n");
+  }
+  var parseC60 = parseDocumento(textoC60({}), {});
+  var resC60 = evaluate(estadoDoParse(parseC60));
+  var itemIcmsC60 = resC60.items.filter(function(i){ return i.nome==="ICMS"; })[0];
+  var itemGrupoC60 = resC60.items.filter(function(i){ return i.nome==="Grupo / classe"; })[0];
+  var itemTitularC60 = resC60.items.filter(function(i){ return i.nome==="Titular / CNPJ"; })[0];
+  /* contraexemplo 1: residencial B1 com ICMS não lido (foto
+     ruim) — mesmo desenho de colunas vazias/tributos sem ICMS,
+     mas sem sinal rural/inscrição do cliente (só a IE/CNPJ da
+     distribuidora no cabeçalho): continua não encontrado */
+  var parseB1SemIcms = parseDocumento([
+    "CPFL ENERGIA",
+    "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+    "Companhia Paulista de Forca e Luz",
+    "Rua Exemplo da Distribuidora, 100 - Campinas - SP CEP: 13087-000 - Inscricao Estadual: 000.000.000.000 - Inscricao no CNPJ: 00.000.000/0001-00",
+    "MARIA TESTE B1",
+    "RUA EXEMPLO, 100",
+    "CENTRO",
+    "14400-000 CIDADE EXEMPLO/SP",
+    "Classificacao: Convencional B1 Residencial",
+    "Tipo de Fornecimento: Monofasico",
+    "MARIA TESTE B1",
+    "RUA EXEMPLO, 100",
+    "14400-000 - CIDADE EXEMPLO /SP",
+    "CPF: ***.***.***-**",
+    "Numero da UC",
+    "3.000.000.000-00",
+    "NOTA FISCAL Nº 070000001 - SÉRIE 0 / DATA DE EMISSÃO: 10/11/2026",
+    "Ref: mes/ano   Vencimento   Total a pagar",
+    "NOV/2026   14/12/2026   R$ 190,21",
+    "Descricao da operacao Quantidade Tarifa Base Calc ICMS ICMS % ICMS PIS COFINS",
+    "Consumo Uso Sistema [KWh]-TUSD NOV/26 kWh 211,0000 0,44925000 94,79 1,00 5,00",
+    "Consumo - TE NOV/26 kWh 211,0000 0,29020000 61,23 0,80 4,00",
+    "Tributo Base de Calc. (R$) Aliquota (%) Valor (R$)",
+    "PIS/PASEP 140,00 1,17 1,64",
+    "COFINS 140,00 5,41 7,57",
+    "Consumo / kWh",
+    "NOV/26 211 30", "OUT 198 30", "SET 191 30", "AGO 148 30",
+    "JUL 142 30", "JUN 164 30",
+    "Energia Ativa-kWh unico 47327 47538 1,00 211"
+  ].join("\n"), {confiancaOCR:47});
+  /* contraexemplo 2: PJ urbana B3 com ICMS 18% normal — sem
+     isenção, sem trava de rural; só CNPJ ativo a confirmar */
+  var parsePjUrbana = parseDocumento([
+    "CPFL ENERGIA",
+    "DANF3E - DOCUMENTO AUXILIAR DA NOTA FISCAL DE ENERGIA ELETRICA ELETRONICA",
+    "Companhia Paulista de Forca e Luz",
+    "PADARIA EXEMPLO LTDA",
+    "RUA EXEMPLO, 200",
+    "CENTRO",
+    "14000-000 CIDADE EXEMPLO/SP",
+    "Classificacao: Convencional B3 Comercial",
+    "Tipo de Fornecimento: Bifasico",
+    "PADARIA EXEMPLO LTDA",
+    "RUA EXEMPLO, 200",
+    "14000-000 - CIDADE EXEMPLO /SP",
+    "CNPJ: **.***.***/0001-00",
+    "Numero da UC",
+    "2.000.000.000-00",
+    "NOTA FISCAL Nº 070000002 - SÉRIE 0 / DATA DE EMISSÃO: 10/11/2026",
+    "Ref: mes/ano   Vencimento   Total a pagar",
+    "NOV/2026   14/12/2026   R$ 300,00",
+    "Descricao da operacao Quantidade Tarifa Base Calc ICMS ICMS % ICMS PIS COFINS",
+    "Consumo Uso Sistema [KWh]-TUSD NOV/26 kWh 300,0000 0,44925000 134,78 134,78 18,00 24,26 1,58 7,29",
+    "Consumo - TE NOV/26 kWh 300,0000 0,29020000 87,06 87,06 18,00 15,67 1,02 4,71",
+    "Tributo Base de Calc. (R$) Aliquota (%) Valor (R$)",
+    "ICMS 221,84 18,00 39,93",
+    "PIS/PASEP 221,84 1,17 2,60",
+    "COFINS 221,84 5,41 12,00",
+    "Consumo / kWh",
+    "NOV/26 300 30", "OUT 290 30", "SET 310 30", "AGO 295 30",
+    "JUL 305 30", "JUN 298 30", "MAI 292 30", "ABR 308 30",
+    "MAR 301 30", "FEV 289 30", "JAN 303 30", "DEZ/25 297 30",
+    "Energia Ativa-kWh unico 20000 20300 1,00 300"
+  ].join("\n"), {});
+  var resPjUrbana = evaluate(estadoDoParse(parsePjUrbana));
+  /* motor direto: PJ sem conferência = pendência; baixado
+     reprova citando a situação; ativo passa */
+  var resPjNaoSei = evaluate(casoBase({titularTipo:"PJ", cnpjSituacao:"nao-sei"}));
+  var resPjBaixado = evaluate(casoBase({titularTipo:"PJ", cnpjSituacao:"baixado"}));
+  var resPjAtivo = evaluate(casoBase({titularTipo:"PJ", cnpjSituacao:"ativo"}));
+  /* fusão de tentativas: isenção de 1 tentativa não some */
+  var tentativaC60 = tentativaTeste(parseC60, 50);
+  var tentativaSemIcms = tentativaTeste(parseB1SemIcms, 60);
+  tentativaSemIcms.pontos = 200;
+  var fundidoC60 = fundirTentativas([tentativaC60, tentativaSemIcms]);
+  checagens.push(
+    ["v8.4 C60 extrator: ICMS isento (produtor rural) com selo, B2 trifásica, titular PJ (MEI) e CNPJ mascarado",
+      parseC60.campos.icms.isentoRural===true &&
+      parseC60.campos.icms.valor===null &&
+      /isento \(produtor rural\)/.test(parseC60.campos.icms.nota) &&
+      parseC60.campos.grupo.valor==="B2" &&
+      parseC60.campos.ligacao.valor==="tri" &&
+      parseC60.campos.titularTipo.valor==="PJ" &&
+      /CNPJ: \[mascarado\]/.test(parseC60.cliente.documentoMascarado.valor) &&
+      campoDicOk(parseC60.dicionario,"icmsAliquota","Isento (produtor rural)") &&
+      conferenciaOk(parseC60.dicionario,"ICMS isento (produtor rural)","ok") &&
+      parseC60.dicionario.julgamentos.icmsIsentoRural===true,
+      "extrator"],
+    ["v8.4 C60 motor: INCERTO citando rural B2 + isenção juntos, pendência CNPJ ativo, média 520,7/420,7",
+      resC60.verdict==="inc" &&
+      itemGrupoC60.status==="inc" && /Rural B2/.test(itemGrupoC60.motivo) &&
+      itemIcmsC60.status==="inc" &&
+      /isento \(produtor rural\)/.test(itemIcmsC60.motivo) &&
+      /exceção por usina\/distribuidora/.test(itemIcmsC60.motivo) &&
+      itemTitularC60.status==="pend" &&
+      /CNPJ ativo a confirmar/.test(itemTitularC60.motivo) &&
+      Math.abs(resC60.calc.mediaBruta-520.7)<0.1 &&
+      Math.abs(resC60.calc.mediaLiquida-420.7)<0.1 &&
+      itemStatus(resC60,"Consumo (média líquida)","ok") &&
+      /520,7/.test(parseC60.dicionario.campos.media12m.valor) &&
+      /420,7/.test(parseC60.dicionario.campos.media12m.valor),
+      "motor"],
+    ["v8.4 C60 salto sazonal: mês atual 1.007 confere no medidor e no histórico, sem DIVERGE nem alternativa de dígito",
+      conferenciaOk(parseC60.dicionario,"Leituras do medidor","ok") &&
+      conferenciaOk(parseC60.dicionario,"Histórico × mês atual","ok") &&
+      !conferenciaOk(parseC60.dicionario,"Leituras do medidor","diverge") &&
+      !conferenciaOk(parseC60.dicionario,"Histórico × mês atual","diverge") &&
+      parseC60.dicionario.historico[0].kwh===1007 &&
+      parseC60.dicionario.historico[0].alternativaKwh===undefined &&
+      parseC60.dicionario.campos.consumoMes.numero===1007,
+      "extrator"],
+    ["v8.4 contraexemplo B1: ICMS não lido continua não encontrado pedindo foto dos tributos (IE/CNPJ da distribuidora não é sinal)",
+      parseB1SemIcms.campos.icms.valor===null &&
+      !parseB1SemIcms.campos.icms.isentoRural &&
+      parseB1SemIcms.campos.icms.confianca==="nao-encontrado" &&
+      /fotografe o bloco de tributos/.test(parseB1SemIcms.campos.icms.nota) &&
+      parseB1SemIcms.campos.titularTipo.valor==="PF",
+      "extrator"],
+    ["v8.4 contraexemplo PJ urbana B3 ICMS 18%: sem isenção nem trava rural, só CNPJ ativo a confirmar",
+      parsePjUrbana.campos.icms.valor===18 &&
+      !parsePjUrbana.campos.icms.isentoRural &&
+      parsePjUrbana.campos.grupo.valor==="B3" &&
+      resPjUrbana.verdict==="pend" &&
+      itemStatus(resPjUrbana,"ICMS","ok") &&
+      itemStatus(resPjUrbana,"Grupo / classe","ok") &&
+      itemStatus(resPjUrbana,"Titular / CNPJ","pend"),
+      "motor"],
+    ["v8.4 motor PJ: não conferido = PENDÊNCIA CNPJ ativo; baixado reprova citando; ativo passa",
+      resPjNaoSei.verdict==="pend" &&
+      itemStatus(resPjNaoSei,"Titular / CNPJ","pend") &&
+      resPjBaixado.verdict==="fail" &&
+      resPjBaixado.items.some(function(i){
+        return i.nome==="Titular / CNPJ" && /CNPJ baixado/.test(i.motivo);
+      }) &&
+      resPjAtivo.verdict==="pass",
+      "motor"],
+    ["v8.4 fusão: isenção rural de 1 tentativa não é apagada pela tentativa sem ICMS",
+      !!(fundidoC60.campos.icms && fundidoC60.campos.icms.isentoRural),
       "extrator"]
   );
 
